@@ -4,7 +4,6 @@
 用法：
   python3 scripts/add_issue.py path/to/issue.json          # 校验并写入一期，然后重建索引
   python3 scripts/add_issue.py path/to/issue.json --force  # 覆盖同名一期
-  python3 scripts/add_issue.py path/to/issue.json --no-metrics  # 发刊时跳过每日指标
   python3 scripts/add_issue.py --exists 2026-09-30-1morning  # 已存在则退出码 0，否则 1
   python3 scripts/add_issue.py --recent 3                  # 打印最近 N 期（定时任务去重用）
   python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/ 和 data/latest.json
@@ -82,7 +81,7 @@ def normalize_created_at(value):
 
 def normalize(d):
     """校验一期数据并按档位、分数排序。出错直接退出。"""
-    d.pop("skipped", None)
+    d.pop("skipped", None)          # 旧版提示词的字段，已不再使用，直接丢弃
     for f in ("key", "date", "edition", "createdAt", "headline", "items"):
         if f not in d:
             fail(f"缺少字段 {f}")
@@ -407,20 +406,6 @@ def main(argv):
         print(json.dumps(load_all()[:n], ensure_ascii=False, indent=1))
         return
     raw = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    try:
-        import metrics
-    except ImportError:
-        metrics = None
-    try:
-        if metrics is not None:
-            skipped = metrics.extract_skipped(raw)
-        else:
-            skipped = raw.pop("skipped", None)
-            if skipped is not None and not isinstance(skipped, list):
-                raise ValueError("skipped 必须是数组")
-    except ValueError as e:
-        fail(str(e))
     d = normalize(raw)
     dest = ISSUES / f'{d["key"]}.json'
     if dest.exists() and "--force" not in argv:
@@ -428,13 +413,6 @@ def main(argv):
     dest.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已写入 {dest.relative_to(ROOT)}")
     rebuild()
-    if "--no-metrics" not in argv and metrics is not None:
-        try:
-            path = metrics.write_daily_metrics(d, skipped=skipped, root=ROOT)
-        except (OSError, ValueError, KeyError, TypeError) as e:
-            print(f"警告：未能记录每日指标（{e}）", file=sys.stderr)
-        else:
-            print(f"已记录指标 {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

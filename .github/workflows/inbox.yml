@@ -1,11 +1,10 @@
 # Signal 收件箱：每 3 小时按关注清单抓一遍信源，把最近 48 小时的候选写进 data/inbox/。
-# 同时把共识中档以上的事件记进 data/inbox/events-log.json（每周复盘用）。
 # 早间任务先读收件箱，再用搜索核实、补背景、查漏。
 # 信源清单在 scripts/inbox_config.py，抓取逻辑在 scripts/fetch_inbox.py。
 name: 抓取收件箱
 on:
   schedule:
-    # 早间任务开跑时用 inbox_view.py --fresh 现抓一份临时快照，这里只需给兜底和每周复盘的事件日志攒数据。
+    # 早间任务开跑时用 inbox_view.py --fresh 现抓一份临时快照，这里只需作兜底。
     # 每次提交都会触发一次 Pages 构建，所以不必抓得更勤。
     - cron: "17 */3 * * *"
   workflow_dispatch:
@@ -14,7 +13,6 @@ on:
     paths:
       - scripts/fetch_inbox.py
       - scripts/inbox_config.py
-      - scripts/consensus.py
       - .github/workflows/inbox.yml
 permissions:
   contents: write

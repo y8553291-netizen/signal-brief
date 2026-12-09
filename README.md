@@ -11,11 +11,9 @@ Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻�
 | `index.html` | 简报网页 |
 | `data/issues/` | 单期原始数据 |
 | `data/index.json`、`data/days/`、`data/latest.json` | 日期索引、每日页面数据和小组件数据，由脚本重建 |
-| `data/metrics/` | 发刊时生成的每日质量指标和高共识事件取舍记录 |
 | `scripts/add_issue.py` | 校验、写入及重建索引 |
 | `scripts/fetch_inbox.py`、`scripts/inbox_config.py` | 定时抓取与信源配置 |
 | `scripts/inbox_view.py` | 按关注清单展示收件箱、共识事件和功能更新候选 |
-| `scripts/metrics.py`、`scripts/weekly_review.py` | 每日指标和每周信源复盘 |
 | `watchlist.md`、`sources.md` | 关注清单、采集门槛和出处规则 |
 | `specials.md`、`models.md` | 发布会专题和新模型卡规范 |
 | `widget/loader.js`、`widget/signal-widget.js` | Scriptable 加载器和小组件 |

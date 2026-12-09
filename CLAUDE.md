@@ -29,8 +29,8 @@ Signal 是中文 AI 与前沿科技简报。维护前阅读 [README](README.md)�
 ## 数据与小组件
 
 - GitHub Actions 每 3 小时写入 `data/inbox/`。早间任务用 `scripts/inbox_view.py --fresh` 读取临时快照，并按信源规则直查 ChatGPT 发布说明、公司官方 X 账号及教育产品公告。
-- 通过 `scripts/add_issue.py` 写入原始期刊、专题或模型卡并重建索引。发刊同时写入 `data/metrics/<date>.json`，可选的 `skipped` 记录只存入指标文件。周六东京时间（JST） 13:30，`scripts/weekly_review.py` 生成质量记分卡、第一层关注对象覆盖表和未收事件分析。
+- 通过 `scripts/add_issue.py` 写入原始期刊、专题或模型卡并重建索引。
 - 网站由 GitHub Pages 直接从 `main` 分支根目录发布，每次推送自动构建，不需要额外工作流。数据格式有变动时同时核对校验脚本、网页、任务提示词和两端小组件。
 - 两端小组件共用 `data/latest.json`、分类颜色和跳转规则。模型卡使用 `?d=日期&m=slug`，专题使用 `?d=日期&s=slug`。功能更新在网页显示。
 - Scriptable 通过 `widget/loader.js` 获取已发布的 `widget/signal-widget.js`，加载器有改动时需重新安装。Übersicht 使用 `mac-widget/signal-widget.jsx`，按屏幕记住位置，按住 ⌥ 拖动后吸附到桌面小组件网格。
-- 任务提交使用 `git -c user.name="Signal Bot" -c user.email="noreply@github.com"`。发刊和专题只暂存发布数据，收件箱和复盘分别由对应工作流维护。
+- 任务提交使用 `git -c user.name="Signal Bot" -c user.email="noreply@github.com"`。发刊和专题只暂存发布数据，收件箱由抓取工作流维护。
