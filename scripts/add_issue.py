@@ -17,7 +17,7 @@
 每条新闻必须有：
   cat    model | policy | product | biz | china | research
   title  标题（30 字以内）
-  body   1–3 句说明
+  body   1–3 句说明（150 字以内）
   score  重要度 1–10（打分标准见 README）
   tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
@@ -59,6 +59,7 @@ CAT_STYLE = {
 }
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
+HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -91,6 +92,8 @@ def normalize(d):
     if d["key"] != expect:
         fail(f'key 应为 {expect}，实际是 {d["key"]}')
     d["createdAt"] = normalize_created_at(d["createdAt"])
+    if not d["headline"] or len(d["headline"]) > HEADLINE_MAX:
+        fail(f"headline 要在 {HEADLINE_MAX} 字以内，现在是 {len(d['headline'])} 字")
     items = d["items"]
     if not isinstance(items, list) or not items:
         fail("items 必须是非空数组")
@@ -98,6 +101,10 @@ def normalize(d):
         for f in ("cat", "title", "body", "score", "tier"):
             if it.get(f) in (None, ""):
                 fail(f"items[{i}] 缺少 {f}")
+        if len(it["title"]) > TITLE_MAX:
+            fail(f"items[{i}].title 有 {len(it['title'])} 字，请压到 {TITLE_MAX} 字以内")
+        if len(it["body"]) > BODY_MAX:
+            fail(f"items[{i}].body 有 {len(it['body'])} 字，请压到 {BODY_MAX} 字以内：只留发生了什么和为什么重要，删掉背景和细节")
         if it["cat"] not in CATS:
             fail(f'items[{i}].cat 只能是 {sorted(CATS)}，实际是 {it["cat"]}')
         if it["tier"] not in TIERS:

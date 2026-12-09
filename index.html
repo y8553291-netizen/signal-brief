@@ -96,11 +96,7 @@ button{font:inherit;color:inherit}
 .watch ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 
 .scan{font-size:12.5px;color:var(--sub)}
-.scan summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.scan summary::-webkit-details-marker{display:none}
-.scan summary::after{content:"";width:6px;height:6px;border-right:1.4px solid var(--faint);border-bottom:1.4px solid var(--faint);transform:translateY(-2px) rotate(45deg)}
-.scan[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.scan p{margin:8px 0 0;line-height:1.7;max-width:70ch}
+.stale{color:var(--k-biz);font-weight:600}
 /* 功能更新：Claude、ChatGPT 里用户能直接感觉到的变化，放在今日必看下面。两组：Claude（含 Claude Code）、ChatGPT（含 Codex）。
    层次：产品组标题 → 一句话 → 小灰日期；同组同一天只写一次日期；三天以前的条目整行变灰。整行点开官方来源 */
 .up{background:var(--card);border-radius:18px;padding-inline:18px;display:flex;flex-direction:column}
@@ -306,12 +302,16 @@ function updatesBlock(day,issueDate){
 function scanNote(day){
   const scans=day.map(x=>x.scan).filter(Boolean);
   if(!scans.length)return null;
-  const checked=[...new Set(scans.flatMap(s=>s.checked||[]))];
+  const checked=new Set(scans.flatMap(s=>s.checked||[])).size;
   const cand=scans.reduce((n,s)=>n+(s.candidates||0),0);
   const kept=day.reduce((n,x)=>n+(x.items||[]).length,0);
-  return h("details",{class:"scan"},
-    h("summary",{},`本日检查 ${checked.length} 个来源 · 看了 ${cand} 条候选 · 收录 ${kept} 条`),
-    h("p",{},checked.join("、")));
+  return h("div",{class:"scan"},`本日检查 ${checked} 个来源 · 看了 ${cand} 条候选 · 收录 ${kept} 条`);
+}
+// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），就算落后。返回落后几天
+function staleDays(last){
+  const now=new Date(Date.now()+9*36e5);                      // 换算成东京时间，用 UTC 的读法取年月日时
+  const due=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-(now.getUTCHours()<9?864e5:0);
+  return Math.max(0,Math.round((due-Date.parse(last+"T00:00:00Z"))/864e5));
 }
 
 function go(d,sp){selDate=d;selSpecial=sp||null;selModel=null;history.replaceState(null,"","?d="+d+(sp?"&s="+sp:""));show();window.scrollTo({top:0})}
@@ -430,7 +430,8 @@ function render(dayObj){
     h("div",{class:"mainc"},
       h("div",{class:"head"},
         h("h2",{},issue.headline||""),
-        h("div",{class:"sub"},h("span",{class:"meta"},`${hhmm(issue.createdAt)} 更新`))),
+        h("div",{class:"sub"},h("span",{class:"meta"},`${hhmm(issue.createdAt)} 更新`,
+          selDate===dates[dates.length-1]&&staleDays(selDate)?h("span",{class:"stale"},` · 已 ${staleDays(selDate)} 天未更新`):null))),
       models.map(md=>modelBlock(md,selModel===md.slug||(!day.length&&!specials.length))),
       specials.map(specialCard),
       top.length?h("section",{class:"sec"},h("h3",{},"今日必看"),h("div",{class:"grid"},top.map((it,i)=>card(it,it===lead)))):null,

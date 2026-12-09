@@ -104,6 +104,9 @@ class PublishTests(DataTestCase):
         self.assert_rejected({**self.issue, "items": self.issue["items"] + musts})
         bad_update = {**self.issue, "updates": [{"product": "Claude", "text": "新功能", "sources": []}]}
         self.assert_rejected(bad_update)
+        long_body = {**self.issue, "items": [{**self.issue["items"][1], "body": "很长" * 76}]}
+        self.assert_rejected(long_body)
+        self.assert_rejected({**self.issue, "headline": "标" * 21})
 
     def test_refuses_overwrite_without_force(self):
         self.publish()
