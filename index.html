@@ -17,18 +17,18 @@
 /* Layout: one calm column. Brand + date switcher, the issue headline, the lead as a large card,
    the other must-reads as cards, then everything else as a list of titles that open in place. */
 :root{
-  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --link:#0066cc; --seg:#e3e3e8; --faint:#aeaeb2;
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --link:#0066cc; --faint:#aeaeb2;
   --k-model:#0071e3; --k-policy:#8944ab; --k-product:#1a8a4a; --k-biz:#d45a00; --k-china:#d70015; --k-research:#00809a;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --seg:#2c2c2e; --faint:#636366;
+  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --faint:#636366;
   --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --seg:#2c2c2e; --faint:#636366;
+  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --faint:#636366;
   --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
   color-scheme:dark}
 
@@ -58,9 +58,6 @@ button{font:inherit;color:inherit}
 .head h2{margin:0;font:700 30px/1.25 var(--display);letter-spacing:-.005em;text-wrap:balance}
 .sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .meta{font-size:13px;color:var(--sub)}
-.seg{display:inline-flex;background:var(--seg);border-radius:9px;padding:2px}
-.seg button{border:0;background:transparent;border-radius:7px;padding:5px 14px;font-size:13px;font-weight:500;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
 .sec{display:flex;flex-direction:column;gap:14px}
 .sec > h3{margin:0;font:700 22px/1.2 var(--display)}
@@ -98,13 +95,6 @@ button{font:inherit;color:inherit}
 .watch h3{margin:0;font:700 17px/1.2 var(--display)}
 .watch ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 
-.eve{display:inline-block;vertical-align:.12em;margin-right:6px;padding:2px 6px;border-radius:5px;background:var(--seg);color:var(--sub);font:600 11px/1.2 var(--sans);letter-spacing:.02em}
-.new{display:inline-block;vertical-align:.12em;margin-right:6px;padding:2px 6px;border-radius:5px;background:var(--link);color:#fff;font:600 11px/1.2 var(--sans);letter-spacing:.02em}
-.fresh{border:0;background:none;padding:0;cursor:pointer;color:var(--link);font:500 13px/1.4 var(--sans)}
-.fresh:hover{text-decoration:underline}
-.flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%{box-shadow:0 0 0 3px var(--link)}100%{box-shadow:0 0 0 3px transparent}}
-@media (prefers-reduced-motion:reduce){.flash{animation:none}}
 .scan{font-size:12.5px;color:var(--sub)}
 .scan summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .scan summary::-webkit-details-marker{display:none}
@@ -241,7 +231,6 @@ a.up-row:hover .up-t{color:var(--link)}
   .md-name h3{font-size:34px}
   .md-sum strong{font-size:28px}
 }
-}
 @media (prefers-reduced-motion:reduce){.list summary::after{transition:none}}
 </style>
 </head>
@@ -256,7 +245,7 @@ a.up-row:hover .up-t{color:var(--link)}
     </div>
   </div>
   <main id="main" class="wrap-inner" style="display:flex;flex-direction:column;gap:32px">
-    <div class="empty"><strong>正在加载</strong>每天早上 7 点更新，晚上有重要新动态时会补进当天。</div>
+    <div class="empty"><strong>正在加载</strong>每天东京时间 8 点前更新。</div>
   </main>
 </div>
 
@@ -278,40 +267,16 @@ function dateCN(d){
 }
 function hhmm(iso){try{return new Date(iso).toLocaleTimeString("zh-CN",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}catch(e){return""}}
 function src(list){const ok=(list||[]).filter(s=>/^https?:\/\//.test(s.url||""));return ok.length?h("div",{class:"src"},ok.map(s=>h("a",{href:s.url,target:"_blank",rel:"noopener"},s.name||"来源"))):null}
-function tierOf(it){return it.tier||(it.must?"must":"brief")}
-function sorted(items){return [...items].sort((a,b)=>(TIER[tierOf(a)]-TIER[tierOf(b)])||((b.score||0)-(a.score||0)))}
+function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])||((b.score||0)-(a.score||0)))}
 
-// 「上次打开后新增」：每个日期记下看过的条目，存在本机浏览器里（手机、电脑各记各的）
-const SEEN_KEY="signal-brief-seen-v1";
-const idOf=it=>it._key+"|"+it.title;
-function readSeen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"{}")||{}}catch(e){return {}}}
-function writeSeen(all){try{const keep=Object.keys(all).sort().slice(-30);localStorage.setItem(SEEN_KEY,JSON.stringify(Object.fromEntries(keep.map(k=>[k,all[k]]))))}catch(e){}}
-const freshNow={}; // 本次打开期间要标「新」的条目，看完这一次就不再标
-function markFresh(date,items){
-  const all=readSeen(),ids=items.map(idOf);
-  if(!freshNow[date])freshNow[date]=new Set();
-  if(Array.isArray(all[date])){const seen=new Set(all[date]);for(const id of ids)if(!seen.has(id))freshNow[date].add(id)}
-  all[date]=[...new Set([...(all[date]||[]),...ids])];
-  writeSeen(all);
-  return freshNow[date];
-}
-function jumpToFresh(){
-  const el=document.querySelector("[data-fresh]");if(!el)return;
-  if(el.tagName==="DETAILS")el.open=true;
-  el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
-  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
-}
-let fresh=new Set();
-const tags=it=>[fresh.has(idOf(it))?h("span",{class:"new"},"新"):null,it._eve?h("span",{class:"eve"},"晚间"):null];
-const freshAttr=it=>fresh.has(idOf(it))?{"data-fresh":""}:{};
 function card(it,lead){
-  return h("article",{class:"card"+(lead?" lead":""),style:kv(it.cat),...freshAttr(it)},
+  return h("article",{class:"card"+(lead?" lead":""),style:kv(it.cat)},
     h("div",{class:"panel","aria-hidden":"true"},h("span",{},(CATS[it.cat]||CATS.model)[0])),
-    h("div",{class:"body"},h("h4",{},tags(it),it.title),h("p",{},it.body),src(it.sources)));
+    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),src(it.sources)));
 }
 function row(it){
-  return h("details",{style:kv(it.cat),...freshAttr(it)},
-    h("summary",{},h("span",{class:"dot","aria-label":(CATS[it.cat]||CATS.model)[1]}),h("span",{class:"t"},tags(it),it.title)),
+  return h("details",{style:kv(it.cat)},
+    h("summary",{},h("span",{class:"dot","aria-label":(CATS[it.cat]||CATS.model)[1]}),h("span",{class:"t"},it.title)),
     h("div",{class:"more"},h("p",{},it.body),src(it.sources)));
 }
 // 功能更新：按产品分两组（Claude、ChatGPT），组的先后按各组最新一条的日期；子产品（Claude Code、Codex）在句子前带灰色小字
@@ -360,7 +325,7 @@ async function fetchDay(date,fresh){
 }
 async function show(fresh){
   const main=document.getElementById("main");
-  if(!dates.length){main.replaceChildren(h("div",{class:"empty"},h("strong",{},"还没有内容"),"每天早上 7 点更新，晚上有重要新动态时会补进当天。"));return}
+  if(!dates.length){main.replaceChildren(h("div",{class:"empty"},h("strong",{},"还没有内容"),"每天东京时间 8 点前更新。"));return}
   if(!selDate||!dates.includes(selDate))selDate=dates[dates.length-1];
   const di=dates.indexOf(selDate);
   document.getElementById("prev").disabled=di<=0;
@@ -453,25 +418,19 @@ function render(dayObj){
   const main=document.getElementById("main");
   const day=dayObj.issues, specials=dayObj.specials||[], models=dayObj.models||[];
   const md0=models[0];
-  const morning=day.find(i=>i.edition==="morning")||day[0]||
+  const issue=day[0]||
     (specials[0]?{headline:specials[0].title,createdAt:specials[0].createdAt}:md0?{headline:md0.name+" 发布",createdAt:md0.createdAt}:{headline:""});
-  const evening=day.filter(i=>i.edition==="evening");
-
-  const items=sorted(day.flatMap(x=>(x.items||[]).map(it=>({...it,_key:x.key,_eve:x.edition==="evening"}))));
-  fresh=markFresh(selDate,items);
-  const lead=items.find(it=>tierOf(it)==="lead");
-  const top=[...(lead?[lead]:[]),...items.filter(it=>tierOf(it)==="must")];
-  const rest=items.filter(it=>tierOf(it)==="brief");
-  const eveCount=evening.reduce((n,x)=>n+(x.items||[]).length,0);
+  const items=sorted(day.flatMap(x=>x.items||[]));
+  const lead=items.find(it=>it.tier==="lead");
+  const top=[...(lead?[lead]:[]),...items.filter(it=>it.tier==="must")];
+  const rest=items.filter(it=>it.tier==="brief");
   const watch=[...new Set(day.flatMap(x=>Array.isArray(x.watch)?x.watch:[]))];
   const archive=[...dates].reverse().slice(0,7);
   main.replaceChildren(h("div",{class:"cols"},
     h("div",{class:"mainc"},
       h("div",{class:"head"},
-        h("h2",{},morning.headline||""),
-        h("div",{class:"sub"},h("span",{class:"meta"},
-          `${hhmm(morning.createdAt)} 更新`+(eveCount?` · 晚间新增 ${eveCount} 条`:"")),
-          fresh.size?h("button",{type:"button",class:"fresh",onclick:jumpToFresh},`你上次打开后新增 ${fresh.size} 条 ›`):null)),
+        h("h2",{},issue.headline||""),
+        h("div",{class:"sub"},h("span",{class:"meta"},`${hhmm(issue.createdAt)} 更新`))),
       models.map(md=>modelBlock(md,selModel===md.slug||(!day.length&&!specials.length))),
       specials.map(specialCard),
       top.length?h("section",{class:"sec"},h("h3",{},"今日必看"),h("div",{class:"grid"},top.map((it,i)=>card(it,it===lead)))):null,
