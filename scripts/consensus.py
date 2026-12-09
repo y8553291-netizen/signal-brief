@@ -55,7 +55,7 @@ ALIASES = {
     "ars technica ai": "ars technica", "wired ai": "wired", "mit technology review ai": "mit technology review",
     "mit tr ai": "mit technology review", "量子位": "qbitai", "anthropic 新闻页": "anthropic",
     "ieee spectrum 机器人": "ieee spectrum", "ieee spectrum 半导体": "ieee spectrum", "ieee spectrum 生物医学": "ieee spectrum",
-    "google deepmind 博客": "google", "google ai 栏目": "google", "google research 博客": "google",
+    "meta 新闻中心": "meta", "meta ai 博客": "meta", "google deepmind 博客": "google", "google ai 栏目": "google", "google research 博客": "google",
     "9to5mac": "9to5mac", "macrumors": "macrumors",
 }
 
