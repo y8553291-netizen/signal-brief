@@ -222,6 +222,12 @@ const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
 });
 const cat = (c) => CATS[c] || CATS.model;
+// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「未更新」
+const isStale = (d) => {
+  const now = new Date(Date.now() + 9 * 36e5);
+  const due = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - (now.getUTCHours() < 9 ? 864e5 : 0);
+  return Date.parse(d + "T00:00:00Z") < due;
+};
 const longDate = (d) => {
   const dt = new Date(d + "T00:00:00+09:00");
   const [, month, day] = d.split("-").map(Number);
@@ -314,7 +320,7 @@ export const render = ({ data, error }) => {
     <div className="dan" onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可移动位置">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Panel c={lead.cat}>
-        <span className="dan-d">{longDate(data.date)}</span>
+        <span className="dan-d">{longDate(data.date) + (isStale(data.date) ? " · 未更新" : "")}</span>
         <span className="dan-k">{cat(lead.cat)[2]}</span>
       </Panel>
       <div className="dan-b">

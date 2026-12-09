@@ -76,6 +76,13 @@ function longDate(d) {
   return `${month}月${day}日 ${weekdayFormatter.format(dt)}`;
 }
 
+// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「未更新」
+function isStale(d) {
+  const now = new Date(Date.now() + 9 * 36e5);
+  const due = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - (now.getUTCHours() < 9 ? 864e5 : 0);
+  return Date.parse(d + "T00:00:00Z") < due;
+}
+
 function text(stack, s, font, color, lines) {
   const t = stack.addText(s);
   t.font = font;
@@ -150,7 +157,7 @@ async function build() {
     return w;
   }
   if (fam === "accessoryRectangular") {
-    text(w, data ? `${shortDate(data.date)} · ${cat(data.lead.cat)[2]}` : "Signal", Font.semiboldSystemFont(11), Color.white());
+    text(w, data ? `${shortDate(data.date)}${isStale(data.date) ? " · 未更新" : ""} · ${cat(data.lead.cat)[2]}` : "Signal", Font.semiboldSystemFont(11), Color.white());
     text(w, data ? data.lead.title : "暂无内容", Font.systemFont(13), Color.white(), 2);
     return w;
   }
@@ -174,13 +181,14 @@ async function build() {
     return w;
   }
   const lead = data.lead;
+  const flag = isStale(data.date) ? " · 未更新" : "";
   const musts = data.items.filter((it) => it.tier === "must");
   // 头条是新模型卡或专题时，点小组件直接打开那张卡（新模型卡挂在发布那天，lead.date 是那一天）
   if (lead.model) w.url = `${SITE}?d=${lead.date || data.date}&m=${lead.model}`;
   else if (lead.special) w.url = `${SITE}?d=${data.date}&s=${lead.special}`;
 
   if (fam === "small") {
-    panel(w, lead, shortDate(data.date), new Size(0, 64), 24, true);
+    panel(w, lead, shortDate(data.date) + flag, new Size(0, 64), 24, true);
     const b = w.addStack();
     b.layoutVertically();
     b.setPadding(9, 13, 12, 13);
@@ -192,7 +200,7 @@ async function build() {
   if (fam === "medium") {
     const root = w.addStack();
     root.layoutHorizontally();
-    panel(root, lead, shortDate(data.date), new Size(118, 0), 30, false);
+    panel(root, lead, shortDate(data.date) + flag, new Size(118, 0), 30, false);
     const r = root.addStack();
     r.layoutVertically();
     r.setPadding(13, 14, 13, 14);
@@ -203,7 +211,7 @@ async function build() {
   }
 
   // large / extraLarge
-  panel(w, lead, longDate(data.date), new Size(0, 118), 40, false);
+  panel(w, lead, longDate(data.date) + flag, new Size(0, 118), 40, false);
   const b = w.addStack();
   b.layoutVertically();
   b.setPadding(13, 15, 14, 15);
