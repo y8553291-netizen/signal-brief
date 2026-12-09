@@ -13,8 +13,8 @@ GitHub Actions（`.github/workflows/inbox.yml`）每 3 小时读下面这些源�
 |---|---|---|---|
 | 1 官方一手 | OpenAI 官网、Google DeepMind、Google AI、Google Research、英伟达博客、英伟达新闻中心、Apple Newsroom、Apple 开发者新闻和版本发布、Hugging Face 博客、Mistral、多邻国博客 | 订阅源 | 能 |
 | 1 官方一手 | Anthropic 新闻页、Meta AI 博客、xAI 新闻页、雅思官方、教育部（工作动态） | 页面变动监测：每次抓取时看有没有新链接，发布日期取自链接或文章页 | 能 |
-| 1 官方一手 | Claude 发布说明（support.claude.com，是 Claude 应用的更新，不含 Claude Code） | 解析页面里按日期排的条目 | 能 |
-| 1 官方一手 | Claude Code 更新日志（code.claude.com，逐版本）、Claude Code 每周摘要（补充来源） | 抓页面的 Markdown 版（网址后加 .md），解析 `<Update>` 条目 | 能 |
+| 1 官方一手 | Claude 发布说明（claude.com/changelog，Claude 应用及企业功能的更新，不含 Claude Code） | 解析页面里的更新卡片（日期、标题、摘要、单条链接） | 能 |
+| 1 官方一手 | Claude Code 更新日志（code.claude.com，逐版本） | 抓页面的 Markdown 版（网址后加 .md），解析 `<Update>` 条目 | 能 |
 | 1 官方一手 | ChatGPT 与 Codex 更新日志（learn.chatgpt.com，跳过 Codex CLI 的 GitHub 发版镜像）、OpenAI API 更新日志（developers.openai.com） | 前者解析页面，后者抓 Markdown 版 | 能 |
 | 1 官方一手 | SpaceX 官网更新（内容接口）、英国签证与移民局（GOV.UK，只留和学生有关的） | 接口 / 订阅源 | 能 |
 | 2 官方社交账号 | 公司官方 X 账号（完整名单见第二节） | 早间任务直查 | 官方原帖可作一手出处 |
@@ -26,7 +26,7 @@ GitHub Actions（`.github/workflows/inbox.yml`）每 3 小时读下面这些源�
 
 AI HOT（aihot.news）不接：它的使用规则不允许公开镜像，而收件箱随本仓库公开；也不收 AI News Radar 里来自 AI HOT 的条目。
 
-上表中的更新日志类来源（Claude 发布说明、Claude Code 更新日志和每周摘要、ChatGPT 与 Codex 更新日志、OpenAI API 更新日志）的条目带 `kind: "changelog"`，`inbox_view.py` 把它们单独列成「功能更新候选」一节，不混进按对象分的组里。怎么挑见 `watchlist.md` 的「功能更新」。
+上表中的更新日志类来源（Claude 发布说明、Claude Code 更新日志、ChatGPT 与 Codex 更新日志、OpenAI API 更新日志）的条目带 `kind: "changelog"`，`inbox_view.py` 把它们单独列成「功能更新候选」一节，不混进按对象分的组里。怎么挑见 `watchlist.md` 的「功能更新」。
 更新日志自动抓取失败时，通过 WebFetch 直查官方页面。ChatGPT 发布说明每期直查。
 
 收件箱里每条候选都带三个提示标记，是程序按关键词打的，**只供参考，取舍由定时任务按 `watchlist.md` 判断**：【传闻类来源】【融资/人事/股价】【中国区】。
@@ -39,7 +39,7 @@ AI HOT（aihot.news）不接：它的使用规则不允许公开镜像，而收�
 | 要查什么 | 怎么查 | 为什么收件箱没有 |
 |---|---|---|
 | ChatGPT 发布说明（也是功能更新的来源） | 每期直接用 WebFetch 打开 [ChatGPT 发布说明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)，读最近 3 天的条目。打不开才搜 `site:help.openai.com ChatGPT release notes` | 由早间任务直查 |
-| 公司官方 X 账号 | 逐一用 `site:x.com 账号名` 搜索 @OpenAI、@OpenAIDevs、@AnthropicAI、@claudeai、@GoogleDeepMind、@AIatMeta、@nvidia、@SpaceX、@xai。看最近 1 天，补做昨天时看最近 2 天，官方帖可作为一手来源 | 由早间任务直查 |
+| 公司官方 X 账号 | 分 3 组合并搜索，每组一次：① `site:x.com (OpenAI OR OpenAIDevs)` ② `site:x.com (AnthropicAI OR claudeai)` ③ `site:x.com (GoogleDeepMind OR AIatMeta OR nvidia OR SpaceX OR xai)`。看最近 1 天，补做昨天时看最近 2 天。某组结果明显偏少或只命中一个账号时，再对漏掉的账号单独搜一次。官方帖可作为一手来源 | 由早间任务直查 |
 | 付费墙媒体 | Reuters、Bloomberg、Financial Times、The Information：读不到全文时只用标题和其他媒体的转述，正文里写明是据某某报道 | 读不到正文 |
 | AI 公司的教育产品公告 | ChatGPT Edu、Claude for Education、Gemini for Education 等 | 没有统一的订阅源 |
 | 中国公司动态（只为核实「质的突破」） | DeepSeek、通义 / Qwen（qwenlm.github.io）、月之暗面 Kimi、智谱（z.ai）、字节豆包；中文媒体：机器之心、36氪、晚点 LatePost、财新 | 中国区消息按 `watchlist.md` 的规则只在突破时收，不日常抓 |

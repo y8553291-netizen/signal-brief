@@ -24,6 +24,7 @@
 """
 import argparse
 import concurrent.futures as cf
+import gzip
 import hashlib
 import html as htmlmod
 import json
@@ -161,7 +162,14 @@ def http_get(url, accept="*/*", timeout=30, retries=None):
                 "User-Agent": C.USER_AGENT, "Accept": accept,
                 "Accept-Language": "en-US,en;q=0.8,zh-CN;q=0.6"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read(), r.headers.get("Content-Type", ""), r.geturl()
+                data = r.read()
+                # 有的站点（如 DeepMind 订阅源）不管请求头怎么写都返回 gzip，urllib 不会自动解压
+                if data[:2] == b"\x1f\x8b" or "gzip" in (r.headers.get("Content-Encoding") or "").lower():
+                    try:
+                        data = gzip.decompress(data)
+                    except OSError:
+                        pass
+                return r.status, data, r.headers.get("Content-Type", ""), r.geturl()
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
@@ -348,8 +356,32 @@ def page_meta(html_text):
     return {"title": title, "published": pub, "description": meta("og:description", "description")}
 
 
+def parse_changelog_cards(html_text):
+    """claude.com/changelog 的卡片式页面：每张卡是一个 <article>，里面有日期、带链接的标题和一句摘要。"""
+    entries = []
+    for art in re.findall(r"(?is)<article[^>]*>.*?</article>", html_text):
+        dm = re.search(r'(?is)<[^>]+class="[^"]*postDate[^"]*"[^>]*>(.*?)</', art)
+        hm = re.search(r'(?is)<h[1-4][^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', art)
+        if not dm or not hm:
+            continue
+        d, _ = find_date(strip_html(dm.group(1)))
+        if not d:
+            continue
+        pm = re.search(r"(?is)<p[^>]*>(.*?)</p>", art[hm.end():])
+        url = hm.group(1)
+        if url.startswith("/"):
+            url = "https://claude.com" + url
+        entries.append({"date": d, "title": strip_html(hm.group(2)), "snippet": strip_html(pm.group(1)) if pm else "",
+                        "url": url})
+    return entries
+
+
 def parse_release_notes(html_text):
-    """发布说明页：日期做标题（h2/h3/h4），每条以整段加粗的段落或小标题开头。"""
+    """发布说明页：日期做标题（h2/h3/h4），每条以整段加粗的段落或小标题开头。
+    Claude 发布说明已迁到 claude.com/changelog 的卡片式页面，先按卡片解析，解析不到再按旧版排版解析。"""
+    cards = parse_changelog_cards(html_text)
+    if cards:
+        return cards
     m = re.search(r"(?is)<article.*?</article>", html_text)
     body = m.group(0) if m else html_text
     tokens = []
@@ -489,7 +521,7 @@ def fetch_release_notes(src, ctx):
     entries = []
     parsed = parse_release_notes(decode_html(data, ctype))
     for e in parsed[:20]:
-        entries.append(dict(title=e["title"], url=src["url"], published=day_end(e["date"], ctx["now"]),
+        entries.append(dict(title=e["title"], url=e.get("url") or src["url"], published=day_end(e["date"], ctx["now"]),
                             snippet=e["snippet"], origin="", guid="%s|%s" % (e["date"], e["title"]), dateOnly=True))
     return dict(entries=entries, fetched=len(parsed), http=status)
 

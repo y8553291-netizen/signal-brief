@@ -8,7 +8,7 @@ Signal 按本清单采集和打分。维护清单后，下一期采用更新后�
 
 | 对象 | 从哪里抓 |
 |---|---|
-| Anthropic / Claude | 官网新闻页、Claude 发布说明（无订阅源，页面变动监测）；Claude Code 更新日志和每周摘要（官方文档站）；@AnthropicAI、@claudeai |
+| Anthropic / Claude | 官网新闻页、Claude 发布说明（无订阅源，页面变动监测）；Claude Code 更新日志（官方文档站）；@AnthropicAI、@claudeai |
 | OpenAI / ChatGPT | 官网订阅源 openai.com/news/rss.xml；ChatGPT 发布说明页（早间任务直接读）；ChatGPT 与 Codex 更新日志、OpenAI API 更新日志（页面抓取）；@OpenAI |
 | Google / Gemini | deepmind.google/blog/rss.xml；blog.google 的 AI 栏目订阅源 |
 | Meta / Muse 系列 | ai.meta.com/blog（无订阅源，页面变动监测）；@AIatMeta |
@@ -25,7 +25,7 @@ Signal 按本清单采集和打分。维护清单后，下一期采用更新后�
 - 更新范围为 Claude（含 Claude Code）和 ChatGPT（含 Codex）。Gemini 及其他产品的质变可按普通新闻收录，例如新模型进入 Artificial Analysis 综合指数前 5，或实现同类产品尚不具备的能力。
 - 收：新功能、新模型能用了、用法或界面变了、价格额度可用范围变了，一句话说明实际可感知的变化。
 - 不收：环境变量、配置项、API 和 SDK 参数、修 bug、性能和稳定性优化、内部重构、遥测，只给企业管理员或开发者集成用的设置。后端和工程细节一律不放。
-- 来源（都是官方更新日志，进收件箱后在「功能更新候选」一节里单独列出）：Claude Code 更新日志、Claude Code 每周摘要、Claude 发布说明（Claude 应用）、ChatGPT 发布说明（收件箱抓不到，由早间任务直接读）、ChatGPT 与 Codex 更新日志、OpenAI API 更新日志。Gemini 等其他产品的更新日志不接。
+- 来源（都是官方更新日志，进收件箱后在「功能更新候选」一节里单独列出）：Claude Code 更新日志、Claude 发布说明（claude.com/changelog）、ChatGPT 发布说明（收件箱抓不到，由早间任务直接读）、ChatGPT 与 Codex 更新日志、OpenAI API 更新日志。Gemini 等其他产品的更新日志不接。
 - 已经当成新闻写过的大事（如新模型发布）不再重复写进功能更新。
 
 ## 第二层 · 雷达领域

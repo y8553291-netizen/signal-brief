@@ -147,19 +147,15 @@ SOURCES = [
          link_re=r"^https://www\.anthropic\.com/news/[a-z0-9\-]+$", fix_relative="https://www.anthropic.com",
          enrich=True, tier=1, role="primary", region="intl", watch=["Anthropic/Claude"]),
     dict(id="claude-notes", name="Claude 发布说明", type="release_notes",
-         url="https://support.claude.com/en/articles/12138966-release-notes",
+         url="https://claude.com/changelog",   # 原 support.claude.com 发布说明页已 302 跳到这里
          tier=1, role="primary", region="intl", watch=["Anthropic/Claude"], kind="changelog"),
-    # Claude Code 更新日志（逐版本，官方文档站，内容来自 GitHub CHANGELOG.md）和每周摘要
-    # （就是邮件里的 "This week in Claude Code"；摘要页 9 月中旬之后没再更新，所以只当补充）。
+    # Claude Code 更新日志（逐版本，官方文档站，内容来自 GitHub CHANGELOG.md）。
+    # 每周摘要页（whats-new）9 月中旬后停更，已停用。
     # 抓的是页面的 Markdown 版（网址后加 .md），比 HTML 好解析；条目链接指向给人看的页面。
     dict(id="claude-code-changelog", name="Claude Code 更新日志", type="changelog_update",
          url="https://code.claude.com/docs/en/changelog.md", link="https://code.claude.com/docs/en/changelog",
          label="Claude Code", take=15, tier=1, role="primary", region="intl", watch=["Anthropic/Claude"],
          kind="changelog", limit=15),
-    dict(id="claude-code-weekly", name="Claude Code 每周摘要", type="changelog_update",
-         url="https://code.claude.com/docs/en/whats-new.md", link="https://code.claude.com/docs/en/whats-new",
-         label="Claude Code 每周摘要", range_dates=True, take=4, stale_days=60, tier=1, role="primary", region="intl",
-         watch=["Anthropic/Claude"], kind="changelog", limit=4),
     dict(id="deepmind", name="Google DeepMind 博客", type="rss", url="https://deepmind.google/blog/rss.xml",
          tier=1, role="primary", region="intl", watch=["Google/Gemini"], limit=30),
     dict(id="google-ai", name="Google AI 栏目", type="rss",

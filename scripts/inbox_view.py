@@ -86,7 +86,7 @@ _SEEN_LEADS = set()
 PRINTED = [0]          # 实际打印出来的候选条数，scan.candidates 从这里起算
 
 
-def show_group(title, items, args, lead_cap=10, rumor_cap=8):
+def show_group(title, items, args, lead_cap=10, rumor_cap=4, prim_cap=None):
     prim = [i for i in items if i.get("role") == "primary" and "rumor" not in i.get("flags", [])]
     rumor = [i for i in items if i.get("role") == "primary" and "rumor" in i.get("flags", [])]
     lead = []
@@ -99,8 +99,11 @@ def show_group(title, items, args, lead_cap=10, rumor_cap=8):
         _SEEN_LEADS.add(key)
         lead.append(i)
     print("### %s（一手 %d 条 · 传闻类 %d 条 · 线索 %d 条）" % (title, len(prim), len(rumor), len(lead)))
-    for i in prim:
+    p_shown = prim if (args.all or prim_cap is None) else prim[:prim_cap]
+    for i in p_shown:
         print(line(i, args.urls))
+    if len(prim) > len(p_shown):
+        print("  …另有 %d 条一手（--all 查看全部）" % (len(prim) - len(p_shown)))
     r_shown = rumor if args.all else rumor[:rumor_cap]
     for i in r_shown:
         print(line(i, args.urls))
@@ -287,23 +290,24 @@ def main():
         if grp:
             show_group(w, grp, args)
 
-    print("## 第二层 · 雷达领域（门槛高，只收多家独立来源都在报的）\n")
+    # 第二层只收多家在报的大事，这些已在「共识事件」里列出；这里只留每组最新几条，--all 看全部
+    print("## 第二层 · 雷达领域（门槛高，只收多家独立来源都在报的，先看上面的共识事件）\n")
     used = set()
     for w in RADAR_ORDER[1:]:
         grp = [i for i in l2 if w in i["topics"]]
         used.update(i["id"] for i in grp)
         if grp:
-            show_group(w, grp, args, lead_cap=6)
+            show_group(w, grp, args, lead_cap=3, prim_cap=5)
     rest = [i for i in l2 if i["id"] not in used]
     if rest:
-        show_group("AI 全行业（全球）", rest, args, lead_cap=6)
+        show_group("AI 全行业（全球）", rest, args, lead_cap=3, prim_cap=8)
 
     if l3:
         print("## 第三层 · 日程\n")
         show_group("发射与日程", l3, args)
 
     print("## 中国区线索（只有「质的突破」才收；教育/留学/语培三项不在此列）\n")
-    cn_show = cn if args.all else cn[:15]
+    cn_show = cn if args.all else cn[:8]
     for i in cn_show:
         print(line(i, args.urls))
     if len(cn) > len(cn_show):
