@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-10",
+ "issues": [
+  {
+   "key": "2026-12-10-1morning",
+   "date": "2026-12-10",
+   "edition": "morning",
+   "createdAt": "2026-12-10T08:05:00+09:00",
+   "headline": "谷歌企业智能体全球上线",
+   "items": [
+    {
+     "cat": "product",
+     "tier": "lead",
+     "score": 8,
+     "title": "谷歌Gemini企业智能体全球上线，可选用Claude",
+     "summary": "谷歌企业智能体全球开放，可选用Claude，OpenAI模型14日起试用。",
+     "body": "皮查伊12月9日宣布Gemini企业智能体全球开放，可在Gmail、表格等应用里跨工具办事，并连接Microsoft 365、Salesforce和Slack。管理员可启用Claude，OpenAI模型14日起试用，还推出同事型智能体minis。谷歌把对手模型纳入自家办公入口，企业智能体之争升级。",
+     "sources": [
+      {
+       "name": "Google 官方博客",
+       "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "must",
+     "score": 8,
+     "title": "新进展：英伟达补交季报，披露多部门调查",
+     "body": "英伟达12月9日补交延期的10-Q季报，称财报无需重述，但披露SEC、司法部、商务部和多个州正就Megaspeed、出口管制及黄仁勋私人关系等事项调查。同日文件显示，复职的黄仁勋底薪降至1美元直至2028财年，并放弃约1.89亿美元未归属股票。",
+     "sources": [
+      {
+       "name": "CNBC",
+       "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+      },
+      {
+       "name": "英伟达 10-Q（SEC）",
+       "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1"
+      },
+      {
+       "name": "Wired",
+       "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "ChatGPT遇暴力倾向对话将警告、终止并可暂停账号",
+     "body": "OpenAI 12月9日宣布，ChatGPT发现用户疑似执着于暴力时会弹出对话内警告；对话危及他人安全时可直接终止，部分情况下暂停账号。措施与暴力预防组织Moonshot合作设计，OpenAI近期正因校园枪击案被诉。",
+     "sources": [
+      {
+       "name": "OpenAI 官网",
+       "url": "https://openai.com/index/violence-interventions-in-chatgpt"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "OpenAI公布ChatGPT单次查询耗电耗水实测",
+     "body": "OpenAI 12月9日按今年7月真实请求测算：ChatGPT与Codex单次查询耗电中位数0.33瓦时、平均2.9瓦时；数据中心直接耗水中位数仅0.002毫升，计入发电用水后中位数0.91毫升、平均11毫升。OpenAI称这是业内首份同时计算两端用水的研究。",
+     "sources": [
+      {
+       "name": "OpenAI 官网",
+       "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+      },
+      {
+       "name": "Wired",
+       "url": "https://www.wired.com/story/openai-power-users-water-and-energy-use"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 6,
+     "title": "Rivian车载助手接入Claude与OpenAI语音模型",
+     "body": "Rivian 12月9日宣布把Claude和OpenAI的GPT-Live语音模型接入车载系统：司机可用语音让Claude汇总并发送工作消息、往购物车加东西，语音助手由GPT-Live驱动。同场还发布为Uber打造的D2无人出租车。",
+     "sources": [
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "据报CIA首次向美国AI公司共享对华绝密情报",
+     "body": "据《华盛顿邮报》援引现任和前任官员报道，CIA正向美国头部大模型公司提供关于中国AI研究的绝密情报，并设立专门单位。美国过去禁止情报机构把外国商业机密交给本国企业，此举意味着政策转向，涉及哪些公司尚未确认。",
+     "sources": [
+      {
+       "name": "The Decoder（转述《华盛顿邮报》）",
+       "url": "https://the-decoder.com/the-cia-is-reportedly-sharing-top-secret-intelligence-with-private-us-ai-companies-for-the-first-time"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "英审计署：73家英格兰高校面临退出风险",
+     "body": "英国国家审计署12月9日报告称，学生办公室评估的高校中有73家面临退出市场风险，两年前为30家；其中15家、约4.4万名学生可能一年内出局，9月仍在招生。国际生已贡献高校45%的学费收入，选校需更关注院校财务状况。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/english-providers-at-risk-of-collapse-more-than-double-to-73-nao-warns"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "美参议员霍利提数据中心暂停法案，共和党首例",
+     "body": "美国共和党参议员霍利12月9日提出《AI数据中心暂停法案》，要求暂停新建和升级数据中心一年，除非满足承担全部电力成本、披露补贴、不签保密协议等五项条件。他是首位提出此类主张的共和党参议员，数据中心推高电价正成为两党议题。",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 5,
+     "title": "AI Ultra订阅可在第三方编程工具用Gemini 4",
+     "body": "谷歌12月9日起试点，Google AI Ultra订阅者可在Amp、OpenCode、Pi等第三方编程智能体里调用Gemini 4模型，享有单独的月度额度，不占Antigravity和Gemini应用用量，试点持续到2027年1月9日。",
+     "sources": [
+      {
+       "name": "Google 官方博客",
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "黄仁勋定于 12/10 出席美众议院情报委闭门听证；谷歌智能眼镜 12/10 开售；SpaceX 猎鹰 9 号 NROL-53 任务定于美西 12/10 发射",
+    "英下议院委限 Anthropic 12/11 前提交未删节安全报告；ChatGPT 旧版语音 12/11 下线；SpaceX USSF-321 任务定于 12/13 发射",
+    "Gemini 企业智能体 12/14 起试用 OpenAI 模型；独立版 Claude Design 12/14 关闭"
+   ],
+   "updates": [
+    {
+     "product": "Claude",
+     "text": "网页与桌面端上线 Explore 测试版，可浏览和复用同事公开的作品，欧盟和英国暂不可用。",
+     "date": "2026-12-09",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/explore-is-now-in-beta"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "11月9日前添加的Microsoft 365连接器，写入功能12月9日起逐步默认开启，每次执行前询问。",
+     "date": "2026-12-09",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+      }
+     ]
+    }
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "OpenAI API 更新日志",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "The Robot Report",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "Google 官方博客（CEO 文章）",
+     "CNBC",
+     "Stock Analysis（8-K 摘要）",
+     "美国 SEC EDGAR",
+     "OpenAI 官网（直读）",
+     "TechCrunch",
+     "The Verge",
+     "The Decoder",
+     "The PIE News",
+     "Times Higher Education / GOV.UK 搜索",
+     "Artificial Analysis 排行榜（新模型回查）",
+     "日程搜索（苹果 / 谷歌 / OpenAI）"
+    ],
+    "candidates": 217
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
