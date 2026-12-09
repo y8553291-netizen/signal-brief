@@ -1,0 +1,61 @@
+{
+ "generatedAt": "2026-12-09T23:15:50+09:00",
+ "dates": [
+  {
+   "date": "2026-12-03",
+   "headline": "ChatGPT Plus 开放 Dots",
+   "updatedAt": "2026-12-03T02:53:08+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-04",
+   "headline": "美 NSA 与九巨头急催升级加密",
+   "updatedAt": "2026-12-04T13:55:58+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-05",
+   "headline": "英伟达推迟季报曝内控缺陷",
+   "updatedAt": "2026-12-05T12:51:28+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-06",
+   "headline": "美两大AI实验室证实发现加密缺陷",
+   "updatedAt": "2026-12-06T12:30:45+09:00",
+   "count": 9,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-07",
+   "headline": "美NSA拟严管AI密码学研究",
+   "updatedAt": "2026-12-07T12:49:45+09:00",
+   "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-08",
+   "headline": "SpaceX与特斯拉叫停合并谈判",
+   "updatedAt": "2026-12-08T16:53:11+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-09",
+   "headline": "Anthropic禁Claude破译加密",
+   "updatedAt": "2026-12-09T16:11:22+09:00",
+   "count": 9,
+   "specials": [],
+   "models": []
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-09",
+ "headline": "Anthropic禁Claude破译加密",
+ "updatedAt": "2026-12-09T16:11:22+09:00",
+ "count": 9,
+ "lead": {
+  "cat": "policy",
+  "title": "新进展：Anthropic禁Claude破译加密标准",
+  "summary": "Anthropic全面禁用Claude研究加密破译，美媒曝缺陷涉椭圆曲线。"
+ },
+ "items": [
+  {
+   "cat": "policy",
+   "title": "新进展：美司法部起诉三人借Megaspeed走私英伟达芯片",
+   "tier": "must"
+  },
+  {
+   "cat": "policy",
+   "title": "微软呼吁明年上半年立AI安全法，警示智能体规避人类监控",
+   "tier": "must"
+  },
+  {
+   "cat": "product",
+   "title": "谷歌发布Nano Banana 3，支持拆解图层精准编辑",
+   "tier": "must"
+  },
+  {
+   "cat": "product",
+   "title": "OpenAI拟推固件二进制扫描服务，联合戴尔思科与英伟达",
+   "tier": "brief"
+  },
+  {
+   "cat": "research",
+   "title": "学者借Claude五小时内在公开数据发现新矮行星候选",
+   "tier": "brief"
+  }
+ ]
+}

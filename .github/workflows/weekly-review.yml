@@ -1,0 +1,33 @@
+# Signal 每周信源复盘：每周六东京时间（JST）13:30 读事件日志和抓取状态，写 data/reviews/<年>-W<周>.md。
+# 报告供维护关注清单和信源时参考。
+name: 每周信源复盘
+on:
+  schedule:
+    - cron: "30 4 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: inbox-fetch
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 生成复盘
+        run: python3 scripts/weekly_review.py --write >> "$GITHUB_STEP_SUMMARY"
+      - name: 提交
+        run: |
+          git add data/reviews
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git -c user.name="Signal Bot" -c user.email="noreply@github.com" commit -m "每周信源复盘：$(date -u +%G-W%V)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "推送失败" >&2
+          exit 1
