@@ -159,6 +159,9 @@ SOURCES = [
     dict(id="meta-ai", name="Meta AI 博客", type="page_links", url="https://ai.meta.com/blog/",
          link_re=r"^https://ai\.meta\.com/blog/[a-z0-9\-]+/?$",
          tier=1, role="primary", region="intl", watch=["Meta/Muse"]),
+    # Meta AI 博客 2026 年 7 月后基本停更，Meta 的 AI 发布改在新闻中心发；新闻中心题材很杂，只留 AI 相关的
+    dict(id="meta-newsroom", name="Meta 新闻中心", type="rss", url="https://about.fb.com/news/feed/",
+         tier=1, role="primary", region="intl", watch=["Meta/Muse"], watch_requires="ai", keep_only_tagged=True, limit=30),
     dict(id="nvidia-blog", name="英伟达博客", type="rss", url="https://blogs.nvidia.com/feed/",
          tier=1, role="primary", region="intl", watch=["英伟达"], limit=30),
     dict(id="nvidia-news", name="英伟达新闻中心", type="rss", url="https://nvidianews.nvidia.com/releases.xml",
