@@ -1,29 +1,34 @@
+"""离线测试：发刊校验、索引重建、收件箱展示和各类信源解析。不联网。
+
+运行：python3 -m unittest discover -s tests
+"""
 import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-import add_issue
-import fetch_inbox
-import inbox_view
+import add_issue  # noqa: E402
+import fetch_inbox  # noqa: E402
+import inbox_config  # noqa: E402
+import inbox_view  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
 
 
-class PublishAndInboxTests(unittest.TestCase):
+class DataTestCase(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
-        self.issues = self.root / "data" / "issues"
-        self.inbox = self.root / "data" / "inbox"
+        self.data = self.root / "data"
+        self.issues = self.data / "issues"
         self.enterContext(patch.multiple(
             add_issue, ROOT=self.root, ISSUES=self.issues,
-            MODELS=self.root / "data" / "models", SPECIALS=self.root / "data" / "specials",
+            MODELS=self.data / "models", SPECIALS=self.data / "specials",
         ))
         self.created = (datetime.now(JST) - timedelta(days=1)).replace(hour=7, minute=58, second=0, microsecond=0)
         self.day = self.created.date().isoformat()
@@ -31,11 +36,12 @@ class PublishAndInboxTests(unittest.TestCase):
         self.issue = {
             "key": self.key, "date": self.day, "edition": "morning",
             "createdAt": self.created.isoformat(), "headline": "量子研究新进展",
-            "items": [{
-                "cat": "research", "title": "量子研究新进展", "body": "研究团队发布实验结果。",
-                "score": 9, "tier": "lead", "summary": "团队完成关键实验",
-                "sources": [{"name": "实验室", "url": "https://example.org/quantum/0"}],
-            }],
+            "items": [
+                {"cat": "product", "title": "次要动态", "body": "一句话。", "score": 5, "tier": "brief"},
+                {"cat": "research", "title": "量子研究新进展", "body": "研究团队发布实验结果。后续还要复现。",
+                 "score": 9, "tier": "lead", "summary": "团队完成关键实验",
+                 "sources": [{"name": "实验室", "url": "https://example.org/quantum/0"}]},
+            ],
             "scan": {"checked": ["实验室"], "candidates": 5},
             # 旧提示词可能还会写 skipped：应当被静默丢弃，不进公开数据
             "skipped": [{"title": "示例", "reason": "quota_full", "note": "示例"}],
@@ -49,46 +55,122 @@ class PublishAndInboxTests(unittest.TestCase):
     def read_json(self, path):
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def publish(self, *args):
-        self.issues.mkdir(parents=True, exist_ok=True)
-        path = self.write_json(self.root / "issue.json", self.issue)
-        with redirect_stdout(io.StringIO()):
-            add_issue.main([str(path), *args])
+    def run_main(self, *args):
+        out = io.StringIO()
+        with redirect_stdout(out), redirect_stderr(io.StringIO()):
+            add_issue.main(list(args))
+        return out.getvalue()
 
-    def test_publish_and_rebuild_write_public_indexes_with_category_colors(self):
+    def publish(self, doc=None, *args):
+        self.issues.mkdir(parents=True, exist_ok=True)
+        path = self.write_json(self.root / "issue.json", doc or self.issue)
+        return self.run_main(str(path), *args)
+
+    def assert_rejected(self, doc, *args):
+        with self.assertRaises(SystemExit):
+            self.publish(doc, *args)
+
+
+class PublishTests(DataTestCase):
+    def test_publish_sorts_strips_skipped_and_rebuilds(self):
         self.publish()
-        data = self.root / "data"
         issue = self.read_json(self.issues / f"{self.key}.json")
         self.assertNotIn("skipped", issue)
-        self.assertFalse((data / "metrics").exists())
-        day_path = data / "days" / f"{self.day}.json"
-        for path in (data / "index.json", data / "latest.json", day_path):
+        self.assertEqual([it["tier"] for it in issue["items"]], ["lead", "brief"])
+        for path in (self.data / "index.json", self.data / "latest.json"):
             path.unlink()
-        output = io.StringIO()
-        with redirect_stdout(output):
-            add_issue.main(["--rebuild"])
-        self.assertIn("已重建：1 期", output.getvalue())
-        index = self.read_json(data / "index.json")
+        self.assertIn("已重建：1 期", self.run_main("--rebuild"))
+        index = self.read_json(self.data / "index.json")
         self.assertEqual(index["dates"][0]["date"], self.day)
         self.assertEqual(index["cats"], add_issue.CAT_STYLE)
-        self.assertEqual(self.read_json(day_path)["issues"], [issue])
-        latest = self.read_json(data / "latest.json")
-        self.assertEqual(latest["lead"]["title"], issue["items"][0]["title"])
+        self.assertEqual(self.read_json(self.data / "days" / f"{self.day}.json")["issues"], [issue])
+        latest = self.read_json(self.data / "latest.json")
+        self.assertEqual(latest["lead"]["title"], "量子研究新进展")
+        self.assertEqual(latest["items"], [{"cat": "product", "title": "次要动态", "tier": "brief"}])
         self.assertEqual(set(latest["cats"]), add_issue.CATS)
 
-    def test_inbox_view_reports_current_sources_and_candidates(self):
+    def test_exists_flag(self):
+        self.publish()
+        with self.assertRaises(SystemExit) as cm:
+            add_issue.main(["--exists", self.key])
+        self.assertEqual(cm.exception.code, 0)
+
+    def test_rejects_bad_issues(self):
+        evening = {**self.issue, "edition": "evening", "key": f"{self.day}-2evening"}
+        self.assert_rejected(evening)
+        no_lead = {**self.issue, "items": [self.issue["items"][0]]}
+        self.assert_rejected(no_lead)
+        musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must"} for i in range(4)]
+        self.assert_rejected({**self.issue, "items": self.issue["items"] + musts})
+        bad_update = {**self.issue, "updates": [{"product": "Claude", "text": "新功能", "sources": []}]}
+        self.assert_rejected(bad_update)
+
+    def test_refuses_overwrite_without_force(self):
+        self.publish()
+        self.assert_rejected(self.issue)
+        self.publish(self.issue, "--force")
+
+
+class CardTests(DataTestCase):
+    def model(self, **kw):
+        rows = [{"name": n, "score": s} for n, s in
+                [("A", 58), ("New", 56), ("B", 56), ("C", 52), ("D", 51), ("E", 50)]]
+        doc = {"slug": "new-model", "date": self.day, "name": "New", "org": "Lab",
+               "createdAt": datetime.now(JST).isoformat(), "self": "New",
+               "board": {"source": "Artificial Analysis 综合指数", "asof": self.day, "rows": rows},
+               "use": [{"where": "App", "value": "Pro 起", "note": "$20 / 月"}],
+               "sources": [{"name": "官方", "url": "https://example.org/new"}]}
+        doc.update(kw)
+        return self.write_json(self.root / "model.json", doc)
+
+    def test_model_card_ranks_ties_and_becomes_widget_lead(self):
+        self.publish()
+        out = self.run_main("--model", str(self.model()))
+        self.assertIn("结论：并列第 2", out)
+        card = self.read_json(self.data / "models" / "new-model.json")
+        self.assertEqual([r["rank"] for r in card["board"]["rows"]], [1, 2, 2, 4, 5, 6])
+        latest = self.read_json(self.data / "latest.json")
+        self.assertEqual(latest["lead"]["model"], "new-model")
+        self.assertEqual(latest["lead"]["title"], "New：综合排名并列第 2")
+        self.assertEqual(latest["lead"]["summary"], "App Pro 起（$20 / 月）")
+
+    def test_model_outside_top5_is_rejected(self):
+        rows = [{"name": n, "score": s} for n, s in
+                [("A", 60), ("B", 59), ("C", 58), ("D", 57), ("E", 56), ("New", 50)]]
+        board = {"source": "Artificial Analysis 综合指数", "asof": self.day, "rows": rows}
+        with self.assertRaises(SystemExit):
+            self.run_main("--model", str(self.model(board=board)))
+
+    def test_special_becomes_widget_lead(self):
+        self.publish()
+        sp = {"slug": "dev-day", "date": self.day, "title": "开发者大会", "org": "Lab", "cat": "product",
+              "createdAt": self.created.isoformat(), "summary": "发布了三样东西。",
+              "highlights": [{"title": "一", "body": "说明。", "score": 7}, {"title": "二", "body": "说明。", "score": 9}],
+              "sources": [{"name": "官方", "url": "https://example.org/dd"}]}
+        self.run_main("--special", str(self.write_json(self.root / "sp.json", sp)))
+        saved = self.read_json(self.data / "specials" / "dev-day.json")
+        self.assertEqual([h["score"] for h in saved["highlights"]], [9, 7])
+        latest = self.read_json(self.data / "latest.json")
+        self.assertEqual(latest["lead"]["special"], "dev-day")
+        self.assertEqual(self.read_json(self.data / "index.json")["dates"][0]["specials"],
+                         [{"slug": "dev-day", "title": "开发者大会"}])
+
+
+class InboxViewTests(unittest.TestCase):
+    def test_lists_candidates_and_checked_sources(self):
+        inbox = Path(self.enterContext(TemporaryDirectory()))
         now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         base = {"source": "lab", "sourceName": "实验室", "url": "https://example.org/a", "publishedAt": now,
-                "tier": 1, "role": "primary", "layer": 1, "watch": ["Anthropic/Claude"], "flags": []}
-        self.write_json(self.inbox / "items.json", {"generatedAt": now, "items": [
+                "tier": 1, "role": "primary", "layer": 1, "watch": ["Anthropic/Claude"], "topics": [], "flags": []}
+        (inbox / "items.json").write_text(json.dumps({"generatedAt": now, "items": [
             {**base, "id": "news", "title": "xAI updates Grok"},
             {**base, "id": "cl", "title": "Changelog entry", "kind": "changelog"},
-        ]})
-        self.write_json(self.inbox / "source-status.json", {"sources": [
+        ]}), encoding="utf-8")
+        (inbox / "source-status.json").write_text(json.dumps({"sources": [
             {"id": "lab", "name": "实验室", "ok": True},
-            {"id": "bad", "name": "示例失败来源", "ok": False},
-        ]})
-        args = ["inbox_view.py", "--dir", str(self.inbox)]
+            {"id": "bad", "name": "示例失败来源", "ok": False, "error": "HTTP 503"},
+        ]}), encoding="utf-8")
+        args = ["inbox_view.py", "--dir", str(inbox)]
         out = io.StringIO()
         with patch.object(sys, "argv", args + ["--checked"]), redirect_stdout(out):
             self.assertEqual(inbox_view.main(), 0)
@@ -96,22 +178,109 @@ class PublishAndInboxTests(unittest.TestCase):
         out = io.StringIO()
         with patch.object(sys, "argv", args), redirect_stdout(out):
             self.assertEqual(inbox_view.main(), 0)
-        self.assertIn("xAI updates Grok", out.getvalue())
-        self.assertIn("功能更新候选", out.getvalue())
+        text = out.getvalue()
+        self.assertIn("xAI updates Grok", text)
+        self.assertIn("功能更新候选", text)
+        self.assertIn("示例失败来源（HTTP 503）", text)
+
+
+def fake_http(pages):
+    """按网址返回事先准备好的页面，代替 fetch_inbox.http_get。"""
+    def get(url, accept="*/*", timeout=30, retries=None):
+        if url not in pages:
+            raise fetch_inbox.FetchError("HTTP 404", 404)
+        body, final = pages[url] if isinstance(pages[url], tuple) else (pages[url], url)
+        return 200, body.encode("utf-8"), "text/html; charset=utf-8", final
+    return get
+
+
+def source(sid):
+    return next(s for s in inbox_config.SOURCES if s["id"] == sid)
 
 
 class ParserTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime.now(timezone.utc).replace(microsecond=0)
+        self.ctx = {"now": self.now}
+        self.today = self.now.strftime("%b %-d, %Y")
+
     def test_claude_changelog_cards(self):
         html = ('<article data-post=""><div><span class="x__postDate text-caption">Dec 8, 2026</span>'
                 '<h2 class="h"><a href="/changelog/claude-tag">Claude Tag is generally available</a></h2>'
                 '<div><p class="b">Tag Claude in &#x27;Slack&#x27; channels.</p></div></div></article>')
-        entries = fetch_inbox.parse_release_notes(html)
+        entries = fetch_inbox.parse_changelog_cards(html)
         self.assertEqual(len(entries), 1)
         e = entries[0]
         self.assertEqual(e["date"].isoformat(), "2026-12-08")
         self.assertEqual(e["title"], "Claude Tag is generally available")
         self.assertEqual(e["url"], "https://claude.com/changelog/claude-tag")
         self.assertEqual(e["snippet"], "Tag Claude in 'Slack' channels.")
+
+    def test_claude_code_changelog_markdown(self):
+        md = ("# Claude Code changelog\n\n**2.1.340**\n\nDecember 8, 2026\n\n**Added**\n\n"
+              "* Added `lockedEffortLevel` to managed settings\n* Added Google sign-in\n\n"
+              "**Fixed**\n\n* Fixed a crash\n\n**2.1.339**\n\nDecember 7, 2026\n\n* Faster startup\n")
+        with patch.object(fetch_inbox, "http_get", fake_http({source("claude-code-changelog")["url"]: md})):
+            r = fetch_inbox.fetch_changelog_update(source("claude-code-changelog"), self.ctx)
+        titles = [e["title"] for e in r["entries"]]
+        self.assertEqual(titles, ["Claude Code 2.1.340：Added lockedEffortLevel to managed settings",
+                                  "Claude Code 2.1.339：Faster startup"])
+        self.assertEqual(r["entries"][0]["snippet"], "Added Google sign-in")
+
+    def test_openai_api_changelog_with_single_word_tag(self):
+        md = ("## December, 2026\n\n### Dec 6\n\nUpdate\n\nReleased the Java SDK 5.0. More details.\n\n"
+              "### Dec 4\n\nFeature · API: v1/organization\n\nUse an Admin API key to read settings.\n")
+        with patch.object(fetch_inbox, "http_get", fake_http({source("openai-api-changelog")["url"]: md})):
+            r = fetch_inbox.fetch_changelog_api(source("openai-api-changelog"), self.ctx)
+        self.assertEqual([e["title"] for e in r["entries"]],
+                         ["OpenAI API：Released the Java SDK 5.0", "OpenAI API：Use an Admin API key to read settings"])
+        self.assertEqual(r["entries"][0]["published"].date().isoformat(), "2026-12-06")
+
+    def test_chatgpt_codex_changelog_skips_release_mirror(self):
+        html = ('<ul><li id="codex-2026-12-08-memory" class="scroll-mt-28" data-codex-topics="general">'
+                '<time>2026-12-08</time><h3>Memory in Codex</h3><p>Codex remembers your projects.</p></li>'
+                '<li id="codex-cli-0-163" class="scroll-mt-28" data-changelog-source="release">'
+                '<time>2026-12-08</time><h3>Codex CLI 0.163.0</h3></li></ul>')
+        src = source("openai-chatgpt-codex-changelog")
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: html})):
+            r = fetch_inbox.fetch_changelog_codex(src, self.ctx)
+        self.assertEqual([e["title"] for e in r["entries"]], ["ChatGPT / Codex：Memory in Codex"])
+
+    def test_page_links_follow_redirect_and_read_article_dates(self):
+        # x.ai/news 跳转到 spacexsi.com/news；链接文字里没有日期，要打开文章页读发布时间
+        src = source("xai-news")
+        listing = ('<a href="/news/grok-9">Read post : Introducing Grok 9</a>'
+                   '<a href="/news/old-post">Read post : Old post</a>'
+                   '<a href="https://other.example/news/x">Elsewhere</a>')
+        pages = {
+            src["url"]: (listing, "https://spacexsi.com/news"),
+            "https://spacexsi.com/news/grok-9":
+                '<meta property="og:title" content="Introducing Grok 9"><main><p>%s</p></main>' % self.today,
+            "https://spacexsi.com/news/old-post": '<meta property="article:published_time" content="2024-01-01T00:00:00Z">',
+        }
+        with patch.object(fetch_inbox, "http_get", fake_http(pages)):
+            r = fetch_inbox.fetch_page_links(src, self.ctx)
+        self.assertEqual(r["fetched"], 2)
+        self.assertEqual([(e["title"], e["url"]) for e in r["entries"]],
+                         [("Introducing Grok 9", "https://spacexsi.com/news/grok-9")])
+
+    def test_anthropic_category_pages_are_not_articles(self):
+        import re
+        rx = re.compile(source("anthropic-news")["link_re"])
+        self.assertTrue(rx.match("https://www.anthropic.com/news/claude-frontier-academy"))
+        self.assertFalse(rx.match("https://www.anthropic.com/news/announcements"))
+
+    def test_run_writes_snapshot_without_state(self):
+        out = Path(self.enterContext(TemporaryDirectory()))
+        feed = ('<rss><channel><item><title>Fresh AI news about Claude</title><link>https://example.org/1</link>'
+                '<pubDate>%s</pubDate></item></channel></rss>' % self.now.strftime("%a, %d %b %Y %H:%M:%S +0000"))
+        src = dict(id="t", name="测试源", type="rss", url="https://example.org/feed", tier=3, role="primary",
+                   region="intl", watch=[], layer=2)
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: feed})):
+            items, status = fetch_inbox.run([src], out)
+        self.assertEqual([i["watch"] for i in items], [["Anthropic/Claude"]])
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ["items.json", "source-status.json"])
+        self.assertTrue(status["sources"][0]["ok"])
 
 
 if __name__ == "__main__":
