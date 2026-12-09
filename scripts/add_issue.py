@@ -50,7 +50,16 @@ MODELS = ROOT / "data" / "models"
 # 新模型卡：只有在综合指数上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-CATS = {"model", "policy", "product", "biz", "china", "research"}
+# 分类颜色的唯一来源：[浅色, 深色, 标签]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+CAT_STYLE = {
+    "model":    ["#0071e3", "#2997ff", "模型"],
+    "policy":   ["#8944ab", "#bf5af2", "政策"],
+    "product":  ["#1a8a4a", "#30d158", "产品"],
+    "biz":      ["#d45a00", "#ff9f0a", "商业"],
+    "china":    ["#d70015", "#ff453a", "中国"],
+    "research": ["#00809a", "#40c8e0", "研究"],
+}
+CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 EDITIONS = {"morning": "1", "evening": "2"}
 KEY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[12](morning|evening)$")
@@ -288,7 +297,7 @@ def rebuild():
                       "models": [{"slug": md["slug"], "name": md["name"]} for md in mds]})
     (ROOT / "data" / "index.json").write_text(
         json.dumps({"generatedAt": datetime.now(JST).isoformat(timespec="seconds"),
-                    "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+                    "cats": CAT_STYLE, "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
     old = ROOT / "data" / "issues.json"
     if old.exists():
         old.unlink()
@@ -348,6 +357,7 @@ def rebuild():
             "items": [{"cat": it["cat"], "title": it["title"], "tier": it["tier"]}
                       for it in items if it is not lead][:5],
         }
+    latest["cats"] = CAT_STYLE
     (ROOT / "data" / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已重建：{len(issues)} 期、{len(specials)} 份专题、{len(models)} 张新模型卡，最新 {latest['date']}")
 

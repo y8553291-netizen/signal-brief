@@ -4,15 +4,15 @@
 每期先读收件箱，再用搜索核实、补背景、查漏；实际检查过的来源记进当期的 `scan` 字段，网页底部会公开显示。
 自动抓取配置在 `scripts/inbox_config.py`，搜索补漏规则见本文件第二节。
 
-## 一、收件箱（自动抓取，每小时一次）
+## 一、收件箱（自动抓取，每 3 小时一次）
 
-GitHub Actions（`.github/workflows/inbox.yml`）每小时读下面这些源，合并成最近 48 小时的候选，放在 `data/inbox/`：
+GitHub Actions（`.github/workflows/inbox.yml`）每 3 小时读下面这些源，早间任务开跑时再用 `--fresh` 现抓一次，合并成最近 48 小时的候选，放在 `data/inbox/`：
 `items.json` 是候选，`source-status.json` 记每个源这次成功没成功、抓到几条。定时任务用 `python3 scripts/inbox_view.py` 读，不要直接读 JSON。
 
 | 层 | 来源 | 读法 | 能否当出处 |
 |---|---|---|---|
 | 1 官方一手 | OpenAI 官网、Google DeepMind、Google AI、Google Research、英伟达博客、英伟达新闻中心、Apple Newsroom、Apple 开发者新闻和版本发布、Hugging Face 博客、Mistral、多邻国博客 | 订阅源 | 能 |
-| 1 官方一手 | Anthropic 新闻页、Meta AI 博客、xAI 新闻页、雅思官方、教育部（工作动态） | 页面变动监测：每小时看有没有新链接，发布日期取自链接或文章页 | 能 |
+| 1 官方一手 | Anthropic 新闻页、Meta AI 博客、xAI 新闻页、雅思官方、教育部（工作动态） | 页面变动监测：每次抓取时看有没有新链接，发布日期取自链接或文章页 | 能 |
 | 1 官方一手 | Claude 发布说明（support.claude.com，是 Claude 应用的更新，不含 Claude Code） | 解析页面里按日期排的条目 | 能 |
 | 1 官方一手 | Claude Code 更新日志（code.claude.com，逐版本）、Claude Code 每周摘要（补充来源） | 抓页面的 Markdown 版（网址后加 .md），解析 `<Update>` 条目 | 能 |
 | 1 官方一手 | ChatGPT 与 Codex 更新日志（learn.chatgpt.com，跳过 Codex CLI 的 GitHub 发版镜像）、OpenAI API 更新日志（developers.openai.com） | 前者解析页面，后者抓 Markdown 版 | 能 |

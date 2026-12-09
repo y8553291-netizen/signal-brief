@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INBOX = ROOT / "data" / "inbox"
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
-STALE_HOURS = 3
+STALE_HOURS = 7          # 正常每 3 小时抓一次，允许错过一轮再加上定时延迟
 FRESH_DIR = Path("/tmp/signal-inbox")
 FRESH_REUSE_MIN = 30
 
@@ -247,7 +247,7 @@ def main():
     if fresh_note:
         print("⚠ " + fresh_note + "。")
     if age is None or age > STALE_HOURS:
-        print("⚠ 收件箱已经 %s 小时没更新（正常每小时一次）：GitHub Actions 可能停了。"
+        print("⚠ 收件箱已经 %s 小时没更新（正常每 3 小时一次）：GitHub Actions 可能停了。"
               "不要只信收件箱，按信源规则用搜索补全，并在最终回复里提一句。" % ("%.0f" % age if age else "?"))
     gn_all = [s for s in status.get("sources", []) if s["id"].startswith("gn-")]
     gn_bad = [s for s in gn_all if not s["ok"]]

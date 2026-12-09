@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Signal 收件箱抓取脚本：按关注清单读各个信源，合并成最近 48 小时的候选。
 
-只用 Python 标准库。GitHub Actions 每小时跑一次（.github/workflows/inbox.yml）。
+只用 Python 标准库。GitHub Actions 每 3 小时跑一次（.github/workflows/inbox.yml）。
 
 输出（都在 data/inbox/）：
   items.json         最近 48 小时的候选条目，一条一行，按时间从新到旧

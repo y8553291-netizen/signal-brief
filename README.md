@@ -1,6 +1,6 @@
 # Signal
 
-Signal 每天东京时间（JST） 07:50 选编一期 AI 与前沿科技要闻。Claude 定时任务采集、核实并写入数据，GitHub Pages 发布网页和小组件数据。
+Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻。Claude 定时任务采集、核实并写入数据，GitHub Pages 发布网页和小组件数据。
 
 [项目仓库](https://github.com/y8553291-netizen/signal-brief) · [Signal 网页](https://y8553291-netizen.github.io/signal-brief/)
 
