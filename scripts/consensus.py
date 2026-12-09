@@ -1,6 +1,6 @@
 """共识打分：把收件箱里报同一件事的条目合并成「事件」，按几家独立来源在报来打分。
 
-不用模型，纯规则，每次读收件箱现算（inbox_view.py 和 fetch_inbox.py 都调用）。
+不用模型，纯规则，inbox_view.py 每次读收件箱时现算。
 中转站、聚合站只投票、只提供线索，出处永远是原始链接（role=primary 的条目才是原文）。
 
 做法：
@@ -160,22 +160,19 @@ def cluster(items, threshold=0.55, max_gap_hours=72):
             primary_links=[(it["sourceName"], it["url"]) for it in (official or primary)[:3]],
             ids=[it["id"] for it in its],
         ))
-    events.sort(key=lambda e: (e["real_outlets"] + e["editors"] * 0.5 + (2 if e["official"] else 0)), reverse=True)
+    events.sort(key=score, reverse=True)
     return events
 
 
-def level(e):
-    """共识档：高 / 中 / 低。真实发布方数 + 编辑票 + 官方是否发了。"""
-    score = e["real_outlets"] + 0.5 * e["editors"] + (2 if e["official"] else 0)
-    if score >= 9:
-        return "高"
-    if score >= 5:
-        return "中"
-    return "低"
-
-
 def score(e):
+    """共识分：真实发布方数 + 编辑票（每张半分）+ 官方发了加 2 分。"""
     return e["real_outlets"] + 0.5 * e["editors"] + (2 if e["official"] else 0)
+
+
+def level(e):
+    """共识档：高 / 中 / 低。"""
+    s = score(e)
+    return "高" if s >= 9 else "中" if s >= 5 else "低"
 
 
 def is_outside(e, min_score=5):

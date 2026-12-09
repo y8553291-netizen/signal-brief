@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """输出收件箱候选，默认覆盖最近 30 小时。
 
+收件箱不进仓库：第一次运行时现抓一份放在 /tmp/signal-inbox（约 1 分钟），30 分钟内复用，--fresh 强制重抓。
 共识事件按独立来源合并，圈外候选列出关注清单外的高共识事件。
 产品日志独立列入功能更新候选。标为「线索」的条目需查原文核实。
---fresh 先抓取临时快照，30 分钟内复用。
 --checked 输出抓取成功的来源名称，供 scan.checked 使用。
 """
-import shutil
 import subprocess
 import time
 import argparse
@@ -18,13 +17,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import consensus as K  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-INBOX = ROOT / "data" / "inbox"
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
-STALE_HOURS = 7          # 正常每 3 小时抓一次，允许错过一轮再加上定时延迟
-FRESH_DIR = Path("/tmp/signal-inbox")
-FRESH_REUSE_MIN = 30
+INBOX = Path("/tmp/signal-inbox")
+REUSE_MIN = 30
 
 LAYER1_ORDER = ["Anthropic/Claude", "OpenAI/ChatGPT", "Google/Gemini", "Meta/Muse", "英伟达", "苹果", "SpaceX",
                 "AI与教育", "留学与签证政策", "英语教学与语言培训行业"]
@@ -161,35 +157,19 @@ def print_events(items, args):
     print()
 
 
-def print_status(status):
-    sm = status.get("summary", {})
-    print("抓取状态：%d 个源，成功 %d，失败 %d；生成于 %s" % (
-        sm.get("sources", 0), sm.get("ok", 0), sm.get("failed", 0),
-        pdt(status.get("generatedAt")).astimezone(JST).strftime("%m-%d %H:%M") if pdt(status.get("generatedAt")) else "?"))
-    for s in status.get("sources", []):
-        mark = "OK  " if s["ok"] and not s.get("warn") else ("WARN" if s["ok"] else "FAIL")
-        mark = "STAL" if s["ok"] and s.get("stale") and not s.get("warn") else mark
-        print("  %s %-20s 抓到 %-5s 窗口内 %-4s 新增 %-4s %s" % (mark, s["id"], s["fetched"], s["inWindow"], s["new"],
-                                                          s.get("error") or s.get("warn") or s.get("stale") or ""))
-
-
-def refresh():
-    """抓取临时快照，失败时使用仓库中的收件箱并返回提示。"""
-    stamp = FRESH_DIR / ".refreshed"
-    if stamp.exists() and time.time() - stamp.stat().st_mtime < FRESH_REUSE_MIN * 60:
-        return FRESH_DIR, None
+def ensure_inbox(d, force):
+    """收件箱不存在、超过 30 分钟或要求重抓时现抓一份。失败时返回错误说明，不抛异常。"""
+    items = d / "items.json"
+    if not force and items.exists() and time.time() - items.stat().st_mtime < REUSE_MIN * 60:
+        return None
     try:
-        if FRESH_DIR.exists():
-            shutil.rmtree(FRESH_DIR)
-        shutil.copytree(INBOX, FRESH_DIR)      # 带上旧状态：页面变动监测要靠它判断哪些链接是新的
-        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "fetch_inbox.py"), "--out", str(FRESH_DIR)],
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "fetch_inbox.py"), "--out", str(d)],
                            capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
-            raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1:] or ["退出码 %d" % r.returncode])
-        stamp.write_text("ok")
-        return FRESH_DIR, None
+            return ((r.stderr or r.stdout).strip().splitlines() or ["退出码 %d" % r.returncode])[-1][:160]
     except Exception as e:      # 现抓失败不能挡住任务
-        return INBOX, "现抓失败（%s），使用仓库中的收件箱" % str(e)[:160]
+        return str(e)[:160]
+    return None
 
 
 def main():
@@ -197,26 +177,20 @@ def main():
     ap.add_argument("--hours", type=float, default=30)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--urls", action="store_true")
-    ap.add_argument("--status", action="store_true")
     ap.add_argument("--checked", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-events", action="store_true")
-    ap.add_argument("--dir", default=str(INBOX))
-    ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--dir", help="直接读这个目录里的收件箱，不现抓（测试用）")
+    ap.add_argument("--fresh", action="store_true", help="不复用 30 分钟内的结果，强制重抓")
     args = ap.parse_args()
-    d = Path(args.dir)
-    fresh_note = None
-    if args.fresh:
-        d, fresh_note = refresh()
+    d = Path(args.dir) if args.dir else INBOX
+    err = None if args.dir else ensure_inbox(d, args.fresh)
     try:
         doc = json.loads((d / "items.json").read_text(encoding="utf-8"))
         status = json.loads((d / "source-status.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
-        print("读不到收件箱（%s）。请按信源规则用搜索补全，并在最终回复里说明收件箱不可用。" % e)
+        print("⚠ 收件箱现抓失败（%s）。请按信源规则用搜索补全，并在最终回复里说明收件箱不可用。" % (err or e))
         return 1
-    if args.status:
-        print_status(status)
-        return 0
     if args.checked:
         ok = [s for s in status.get("sources", []) if s["ok"]]
         names = [s["name"] for s in ok if not s["id"].startswith("gn-")]
@@ -228,7 +202,6 @@ def main():
 
     now = datetime.now(UTC)
     gen = pdt(doc.get("generatedAt"))
-    age = (now - gen).total_seconds() / 3600 if gen else None
     lo = now - timedelta(hours=args.hours)
     items = []
     for it in doc.get("items", []):
@@ -247,20 +220,17 @@ def main():
 
     print("# 收件箱（东京时间 %s（JST）生成；最近 %g 小时内共 %d 条，下面按关注清单挑出相关的部分列出，实际列出的条数见末尾）" % (
         gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?", args.hours, len(items)))
-    if fresh_note:
-        print("⚠ " + fresh_note + "。")
-    if age is None or age > STALE_HOURS:
-        print("⚠ 收件箱已经 %s 小时没更新（正常每 3 小时一次）：GitHub Actions 可能停了。"
-              "不要只信收件箱，按信源规则用搜索补全，并在最终回复里提一句。" % ("%.0f" % age if age else "?"))
+    if err:
+        print("⚠ 这次现抓失败（%s），下面是 %s 的旧结果。" % (err, gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?"))
     gn_all = [s for s in status.get("sources", []) if s["id"].startswith("gn-")]
     gn_bad = [s for s in gn_all if not s["ok"]]
     if gn_all and len(gn_bad) * 2 >= len(gn_all):
         print("⚠ 谷歌新闻 %d 组里有 %d 组这次没抓到（%s）：关注对象的媒体报道会明显变少，第一层对象要用搜索逐个补查。" % (
             len(gn_all), len(gn_bad), gn_bad[0].get("error") or "未知"))
-    bad = [s for s in status.get("sources", []) if not s["ok"] and s.get("failStreak", 0) >= 3]
+    bad = [s for s in status.get("sources", []) if (not s["ok"] or s.get("warn")) and not s["id"].startswith("gn-")]
     if bad:
-        print("⚠ 连续失败 3 次以上的源（这些源当前没有数据，需要手动查）：" +
-              "；".join("%s（%s）" % (s["name"], s.get("error") or "未知") for s in bad))
+        print("⚠ 这次没抓到的源（需要时用搜索补查）：" +
+              "；".join("%s（%s）" % (s["name"], s.get("error") or s.get("warn") or "未知") for s in bad))
     print()
 
     if not args.no_events:
