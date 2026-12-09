@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Signal 收件箱抓取脚本：按关注清单读各个信源，合并成最近 48 小时的候选。
 
-只用 Python 标准库。GitHub Actions 每小时跑一次（.github/workflows/inbox.yml）。
+只用 Python 标准库，不保存任何状态，每次都是完整现抓（约 1 分钟）。
+早间任务通过 inbox_view.py 调用它，结果只放在临时目录，不进仓库。
 
-输出（都在 data/inbox/）：
+输出（默认在 /tmp/signal-inbox/）：
   items.json         最近 48 小时的候选条目，一条一行，按时间从新到旧
-  source-status.json 每个源这次抓取成功没有、抓到几条、连续失败几次
-  state.json         页面变动监测的记忆（已经见过哪些链接）
+  source-status.json 每个源这次抓取成功没有、抓到几条
 
 用法：
   python3 scripts/fetch_inbox.py                  # 抓取全部源并写文件
   python3 scripts/fetch_inbox.py --only openai,hn # 只抓指定的源（调试用）
   python3 scripts/fetch_inbox.py --dry-run        # 只打印结果，不写文件
-  python3 scripts/fetch_inbox.py --list           # 列出全部源
+  python3 scripts/fetch_inbox.py --list           # 列出全部源（层级、能否当出处、名称）
 
 条目字段：
   id, title, url, publishedAt（拿不到发布时间就是 null）, firstSeen, source, sourceName,
@@ -24,6 +24,7 @@
 """
 import argparse
 import concurrent.futures as cf
+import gzip
 import hashlib
 import html as htmlmod
 import json
@@ -42,10 +43,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inbox_config as C  # noqa: E402
-import consensus  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-INBOX = ROOT / "data" / "inbox"
+OUT = Path("/tmp/signal-inbox")
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
 
@@ -161,7 +161,14 @@ def http_get(url, accept="*/*", timeout=30, retries=None):
                 "User-Agent": C.USER_AGENT, "Accept": accept,
                 "Accept-Language": "en-US,en;q=0.8,zh-CN;q=0.6"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read(), r.headers.get("Content-Type", ""), r.geturl()
+                data = r.read()
+                # 有的站点（如 DeepMind 订阅源）不管请求头怎么写都返回 gzip，urllib 不会自动解压
+                if data[:2] == b"\x1f\x8b" or "gzip" in (r.headers.get("Content-Encoding") or "").lower():
+                    try:
+                        data = gzip.decompress(data)
+                    except OSError:
+                        pass
+                return r.status, data, r.headers.get("Content-Type", ""), r.geturl()
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 time.sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
@@ -345,43 +352,31 @@ def page_meta(html_text):
     if not pub:
         m = re.search(r'<time[^>]+datetime=["\']([^"\']+)["\']', html_text, re.I)
         pub = parse_dt(m.group(1)) if m else None
+    if not pub:
+        # 有的博客（如 Meta AI）不写任何日期元数据，只在正文开头写「July 9, 2026」：取正文里的第一个日期
+        m = re.search(r"(?is)<(?:main|article)\b.*", html_text)
+        d, _ = find_date(strip_html(m.group(0) if m else html_text)[:3000])
+        pub = datetime(d.year, d.month, d.day, tzinfo=UTC) if d else None
     return {"title": title, "published": pub, "description": meta("og:description", "description")}
 
 
-def parse_release_notes(html_text):
-    """发布说明页：日期做标题（h2/h3/h4），每条以整段加粗的段落或小标题开头。"""
-    m = re.search(r"(?is)<article.*?</article>", html_text)
-    body = m.group(0) if m else html_text
-    tokens = []
-    for mm in re.finditer(r"(?is)<h([1-5])[^>]*>(.*?)</h\1>|<p[^>]*>(.*?)</p>|<li[^>]*>(.*?)</li>", body):
-        if mm.group(2) is not None:
-            tokens.append(("h", strip_html(mm.group(2))))
-        else:
-            raw = mm.group(3) if mm.group(3) is not None else mm.group(4)
-            only_bold = re.fullmatch(r"\s*<(?:b|strong)[^>]*>(.*?)</(?:b|strong)>\s*", raw or "", re.S | re.I)
-            txt = strip_html(raw)
-            if not txt:
-                continue
-            tokens.append(("b" if only_bold else "p", txt))
-    entries, cur_date, cur = [], None, None
-    for kind, txt in tokens:
-        d, span = find_date(txt)
-        if kind == "h" and d and len(txt) <= 30:
-            cur_date, cur = d, None
+def parse_changelog_cards(html_text):
+    """claude.com/changelog 的卡片式页面：每张卡是一个 <article>，里面有日期、带链接的标题和一句摘要。"""
+    entries = []
+    for art in re.findall(r"(?is)<article[^>]*>.*?</article>", html_text):
+        dm = re.search(r'(?is)<[^>]+class="[^"]*postDate[^"]*"[^>]*>(.*?)</', art)
+        hm = re.search(r'(?is)<h[1-4][^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', art)
+        if not dm or not hm:
             continue
-        if cur_date is None:
+        d, _ = find_date(strip_html(dm.group(1)))
+        if not d:
             continue
-        if kind in ("b", "h"):
-            if kind == "h" and re.fullmatch(r"[A-Z][a-z]+ \d{4}", txt):
-                continue
-            cur = {"date": cur_date, "title": txt, "snippet": ""}
-            entries.append(cur)
-        elif kind == "p":
-            if cur is None:
-                cur = {"date": cur_date, "title": clip(txt, 80), "snippet": ""}
-                entries.append(cur)
-            elif not cur["snippet"]:
-                cur["snippet"] = txt
+        pm = re.search(r"(?is)<p[^>]*>(.*?)</p>", art[hm.end():])
+        url = hm.group(1)
+        if url.startswith("/"):
+            url = "https://claude.com" + url
+        entries.append({"date": d, "title": strip_html(hm.group(2)), "snippet": strip_html(pm.group(1)) if pm else "",
+                        "url": url})
     return entries
 
 
@@ -426,6 +421,9 @@ def _gn_noise(e):
     return org not in C.GN_KEEP_ORIGINS and bool(C.GN_STOCK_RE.search(e["title"]))
 
 
+ENRICH = 12     # 页面变动监测：每个源最多打开几篇文章页补发布时间
+
+
 def fetch_page_links(src, ctx):
     status, data, ctype, final = http_get(src["url"], accept="text/html,*/*")
     text = decode_html(data, ctype)
@@ -444,52 +442,49 @@ def fetch_page_links(src, ctx):
             continue
         seen.add(href)
         links.append((href, atext))
-    state = ctx["state"].get("pages", {}).get(src["id"], {})
-    known = state.get("seen", {})
-    baselined = bool(state.get("baselined"))
+    # 不记「见过哪些链接」：每条链接都要能确认发布日期在窗口内才收。
+    # 链接文字和网址里找不到日期时，打开文章页读发布时间（按页面顺序，每个源最多 ENRICH 篇）。
     now = ctx["now"]
-    entries, enrich_budget = [], src.get("enrich_first_run", 6) if not baselined else 6
-    new_seen = dict(known)
+    lo = now - timedelta(hours=C.WINDOW_HOURS)
+    entries, budget = [], ENRICH
     for href, atext in links:
-        is_new = href not in known
         title = title_from_anchor(atext)
         d, _ = find_date(atext)
         if not d:
             d, _ = find_date(href)
         pub = day_end(d, now) if d else None
-        if is_new:
-            weak = title.lower() in WEAK_TITLES or len(title) < 6
-            if src.get("enrich") and (weak or pub is None) and enrich_budget > 0:
-                enrich_budget -= 1
-                try:
-                    _, pd, pc, _ = http_get(href, accept="text/html,*/*", timeout=25, retries=0)
-                    meta = page_meta(decode_html(pd, pc))
-                    if meta["title"] and len(meta["title"]) >= 6:
-                        title = meta["title"]
-                    if meta["published"]:
-                        pub = meta["published"]
-                except FetchError:
-                    pass
-            if not title or title.lower() in WEAK_TITLES:
-                title = href.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-            new_seen[href] = iso(now)
-            # 第一次见到这个页面：只收能确认在窗口内的，其余只记下「见过」
-            if not baselined and not (pub and pub >= now - timedelta(hours=C.WINDOW_HOURS)):
+        if pub is not None and pub < lo:
+            continue
+        if pub is None or title.lower() in WEAK_TITLES or len(title) < 6:
+            if budget <= 0:
                 continue
-            entries.append(dict(title=title, url=href, published=pub, snippet="", origin="", guid=href,
-                                dateOnly=bool(d) and pub == day_end(d, now)))
-    if len(new_seen) > 400:
-        new_seen = dict(list(new_seen.items())[-400:])
-    return dict(entries=entries, fetched=len(links), http=status,
-                state_update={"pages": {src["id"]: {"seen": new_seen, "baselined": True}}})
+            budget -= 1
+            try:
+                _, pd, pc, _ = http_get(href, accept="text/html,*/*", timeout=25, retries=0)
+                meta = page_meta(decode_html(pd, pc))
+                if meta["title"] and len(meta["title"]) >= 6:
+                    title = meta["title"]
+                if meta["published"]:
+                    pub = meta["published"]
+            except FetchError:
+                pass
+        if not (pub and pub >= lo):
+            continue
+        if not title or title.lower() in WEAK_TITLES:
+            title = href.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        entries.append(dict(title=title, url=href, published=pub, snippet="", origin="", guid=href,
+                            dateOnly=bool(d) and pub == day_end(d, now)))
+    return dict(entries=entries, fetched=len(links), http=status)
 
 
 def fetch_release_notes(src, ctx):
     status, data, ctype, final = http_get(src["url"], accept="text/html,*/*")
     entries = []
-    parsed = parse_release_notes(decode_html(data, ctype))
+    parsed = parse_changelog_cards(decode_html(data, ctype))
+    if not parsed:
+        raise FetchError("没有解析到更新卡片，页面格式可能变了")
     for e in parsed[:20]:
-        entries.append(dict(title=e["title"], url=src["url"], published=day_end(e["date"], ctx["now"]),
+        entries.append(dict(title=e["title"], url=e.get("url") or src["url"], published=day_end(e["date"], ctx["now"]),
                             snippet=e["snippet"], origin="", guid="%s|%s" % (e["date"], e["title"]), dateOnly=True))
     return dict(entries=entries, fetched=len(parsed), http=status)
 
@@ -501,19 +496,6 @@ def md_plain(s):
     s = s.replace("\\[", "[").replace("\\]", "]").replace("\\_", "_")
     s = re.sub(r"[*`]+", "", s)
     return " ".join(s.split())
-
-
-def range_end_date(desc):
-    """「September 7–11, 2026」「August 31 – September 4, 2026」→ 周期的最后一天。"""
-    m = re.search(r"([A-Z][a-z]{2,8})?\.? ?(\d{1,2})\s*[–—-]\s*(?:([A-Z][a-z]{2,8})\.? )?(\d{1,2}),? (\d{4})", desc or "")
-    if m:
-        mon = MONTHS.get((m.group(3) or m.group(1) or "")[:3].lower())
-        try:
-            if mon:
-                return date(int(m.group(5)), mon, int(m.group(4)))
-        except ValueError:
-            pass
-    return find_date(desc)[0]
 
 
 _BOLD_LINE = re.compile(r"\*\*([^*]+)\*\*")
@@ -530,8 +512,8 @@ def _section_key(name):
 
 
 def parse_bold_blocks(text):
-    """页面改成渲染后的 Markdown 时的格式：
-    「**版本号或 Week 37**」单独一行，下一行是日期，后面是「**Added**」这样的小标题加列表。"""
+    """Claude Code 更新日志的 Markdown 版：
+    「**版本号**」单独一行，下一行是日期，后面是「**Added**」这样的小标题加列表。"""
     lines = [ln.strip() for ln in text.splitlines()]
     n = len(lines)
 
@@ -568,48 +550,18 @@ def parse_bold_blocks(text):
     return out
 
 
-def parse_update_blocks(text):
-    """Claude Code 更新日志、每周摘要。先按 Mintlify 的 <Update label=".." description=".."> 块解析，
-    解析不到再按渲染后的加粗标题格式解析。"""
-    blocks = _parse_update_tags(text)
-    return blocks or parse_bold_blocks(text)
-
-
-def _parse_update_tags(text):
-    out = []
-    for m in re.finditer(r'<Update label="([^"]+)" description="([^"]*)"[^>]*>(.*?)</Update>', text, re.S):
-        label, desc, body = m.group(1), m.group(2), m.group(3)
-        sections, cur = {}, "_"
-        for ln in body.splitlines():
-            ln = ln.strip()
-            if not ln:
-                continue
-            mh = re.fullmatch(r"\*\*([^*]+)\*\*", ln)
-            if mh:
-                cur = mh.group(1).strip().lower()
-                continue
-            if ln.startswith(("* ", "- ")):
-                sections.setdefault(cur, []).append(md_plain(ln[2:]))
-            elif not ln.startswith(("[", "<")):
-                sections.setdefault(cur, []).append(md_plain(ln))
-        out.append(dict(label=label, desc=desc, sections=sections))
-    return out
-
-
 def fetch_changelog_update(src, ctx):
     status, data, ctype, final = http_get(src["url"], accept="text/markdown,text/plain,*/*", timeout=60)
-    blocks = parse_update_blocks(data.decode("utf-8", errors="replace"))
+    blocks = parse_bold_blocks(data.decode("utf-8", errors="replace"))
     if not blocks:
         raise FetchError("没有解析到更新条目，页面格式可能变了")
     entries = []
     for b in blocks[:src.get("take", 15)]:
-        d = range_end_date(b["desc"]) if src.get("range_dates") else find_date(b["desc"])[0]
+        d = find_date(b["desc"])[0]
         if not d:
             continue
         sec = b["sections"]
         feats = sec.get("added", []) + sec.get("changed", [])
-        if not feats:                      # 每周摘要没有 Added / Changed 小标题，整段都是正文
-            feats = [x for k, v in sec.items() if k not in ("fixed", "fixes") for x in v]
         if not feats:
             feats = [x for v in sec.values() for x in v]
         head = clip(feats[0], 90) if feats else ""
@@ -644,7 +596,8 @@ def fetch_changelog_api(src, ctx):
             cur["lines"].append(ln.strip())
     for b in blocks[:src.get("take", 15)]:
         lines = b["lines"]
-        tags = lines[0] if lines and re.match(r"^(Feature|Update|Deprecation|Fix|Launch|Release)[^.]*·", lines[0]) else ""
+        # 第一行是标签行，如「Feature · API: v1/...」，也可能只有一个词「Update」
+        tags = lines[0] if lines and re.match(r"^(?:Feature|Update|Deprecation|Fix|Launch|Release)(?:\s*·.*)?$", lines[0]) else ""
         paras = [md_plain(x) for x in (lines[1:] if tags else lines) if not x.startswith("```")]
         if not paras:
             continue
@@ -855,7 +808,7 @@ def tag_item(src, title, snippet, region=None):
     return watch, topics, layer, flags
 
 
-def build_item(src, e, now, prev):
+def build_item(src, e, now):
     pub = e.get("published")
     if pub and (pub.hour, pub.minute, pub.second) == (0, 0, 0) and not e.get("eventAt"):
         e = dict(e, published=day_end(pub.date(), now), dateOnly=True)      # 只有日期的发布时间，按当天结束算
@@ -868,9 +821,8 @@ def build_item(src, e, now, prev):
     watch, topics, layer, flags = tag_item(src, title, snippet, e.get("region"))
     if src.get("keep_only_tagged") and not (watch or topics):
         return None
-    old = prev.get(iid, {})
     it = dict(id=iid, title=clip(title, 200), url=url, publishedAt=iso(e.get("published")),
-              firstSeen=old.get("firstSeen") or iso(now), source=src["id"], sourceName=src["name"],
+              firstSeen=iso(now), source=src["id"], sourceName=src["name"],
               tier=e.get("tier") or src["tier"], role=src["role"], region=e.get("region") or src.get("region", "intl"),
               layer=layer, watch=watch, topics=topics, flags=flags)
     if e.get("dateOnly"):
@@ -902,13 +854,6 @@ def sort_key(it):
 
 
 # ---------------------------------------------------------------- 主流程 ----
-def load_json(path, default):
-    try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return default
-
-
 def write_items(path, generated, items):
     lines = ",\n".join("  " + json.dumps(i, ensure_ascii=False, separators=(",", ":")) for i in items)
     head = '{"generatedAt":"%s","windowHours":%d,"count":%d,"items":[\n' % (generated, C.WINDOW_HOURS, len(items))
@@ -917,40 +862,21 @@ def write_items(path, generated, items):
 
 def run(sources, out_dir, dry=False):
     now = now_utc()
-    prev_doc = load_json(out_dir / "items.json", {})
-    prev = {i["id"]: i for i in prev_doc.get("items", []) if "id" in i}
-    state = load_json(out_dir / "state.json", {"pages": {}})
-    prev_status = {s["id"]: s for s in load_json(out_dir / "source-status.json", {}).get("sources", [])}
-    ctx = {"now": now, "state": state}
-
+    ctx = {"now": now}
     results = {}
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(fetch_source, s, ctx): s for s in sources}
         for f in cf.as_completed(futs):
             results[futs[f]["id"]] = f.result()
 
-    merged = dict(prev)
-    per_source_new = {}
+    merged = {}
     for src in sources:
-        r = results[src["id"]]
-        if r.get("state_update"):
-            for k, v in r["state_update"].items():
-                state.setdefault(k, {}).update(v)
-        entries = sorted(r["entries"], key=lambda e: e.get("published") or now, reverse=True)
-        entries = entries[: src.get("limit", 60)] if src["type"] != "page_links" else entries
-        fresh = set()
-        for e in entries:
-            it = build_item(src, e, now, prev)
-            if not it or not in_window(it, now):
-                continue
-            if it["id"] not in prev:
-                fresh.add(it["id"])
-            merged[it["id"]] = it
-        n_new = len(fresh)
-        per_source_new[src["id"]] = n_new
-
-    items = [i for i in merged.values() if in_window(i, now)]
-    items.sort(key=sort_key, reverse=True)
+        entries = sorted(results[src["id"]]["entries"], key=lambda e: e.get("published") or now, reverse=True)
+        for e in entries[: src.get("limit", 60)]:
+            it = build_item(src, e, now)
+            if it and in_window(it, now):
+                merged[it["id"]] = it
+    items = sorted(merged.values(), key=sort_key, reverse=True)
 
     counts = {}
     for i in items:
@@ -958,70 +884,32 @@ def run(sources, out_dir, dry=False):
     statuses = []
     for src in sources:
         r = results[src["id"]]
-        old = prev_status.get(src["id"], {})
         ok = r["error"] is None
-        pubs = [e["published"] for e in r["entries"] if e.get("published")]
-        newest = iso(max(pubs)) if pubs else old.get("newestItemAt")        # 这个源手上最新一条的发布时间（不受 48 小时窗口限制）
-        last_new = iso(now) if per_source_new.get(src["id"]) else old.get("lastNewAt")   # 上次收进新内容的时间
         st = dict(id=src["id"], name=src["name"], type=src["type"], url=src.get("url") or src.get("q"),
                   tier=src["tier"], ok=ok, http=r.get("http"), error=r["error"], fetched=r["fetched"],
-                  inWindow=counts.get(src["id"], 0), new=per_source_new.get(src["id"], 0), ms=r["ms"],
-                  lastOkAt=iso(now) if ok else old.get("lastOkAt"),
-                  failStreak=0 if ok else (old.get("failStreak", 0) + 1),
-                  newestItemAt=newest, lastNewAt=last_new)
+                  inWindow=counts.get(src["id"], 0), ms=r["ms"])
         if r.get("dropped"):
             st["dropped"] = r["dropped"]              # 谷歌新闻里被过滤掉的股价/财经转载条数
         if ok and r["fetched"] == 0:
             st["warn"] = "解析到 0 条，页面或订阅源结构可能变了"
-        elif ok and newest:
-            # 抓取成功但最新一条已经很旧：要么这个源真的没更新，要么页面结构变了、解析到的是旧内容
-            nd = parse_dt(newest)
-            days = src.get("stale_days", C.STALE_DAYS)
-            if nd and (now - nd).days >= days:
-                st["stale"] = "最新一条是 %d 天前，确认是源没更新还是解析出了问题" % (now - nd).days
         statuses.append(st)
-    # 这次没跑的源（--only 调试时）保留上次的状态
-    ran = {s["id"] for s in statuses}
-    known = {s["id"] for s in C.SOURCES if s.get("enabled", True)}     # 已停用或删掉的源，旧状态不再保留
-    statuses += [s for sid, s in prev_status.items() if sid not in ran and sid in known]
     ok_n = sum(1 for s in statuses if s["ok"])
     status_doc = dict(generatedAt=iso(now), summary=dict(sources=len(statuses), ok=ok_n, failed=len(statuses) - ok_n,
                                                          items=len(items)), sources=statuses)
-
-    event_log = None
-    try:
-        by_id = {i["id"]: i for i in items}
-        event_log = consensus.update_log(load_json(out_dir / "events-log.json", {}),
-                                         consensus.cluster(items, threshold=0.5), by_id, now)
-    except Exception as e:      # 共识打分出错不能拖垮抓取
-        print("共识打分失败（不影响抓取）：%s %s" % (type(e).__name__, e), file=sys.stderr)
-
-    # 抓取节奏记录：每次运行的时间，保留 14 天，周复盘用它看 GitHub 定时触发有没有掉队
-    runs = [r for r in state.get("runs", []) if (parse_dt(r) or now) >= now - timedelta(days=14)]
-    state["runs"] = runs + [iso(now)]
-
     if not dry:
         out_dir.mkdir(parents=True, exist_ok=True)
         write_items(out_dir / "items.json", iso(now), items)
-        if event_log is not None:
-            (out_dir / "events-log.json").write_text(json.dumps(event_log, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         (out_dir / "source-status.json").write_text(json.dumps(status_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        (out_dir / "state.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return items, status_doc
 
 
-def print_report(items, status_doc, only_ran=None):
-    print("\n%-22s %-4s %-6s %-6s %-5s %-6s %s" % ("源", "结果", "抓到", "窗口内", "新增", "耗时ms", "说明"))
+def print_report(status_doc):
+    print("\n%-30s %-4s %-6s %-6s %-6s %s" % ("源", "结果", "抓到", "窗口内", "耗时ms", "说明"))
     for s in status_doc["sources"]:
-        if only_ran and s["id"] not in only_ran:
-            continue
         mark = "OK" if s["ok"] and not s.get("warn") else ("WARN" if s["ok"] else "FAIL")
-        note = s.get("error") or s.get("warn") or s.get("stale") or ""
-        if s["ok"] and s.get("stale") and not s.get("warn"):
-            mark = "STALE"
-        print("%-22s %-4s %-6s %-6s %-5s %-6s %s" % (s["id"], mark, s["fetched"], s["inWindow"], s["new"], s["ms"], note))
+        print("%-30s %-4s %-6s %-6s %-6s %s" % (s["id"], mark, s["fetched"], s["inWindow"], s["ms"], s.get("error") or s.get("warn") or ""))
     sm = status_doc["summary"]
-    print("\n共 %d 个源：成功 %d，失败 %d；收件箱现有 %d 条（最近 %d 小时）" % (sm["sources"], sm["ok"], sm["failed"], sm["items"], C.WINDOW_HOURS))
+    print("\n共 %d 个源：成功 %d，失败 %d；最近 %d 小时共 %d 条" % (sm["sources"], sm["ok"], sm["failed"], C.WINDOW_HOURS, sm["items"]))
 
 
 def main():
@@ -1029,12 +917,12 @@ def main():
     ap.add_argument("--only", help="只抓这些源，逗号分隔")
     ap.add_argument("--dry-run", action="store_true", help="只打印结果，不写文件")
     ap.add_argument("--list", action="store_true", help="列出全部源")
-    ap.add_argument("--out", default=str(INBOX), help="输出目录（默认 data/inbox）")
+    ap.add_argument("--out", default=str(OUT), help="输出目录（默认 /tmp/signal-inbox）")
     args = ap.parse_args()
-    sources = [s for s in C.SOURCES if s.get("enabled", True)]
+    sources = C.SOURCES
     if args.list:
         for s in sources:
-            print("%-22s %-14s %s" % (s["id"], s["type"], s.get("url") or s.get("q")))
+            print("T%d %-7s %-30s %s" % (s["tier"], "一手" if s["role"] == "primary" else "线索", s["id"], s["name"]))
         return 0
     only = None
     if args.only:
@@ -1045,7 +933,7 @@ def main():
             return 2
         sources = [s for s in sources if s["id"] in only]
     items, status_doc = run(sources, Path(args.out), dry=args.dry_run)
-    print_report(items, status_doc, only_ran=only)
+    print_report(status_doc)
     return 0
 
 

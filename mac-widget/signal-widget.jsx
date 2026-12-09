@@ -201,12 +201,15 @@ export const command = (dispatch) =>
     .catch((e) => dispatch({ type: "ERROR", error: String(e) }));
 
 export const updateState = (event, prev) => {
-  if (event.type === "DATA") return { data: event.data, error: null };
+  if (event.type === "DATA") {
+    if (event.data && event.data.cats) Object.assign(CATS, event.data.cats);
+    return { data: event.data, error: null };
+  }
   if (event.type === "ERROR") return { ...prev, error: event.error }; // 断网时保留上次内容
   return prev;
 };
 
-// 分类：[浅色, 深色, 色块大字]
+// 分类：[浅色, 深色, 色块大字]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
   model: ["#0071e3", "#2997ff", "模型"],
   policy: ["#8944ab", "#bf5af2", "政策"],

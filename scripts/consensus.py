@@ -1,6 +1,6 @@
 """共识打分：把收件箱里报同一件事的条目合并成「事件」，按几家独立来源在报来打分。
 
-不用模型，纯规则，每次读收件箱现算（inbox_view.py 和 fetch_inbox.py 都调用）。
+不用模型，纯规则，inbox_view.py 每次读收件箱时现算。
 中转站、聚合站只投票、只提供线索，出处永远是原始链接（role=primary 的条目才是原文）。
 
 做法：
@@ -160,87 +160,22 @@ def cluster(items, threshold=0.55, max_gap_hours=72):
             primary_links=[(it["sourceName"], it["url"]) for it in (official or primary)[:3]],
             ids=[it["id"] for it in its],
         ))
-    events.sort(key=lambda e: (e["real_outlets"] + e["editors"] * 0.5 + (2 if e["official"] else 0)), reverse=True)
+    events.sort(key=score, reverse=True)
     return events
 
 
-def level(e):
-    """共识档：高 / 中 / 低。真实发布方数 + 编辑票 + 官方是否发了。"""
-    score = e["real_outlets"] + 0.5 * e["editors"] + (2 if e["official"] else 0)
-    if score >= 9:
-        return "高"
-    if score >= 5:
-        return "中"
-    return "低"
-
-
 def score(e):
+    """共识分：真实发布方数 + 编辑票（每张半分）+ 官方发了加 2 分。"""
     return e["real_outlets"] + 0.5 * e["editors"] + (2 if e["official"] else 0)
+
+
+def level(e):
+    """共识档：高 / 中 / 低。"""
+    s = score(e)
+    return "高" if s >= 9 else "中" if s >= 5 else "低"
 
 
 def is_outside(e, min_score=5):
     """圈外候选：没命中关注清单和雷达领域，不是融资/人事/股价，不是中国区消息，共识够高。"""
     return (not e["watch"] and not e["topics"] and score(e) >= min_score
             and not ({"money_people", "domestic"} & set(e["flags"])))
-
-
-# ---------------------------------------------------------------- 事件日志 ----
-LOG_DAYS = 21
-
-
-def _iso(t):
-    return t.astimezone(JST).isoformat(timespec="seconds") if t else None
-
-
-def update_log(log, events, items_by_id, now):
-    """把这次算出的事件并进滚动日志（data/inbox/events-log.json，保留 21 天），每周复盘靠它。
-    只记共识中档以上的事件和圈外候选；按条目 id 重合来认「还是同一件事」（收件箱只留 48 小时，事件会逐步长大）。"""
-    entries = log.get("events", [])
-    by_id = {}
-    for k, en in enumerate(entries):
-        for i in en["ids"]:
-            by_id[i] = k
-    for e in events:
-        lv = level(e)
-        outside = is_outside(e)
-        if lv == "低" and not outside:
-            continue
-        urls = [items_by_id[i]["url"] for i in e["ids"]
-                if i in items_by_id and not items_by_id[i]["source"].startswith("gn-")][:12]
-        hit = next((by_id[i] for i in e["ids"] if i in by_id), None)
-        rec = dict(
-            title=e["title"], first=_iso(e["first"]), last=_iso(e["last"]),
-            maxScore=round(score(e), 1), maxOutlets=e["real_outlets"], official=e["official"],
-            watch=e["watch"], topics=e["topics"], flags=e["flags"], outside=outside,
-            outlets=e["outlet_names"][:14], editors=e["editor_names"], urls=urls,
-            primaryLinks=e["primary_links"], ids=e["ids"][:60])
-        if hit is None:
-            entries.append(rec)
-            for i in rec["ids"]:
-                by_id[i] = len(entries) - 1
-            continue
-        old = entries[hit]
-        first = min(filter(None, (parse_timestamp(old.get("first")), e["first"])), default=None)
-        rec["first"] = _iso(first)
-        rec["title"] = old["title"] if old.get("maxScore", 0) >= rec["maxScore"] else rec["title"]
-        rec["maxScore"] = max(old.get("maxScore", 0), rec["maxScore"])
-        rec["maxOutlets"] = max(old.get("maxOutlets", 0), rec["maxOutlets"])
-        rec["official"] = old.get("official") or rec["official"]
-        rec["outside"] = old.get("outside") or rec["outside"]
-        rec["outlets"] = sorted(set(old.get("outlets", [])) | set(rec["outlets"]))[:14]
-        rec["editors"] = sorted(set(old.get("editors", [])) | set(rec["editors"]))
-        rec["urls"] = (old.get("urls", []) + [u for u in rec["urls"] if u not in old.get("urls", [])])[:16]
-        rec["ids"] = list(dict.fromkeys(old.get("ids", []) + rec["ids"]))[-60:]
-        entries[hit] = rec
-        for i in rec["ids"]:
-            by_id[i] = hit
-    cutoff = now - timedelta(days=LOG_DAYS)
-    retained = []
-    for entry in entries:
-        first = parse_timestamp(entry.get("first"))
-        last = parse_timestamp(entry.get("last"))
-        stamp = last or first
-        if stamp and stamp >= cutoff:
-            retained.append(dict(entry, first=_iso(first), last=_iso(last)))
-    entries = retained
-    return dict(updatedAt=_iso(now), days=LOG_DAYS, events=entries)

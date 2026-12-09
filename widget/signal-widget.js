@@ -5,7 +5,7 @@
 
 const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
-// 每个分类：[浅色主屏的颜色, 深色主屏的颜色, 色块上的大字]
+// 每个分类：[浅色主屏的颜色, 深色主屏的颜色, 色块上的大字]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
   model:    ["#0071e3", "#2997ff", "模型"],
   policy:   ["#8944ab", "#bf5af2", "政策"],
@@ -138,6 +138,7 @@ function rows(parent, items, size) {
 
 async function build() {
   const data = await getData();
+  if (data && data.cats) Object.assign(CATS, data.cats);
   const fam = config.widgetFamily || "medium";
   const w = new ListWidget();
   w.url = SITE;

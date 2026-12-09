@@ -1,7 +1,7 @@
 """收件箱的信源清单和打标规则。
 
 watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎么贴标签」。
-加一个源 = 在 SOURCES 里加一行；删一个源 = 删一行（或把 enabled 设成 False）。
+加一个源 = 在 SOURCES 里加一行；删一个源 = 删一行。这里是信源名单的唯一出处，文档不再逐个列源。
 
 字段说明（SOURCES 里每一项）：
   id        唯一英文名，用在条目 id 和 source-status 里
@@ -17,7 +17,6 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
   layer     没有命中任何对象时的默认层：2 雷达领域，3 日程，0 清单外
   watch_requires  "ai" / "study"：只有标题或摘要里出现对应关键词，才贴上默认的 watch
   default_topics  这个源的题材完全对口时，所有条目直接贴上这些雷达领域标签（如 ["自动驾驶"]）
-  stale_days  抓取成功但最新一条超过这么多天就在状态里标 stale，默认 STALE_DAYS
   keep_only_tagged  True：没贴上任何 watch/topic 的条目直接丢掉（用于信息量大的综合源）
   rumor_prone  True：爆料类来源，按传闻规则处理
   limit     每次最多取多少条（取最新的）
@@ -28,7 +27,6 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
 import re
 
 WINDOW_HOURS = 48
-STALE_DAYS = 30        # 抓取成功但最新一条超过这么多天，状态里标 stale（单个源可用 stale_days 覆盖）
 
 # ---- 谷歌新闻过滤----
 # 谷歌新闻占收件箱八成以上，其中大量是股价、财经转载。采集规则排除融资、人事和股价（watchlist.md「不看的」）。
@@ -130,11 +128,6 @@ SOURCES = [
     # ===== 第一层 · 官方一手 =====
     dict(id="openai", name="OpenAI 官网", type="rss", url="https://openai.com/news/rss.xml",
          tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], limit=40),
-    # 由早间任务直查：help.openai.com 对所有机房 IP 返回 Cloudflare 人机验证（403），GitHub 上抓不到。
-    # 改由早晚定时任务用网页读取工具直接读这个页面，见 tasks/morning.md 第 5 步。
-    dict(id="chatgpt-notes", name="ChatGPT 发布说明", type="release_notes", enabled=False,
-         url="https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-         tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], kind="changelog"),
     # OpenAI 的另外两份更新日志。ChatGPT 桌面端 / Codex 的页面原先在 developers.openai.com/codex/changelog，
     # 现在跳转到 learn.chatgpt.com；GitHub 发版镜像（Codex CLI 0.xxx 这类）不收，只收官方写的条目。
     dict(id="openai-chatgpt-codex-changelog", name="ChatGPT 与 Codex 更新日志（OpenAI）", type="changelog_codex",
@@ -144,22 +137,18 @@ SOURCES = [
          url="https://developers.openai.com/api/docs/changelog.md", link="https://developers.openai.com/api/docs/changelog",
          take=15, tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], kind="changelog", limit=15),
     dict(id="anthropic-news", name="Anthropic 新闻页", type="page_links", url="https://www.anthropic.com/news",
-         link_re=r"^https://www\.anthropic\.com/news/[a-z0-9\-]+$", fix_relative="https://www.anthropic.com",
-         enrich=True, tier=1, role="primary", region="intl", watch=["Anthropic/Claude"]),
+         link_re=r"^https://www\.anthropic\.com/news/(?!(?:announcements|features|partnerships|policy|product|safeguards|security)$)[a-z0-9\-]+$",  # 跳过分类页
+         tier=1, role="primary", region="intl", watch=["Anthropic/Claude"]),
     dict(id="claude-notes", name="Claude 发布说明", type="release_notes",
-         url="https://support.claude.com/en/articles/12138966-release-notes",
+         url="https://claude.com/changelog",   # 原 support.claude.com 发布说明页已 302 跳到这里
          tier=1, role="primary", region="intl", watch=["Anthropic/Claude"], kind="changelog"),
-    # Claude Code 更新日志（逐版本，官方文档站，内容来自 GitHub CHANGELOG.md）和每周摘要
-    # （就是邮件里的 "This week in Claude Code"；摘要页 9 月中旬之后没再更新，所以只当补充）。
+    # Claude Code 更新日志（逐版本，官方文档站，内容来自 GitHub CHANGELOG.md）。
+    # 每周摘要页（whats-new）9 月中旬后停更，已停用。
     # 抓的是页面的 Markdown 版（网址后加 .md），比 HTML 好解析；条目链接指向给人看的页面。
     dict(id="claude-code-changelog", name="Claude Code 更新日志", type="changelog_update",
          url="https://code.claude.com/docs/en/changelog.md", link="https://code.claude.com/docs/en/changelog",
          label="Claude Code", take=15, tier=1, role="primary", region="intl", watch=["Anthropic/Claude"],
          kind="changelog", limit=15),
-    dict(id="claude-code-weekly", name="Claude Code 每周摘要", type="changelog_update",
-         url="https://code.claude.com/docs/en/whats-new.md", link="https://code.claude.com/docs/en/whats-new",
-         label="Claude Code 每周摘要", range_dates=True, take=4, stale_days=60, tier=1, role="primary", region="intl",
-         watch=["Anthropic/Claude"], kind="changelog", limit=4),
     dict(id="deepmind", name="Google DeepMind 博客", type="rss", url="https://deepmind.google/blog/rss.xml",
          tier=1, role="primary", region="intl", watch=["Google/Gemini"], limit=30),
     dict(id="google-ai", name="Google AI 栏目", type="rss",
@@ -168,14 +157,15 @@ SOURCES = [
     dict(id="google-research", name="Google Research 博客", type="rss", url="https://research.google/blog/rss/",
          tier=1, role="primary", region="intl", watch=["Google/Gemini"], limit=20),
     dict(id="meta-ai", name="Meta AI 博客", type="page_links", url="https://ai.meta.com/blog/",
-         link_re=r"^https://ai\.meta\.com/blog/[a-z0-9\-]+/?$", enrich=True, enrich_first_run=8,
+         link_re=r"^https://ai\.meta\.com/blog/[a-z0-9\-]+/?$",
          tier=1, role="primary", region="intl", watch=["Meta/Muse"]),
     dict(id="nvidia-blog", name="英伟达博客", type="rss", url="https://blogs.nvidia.com/feed/",
          tier=1, role="primary", region="intl", watch=["英伟达"], limit=30),
     dict(id="nvidia-news", name="英伟达新闻中心", type="rss", url="https://nvidianews.nvidia.com/releases.xml",
          tier=1, role="primary", region="intl", watch=["英伟达"], limit=30),
+    # x.ai/news 会跳转到 spacexsi.com/news，两个域名都认
     dict(id="xai-news", name="xAI 新闻页", type="page_links", url="https://x.ai/news",
-         link_re=r"^https://x\.ai/news/[a-z0-9\-]+/?$", enrich=True, enrich_first_run=6,
+         link_re=r"^https://(?:x\.ai|spacexsi\.com)/news/[a-z0-9.\-]+/?$",
          tier=1, role="primary", region="intl", watch=[], layer=2),
     dict(id="apple-newsroom", name="Apple Newsroom", type="rss", url="https://www.apple.com/newsroom/rss-feed.rss",
          tier=1, role="primary", region="intl", watch=["苹果"], limit=30),
@@ -214,11 +204,8 @@ SOURCES = [
     dict(id="ielts", name="雅思官方（IELTS）", type="page_links", url="https://ielts.org/news-and-insights",
          link_re=r"^https://ielts\.org/news-and-insights/[a-z0-9\-]+$",
          tier=1, role="primary", region="intl", watch=["留学与签证政策"]),
-    # 停用：博客全是教语法、下棋的内容营销，一周 4 条线索没有一条是新闻；多邻国真正的动向由谷歌新闻的语言学习两个查询覆盖
-    dict(id="duolingo", name="多邻国博客", type="rss", url="https://blog.duolingo.com/feed/", enabled=False,
-         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=20),
     dict(id="moe", name="教育部（工作动态）", type="page_links", url="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
-         link_re=r"^https?://www\.moe\.gov\.cn/.*/t\d{8}_\d+\.html$", fix_relative="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
+         link_re=r"^https?://www\.moe\.gov\.cn/.*/t\d{8}_\d+\.html$",
          tier=1, role="primary", region="cn", watch=["AI与教育"], watch_requires="ai", keep_only_tagged=True),
     dict(id="jyb", name="中国教育报", type="page_links", url="http://www.jyb.cn/",
          link_re=r"^https?://www\.jyb\.cn/.*/t\d{8}_\d+\.html$", watch=["AI与教育"], watch_requires="ai",
@@ -261,9 +248,6 @@ SOURCES = [
          tier=3, role="primary", region="intl", watch=[], layer=2, limit=10, keep_only_tagged=True),
     dict(id="ieee-semis", name="IEEE Spectrum 半导体", type="rss", url="https://spectrum.ieee.org/feeds/topic/semiconductors.rss",
          tier=3, role="primary", region="intl", watch=[], layer=2, limit=30, default_topics=["芯片"]),
-    # 停用：EE Times 对 GitHub 机房 IP 返回 403（本机能读，Actions 上读不到）；芯片由 IEEE Spectrum 半导体和 Techmeme 覆盖
-    dict(id="eetimes", name="EE Times", type="rss", url="https://www.eetimes.com/feed/", enabled=False,
-         tier=3, role="primary", region="intl", watch=[], layer=2, limit=20, keep_only_tagged=True),
     dict(id="ieee-biomed", name="IEEE Spectrum 生物医学", type="rss", url="https://spectrum.ieee.org/feeds/topic/biomedical.rss",
          tier=3, role="primary", region="intl", watch=[], layer=2, limit=30, keep_only_tagged=True),
     dict(id="stat-neuro", name="STAT 神经科学", type="rss", url="https://www.statnews.com/topic/neuroscience/feed/",

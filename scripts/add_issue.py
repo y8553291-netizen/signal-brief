@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Signal数据脚本。
+"""Signal 数据脚本。
 
 用法：
   python3 scripts/add_issue.py path/to/issue.json          # 校验并写入一期，然后重建索引
   python3 scripts/add_issue.py path/to/issue.json --force  # 覆盖同名一期
-  python3 scripts/add_issue.py path/to/issue.json --no-metrics  # 发刊时跳过每日指标
   python3 scripts/add_issue.py --exists 2026-09-30-1morning  # 已存在则退出码 0，否则 1
   python3 scripts/add_issue.py --recent 3                  # 打印最近 N 期（定时任务去重用）
   python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/ 和 data/latest.json
@@ -20,8 +19,7 @@
   title  标题（30 字以内）
   body   1–3 句说明
   score  重要度 1–10（打分标准见 README）
-  tier   lead（头条）| must（必看，0–3 条）| brief（其余）
-         早间一期恰好 1 条 lead；晚间一期没有 lead，只有 must / brief
+  tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
   [{"product": "Claude Code", "text": "一句话说明可感知的变化（60 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
@@ -32,7 +30,7 @@
 写入的文件：
   data/issues/<key>.json   单期原始数据
   data/index.json          网页读取的日期目录：每天有哪几期、当天标题（很小）
-  data/days/<date>.json    网页按需加载的某一天全部内容（早间 + 晚间）
+  data/days/<date>.json    网页按需加载的某一天全部内容（期刊、专题、新模型卡）
   data/specials/<slug>.json 发布会专题，挂在所属日期的页面最上方
   data/models/<slug>.json   新模型卡（排第几、怎么用上），挂在模型发布那天的页面最上方
   data/latest.json         小组件读取：最新一期的摘要（当天新出了模型卡或专题时，头条换成它）
@@ -50,10 +48,18 @@ MODELS = ROOT / "data" / "models"
 # 新模型卡：只有在综合指数上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-CATS = {"model", "policy", "product", "biz", "china", "research"}
+# 分类颜色的唯一来源：[浅色, 深色, 标签]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+CAT_STYLE = {
+    "model":    ["#0071e3", "#2997ff", "模型"],
+    "policy":   ["#8944ab", "#bf5af2", "政策"],
+    "product":  ["#1a8a4a", "#30d158", "产品"],
+    "biz":      ["#d45a00", "#ff9f0a", "商业"],
+    "china":    ["#d70015", "#ff453a", "中国"],
+    "research": ["#00809a", "#40c8e0", "研究"],
+}
+CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
-EDITIONS = {"morning": "1", "evening": "2"}
-KEY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[12](morning|evening)$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def fail(msg):
@@ -73,14 +79,16 @@ def normalize_created_at(value):
 
 def normalize(d):
     """校验一期数据并按档位、分数排序。出错直接退出。"""
-    d.pop("skipped", None)
+    d.pop("skipped", None)          # 旧版提示词的字段，已不再使用，直接丢弃
     for f in ("key", "date", "edition", "createdAt", "headline", "items"):
         if f not in d:
             fail(f"缺少字段 {f}")
-    if d["edition"] not in EDITIONS:
-        fail(f"edition 只能是 {sorted(EDITIONS)}")
-    expect = f'{d["date"]}-{EDITIONS[d["edition"]]}{d["edition"]}'
-    if d["key"] != expect or not KEY_RE.match(d["key"]):
+    if not DATE_RE.match(str(d["date"])):
+        fail("date 格式应为 YYYY-MM-DD（东京时间（JST））")
+    if d["edition"] != "morning":
+        fail("edition 只能是 morning（每天只出早间一期）")
+    expect = f'{d["date"]}-1morning'
+    if d["key"] != expect:
         fail(f'key 应为 {expect}，实际是 {d["key"]}')
     d["createdAt"] = normalize_created_at(d["createdAt"])
     items = d["items"]
@@ -105,9 +113,8 @@ def normalize(d):
     for it in leads:
         if not it.get("summary") or len(it["summary"]) > 45:
             fail("头条需要 summary（一句话摘要，40 字以内）")
-    want = 1 if d["edition"] == "morning" else 0
-    if len(leads) != want:
-        fail(f"{'早间一期的头条（lead）必须恰好 1 条' if want else '晚间一期不能有头条（lead）'}，现在是 {len(leads)} 条")
+    if len(leads) != 1:
+        fail(f"头条（lead）必须恰好 1 条，现在是 {len(leads)} 条")
     if len(musts) > 3:
         fail(f"必看（must）最多 3 条，现在是 {len(musts)} 条")
     items.sort(key=lambda it: (TIERS[it["tier"]], -it["score"]))
@@ -122,7 +129,7 @@ def normalize(d):
                 fail(f"updates[{i}] 需要 product（产品名，14 字以内，例如 ChatGPT、Claude Code）")
             if not u.get("text") or len(u["text"]) > 60:
                 fail(f"updates[{i}] 需要 text（一句话，60 字以内）")
-            if u.get("date") and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(u["date"])):
+            if u.get("date") and not DATE_RE.match(str(u["date"])):
                 fail(f"updates[{i}].date 格式应为 YYYY-MM-DD")
             srcs = u.get("sources")
             if not isinstance(srcs, list) or not srcs or not all(
@@ -144,7 +151,7 @@ def normalize_special(d):
             fail(f"专题缺少字段 {f}")
     if not SLUG_RE.match(d["slug"]):
         fail("slug 只能用小写字母、数字和连字符，例如 openai-devday-2026")
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", d["date"]):
+    if not DATE_RE.match(d["date"]):
         fail("date 格式应为 YYYY-MM-DD（发布会开始当天，按东京时间（JST））")
     if d["cat"] not in CATS:
         fail(f"cat 只能是 {sorted(CATS)}")
@@ -188,7 +195,7 @@ def normalize_model(d, force=False):
             fail(f"新模型卡缺少字段 {f}")
     if not SLUG_RE.match(d["slug"]):
         fail("slug 只能用小写字母、数字和连字符，例如 gemini-4-argon")
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", d["date"]):
+    if not DATE_RE.match(d["date"]):
         fail("date 格式应为 YYYY-MM-DD（模型发布当天，按东京时间（JST））")
     d["createdAt"] = normalize_created_at(d["createdAt"])
     if len(d["name"]) > 28:
@@ -197,7 +204,7 @@ def normalize_model(d, force=False):
         fail("color 是这款模型的官方品牌主题色，写成 #RRGGBB，例如 Claude 是 #D97757；拿不准就不写（默认黑色）")
     bd = d["board"]
     rows = bd.get("rows")
-    if not bd.get("source") or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(bd.get("asof", ""))):
+    if not bd.get("source") or not DATE_RE.match(str(bd.get("asof", ""))):
         fail("board 需要 source（榜单名称和版本）和 asof（取数日期 YYYY-MM-DD）")
     if not isinstance(rows, list) or not 6 <= len(rows) <= 10:
         fail("board.rows 要 6–10 行：榜上排在最前面的模型，每个模型一行（同一模型的不同档位只留最高分那一档）")
@@ -256,10 +263,13 @@ def load_all():
     return out
 
 
+def _brief(it):
+    return {"cat": it["cat"], "title": it["title"], "tier": it["tier"]}
+
+
 def rebuild():
-    issues = load_all()
-    specials = load_specials()
-    models = load_models()
+    issues = {x["date"]: x for x in load_all()}          # 每天一期
+    specials, models = load_specials(), load_models()
     sp_by_date, md_by_date = {}, {}
     for sp in specials:
         sp_by_date.setdefault(sp["date"], []).append(sp)
@@ -268,86 +278,73 @@ def rebuild():
     # 网页先读一份很小的日期目录，翻到哪天再加载那一天的文件，所有历史都能翻到
     days_dir = ROOT / "data" / "days"
     days_dir.mkdir(parents=True, exist_ok=True)
-    by_date = {}
-    for x in issues:
-        by_date.setdefault(x["date"], []).append(x)
     index = []
-    for date in sorted(set(by_date) | set(sp_by_date) | set(md_by_date)):
-        day = sorted(by_date.get(date, []), key=lambda x: x["key"])
-        sps = sp_by_date.get(date, [])
-        mds = md_by_date.get(date, [])
+    for date in sorted(set(issues) | set(sp_by_date) | set(md_by_date)):
+        x, sps, mds = issues.get(date), sp_by_date.get(date, []), md_by_date.get(date, [])
+        day = [x] if x else []
         (days_dir / f"{date}.json").write_text(
             json.dumps({"date": date, "issues": day, "specials": sps, "models": mds}, ensure_ascii=False, indent=1), encoding="utf-8")
-        main = next((x for x in day if x["edition"] == "morning"), day[0] if day else None)
-        stamps = [x["createdAt"] for x in day] + [sp["createdAt"] for sp in sps] + [md["createdAt"] for md in mds]
+        stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
-                      "headline": main["headline"] if main else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
+                      "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
                       "updatedAt": max(stamps),
-                      "count": sum(len(x["items"]) for x in day),
+                      "count": len(x["items"]) if x else 0,
                       "specials": [{"slug": sp["slug"], "title": sp["title"]} for sp in sps],
                       "models": [{"slug": md["slug"], "name": md["name"]} for md in mds]})
     (ROOT / "data" / "index.json").write_text(
         json.dumps({"generatedAt": datetime.now(JST).isoformat(timespec="seconds"),
-                    "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
-    old = ROOT / "data" / "issues.json"
-    if old.exists():
-        old.unlink()
+                    "cats": CAT_STYLE, "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # 小组件数据：最新一天的头条和其余要闻。当天新写了模型卡或专题时，头条换成它。
     latest = {"date": None, "headline": "", "updatedAt": None, "count": 0, "lead": None, "items": []}
+    newest = max(issues) if issues else ""
     last_sp = specials[-1] if specials else None
     # 新模型卡常常在发布后一两天、等榜单出分才补上，挂在发布那天；按写入时间找最新一张
     last_md = max(models, key=lambda m: m["createdAt"]) if models else None
-    newest = issues[0]["date"] if issues else ""
     if last_md and last_md["createdAt"][:10] >= newest and (not last_sp or last_md["createdAt"][:10] >= last_sp["date"]):
-        # 最新一天新出了模型卡：小组件头条换成「XX：排第几」+ 怎么用上，下面列当天其余要闻
         day = max(newest, last_md["date"])
-        todays = [x for x in issues if x["date"] == day]
-        items = sorted([it for x in todays for it in x["items"]], key=lambda it: (TIERS[it["tier"]], -it["score"]))
+        x = issues.get(day)
         u = last_md["use"][0]
         latest = {
             "date": day,
-            "headline": (next((x["headline"] for x in todays if x["edition"] == "morning"), None) or f'{last_md["name"]} 发布'),
-            "updatedAt": max([last_md["createdAt"]] + [x["createdAt"] for x in todays]),
-            "count": len(items),
+            "headline": x["headline"] if x else f'{last_md["name"]} 发布',
+            "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
+            "count": len(x["items"]) if x else 0,
             "lead": {"cat": "model", "title": f'{last_md["name"]}：综合排名{last_md["rankText"]}',
                      "summary": f'{u["where"]} {u["value"]}' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
-            "items": [{"cat": it["cat"], "title": it["title"], "tier": it["tier"]} for it in items][:5],
+            "items": [_brief(it) for it in (x["items"] if x else [])][:5],
         }
-    elif last_sp and (not issues or last_sp["date"] >= issues[0]["date"]):
-        # 最新一天有专题：小组件头条显示专题，下面列当天其余要闻
+    elif last_sp and last_sp["date"] >= newest:
         day = last_sp["date"]
-        todays = [x for x in issues if x["date"] == day]
-        items = sorted([it for x in todays for it in x["items"]], key=lambda it: (TIERS[it["tier"]], -it["score"]))
+        x = issues.get(day)
+        items = x["items"] if x else []
+        summ = last_sp["summary"]
         latest = {
             "date": day,
             "headline": last_sp["title"],
-            "updatedAt": max([last_sp["createdAt"]] + [x["createdAt"] for x in todays]),
+            "updatedAt": max([last_sp["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(items) + len(last_sp["highlights"]),
-            "lead": {"cat": last_sp["cat"], "title": last_sp["title"], "summary": last_sp["summary"][:48] + ("…" if len(last_sp["summary"]) > 48 else ""),
-                     "special": last_sp["slug"]},
+            "lead": {"cat": last_sp["cat"], "title": last_sp["title"],
+                     "summary": summ[:48] + ("…" if len(summ) > 48 else ""), "special": last_sp["slug"]},
             "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:2]] +
-                      [{"cat": it["cat"], "title": it["title"], "tier": it["tier"]} for it in items])[:5],
+                      [_brief(it) for it in items])[:5],
         }
     elif issues:
-        # 一天一页：当天的早间和晚间合在一起
-        day = issues[0]["date"]
-        todays = [x for x in issues if x["date"] == day]
-        main = next((x for x in todays if x["edition"] == "morning"), todays[-1])
-        items = [it for x in todays for it in x["items"]]
-        items.sort(key=lambda it: (TIERS[it["tier"]], -it["score"]))
+        x = issues[newest]
+        items = x["items"]                    # 写入时已按档位和分数排好
         lead = next((it for it in items if it["tier"] == "lead"), items[0])
         first = re.split(r"(?<=[。！？])", lead["body"])[0].strip()
         latest = {
-            "date": day,
-            "headline": main["headline"],
-            "updatedAt": max(x["createdAt"] for x in todays),
+            "date": newest,
+            "headline": x["headline"],
+            "updatedAt": x["createdAt"],
             "count": len(items),
             "lead": {"cat": lead["cat"], "title": lead["title"],
                      "summary": lead.get("summary") or (first if len(first) <= 50 else first[:48] + "…")},
-            "items": [{"cat": it["cat"], "title": it["title"], "tier": it["tier"]}
-                      for it in items if it is not lead][:5],
+            "items": [_brief(it) for it in items if it is not lead][:5],
         }
+    latest["cats"] = CAT_STYLE
     (ROOT / "data" / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已重建：{len(issues)} 期、{len(specials)} 份专题、{len(models)} 张新模型卡，最新 {latest['date']}")
 
@@ -397,20 +394,6 @@ def main(argv):
         print(json.dumps(load_all()[:n], ensure_ascii=False, indent=1))
         return
     raw = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    try:
-        import metrics
-    except ImportError:
-        metrics = None
-    try:
-        if metrics is not None:
-            skipped = metrics.extract_skipped(raw)
-        else:
-            skipped = raw.pop("skipped", None)
-            if skipped is not None and not isinstance(skipped, list):
-                raise ValueError("skipped 必须是数组")
-    except ValueError as e:
-        fail(str(e))
     d = normalize(raw)
     dest = ISSUES / f'{d["key"]}.json'
     if dest.exists() and "--force" not in argv:
@@ -418,13 +401,6 @@ def main(argv):
     dest.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已写入 {dest.relative_to(ROOT)}")
     rebuild()
-    if "--no-metrics" not in argv and metrics is not None:
-        try:
-            path = metrics.write_daily_metrics(d, skipped=skipped, root=ROOT)
-        except (OSError, ValueError, KeyError, TypeError) as e:
-            print(f"警告：未能记录每日指标（{e}）", file=sys.stderr)
-        else:
-            print(f"已记录指标 {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

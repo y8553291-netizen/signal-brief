@@ -1,6 +1,6 @@
 # Signal
 
-Signal 每天东京时间（JST） 07:50 选编一期 AI 与前沿科技要闻。Claude 定时任务采集、核实并写入数据，GitHub Pages 发布网页和小组件数据。
+Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻。Claude 定时任务现抓信源、核实并写入数据，GitHub Pages 从 `main` 发布网页和小组件数据。
 
 [项目仓库](https://github.com/y8553291-netizen/signal-brief) · [Signal 网页](https://y8553291-netizen.github.io/signal-brief/)
 
@@ -11,11 +11,12 @@ Signal 每天东京时间（JST） 07:50 选编一期 AI 与前沿科技要闻�
 | `index.html` | 简报网页 |
 | `data/issues/` | 单期原始数据 |
 | `data/index.json`、`data/days/`、`data/latest.json` | 日期索引、每日页面数据和小组件数据，由脚本重建 |
-| `data/metrics/` | 发刊时生成的每日质量指标和高共识事件取舍记录 |
 | `scripts/add_issue.py` | 校验、写入及重建索引 |
-| `scripts/fetch_inbox.py`、`scripts/inbox_config.py` | 定时抓取与信源配置 |
-| `scripts/inbox_view.py` | 按关注清单展示收件箱、共识事件和功能更新候选 |
-| `scripts/metrics.py`、`scripts/weekly_review.py` | 每日指标和每周信源复盘 |
+| `scripts/fetch_inbox.py`、`scripts/inbox_config.py` | 抓取逻辑与信源名单（`--list` 查看全部源） |
+| `scripts/inbox_view.py` | 现抓收件箱，按关注清单展示共识事件、各层候选和功能更新候选 |
+| `scripts/consensus.py` | 把多家来源报道的同一件事合并成事件，数独立来源 |
+| `tasks/morning.md`、`tasks/special.md` | 早间定时任务和手动专题任务的提示词 |
+| `tests/` | 离线测试：`python3 -m unittest discover -s tests` |
 | `watchlist.md`、`sources.md` | 关注清单、采集门槛和出处规则 |
 | `specials.md`、`models.md` | 发布会专题和新模型卡规范 |
 | `widget/loader.js`、`widget/signal-widget.js` | Scriptable 加载器和小组件 |
