@@ -75,6 +75,9 @@ def normalize_created_at(value):
         fail("createdAt 不是 ISO 8601 时间")
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=JST)
+    now = datetime.now(JST).replace(microsecond=0)
+    if stamp > now:                 # 不能写未来时间：任务有时会把发刊时间估成整点或往后取整，按实际写入时间算
+        stamp = now
     return stamp.astimezone(JST).isoformat()
 
 

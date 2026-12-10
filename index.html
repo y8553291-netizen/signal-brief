@@ -261,7 +261,8 @@ function dateCN(d){
   const weekday=weekdayFormatter.format(new Date(d+"T00:00:00+09:00"));
   return `${month}月${day}日 ${weekday}`;
 }
-function hhmm(iso){try{return new Date(iso).toLocaleTimeString("zh-CN",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}catch(e){return""}}
+// 东京时间 HH:MM。自己按 +9 小时换算，不用 toLocaleTimeString：各浏览器（尤其 iOS Safari）对 hourCycle 等选项的处理不一致
+function hhmm(iso){const t=Date.parse(iso);if(isNaN(t))return"";const d=new Date(t+9*36e5),p=n=>String(n).padStart(2,"0");return p(d.getUTCHours())+":"+p(d.getUTCMinutes())}
 function src(list){const ok=(list||[]).filter(s=>/^https?:\/\//.test(s.url||""));return ok.length?h("div",{class:"src"},ok.map(s=>h("a",{href:s.url,target:"_blank",rel:"noopener"},s.name||"来源"))):null}
 function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])||((b.score||0)-(a.score||0)))}
 

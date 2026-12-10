@@ -89,6 +89,13 @@ class PublishTests(DataTestCase):
         self.assertEqual(latest["items"], [{"cat": "product", "title": "次要动态", "tier": "brief"}])
         self.assertEqual(set(latest["cats"]), add_issue.CATS)
 
+    def test_future_created_at_is_clamped_to_now(self):
+        before = datetime.now(JST).replace(microsecond=0)
+        self.publish(dict(self.issue, createdAt=(before + timedelta(minutes=9)).isoformat()))
+        stamp = datetime.fromisoformat(self.read_json(self.issues / f"{self.key}.json")["createdAt"])
+        self.assertTrue(before <= stamp <= datetime.now(JST))
+        self.assertEqual(stamp.utcoffset(), timedelta(hours=9))
+
     def test_exists_flag(self):
         self.publish()
         with self.assertRaises(SystemExit) as cm:
