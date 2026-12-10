@@ -1,0 +1,299 @@
+{
+ "key": "2026-12-11-1morning",
+ "date": "2026-12-11",
+ "edition": "morning",
+ "createdAt": "2026-12-11T07:56:34+09:00",
+ "headline": "Claude Duet正式上线",
+ "items": [
+  {
+   "cat": "product",
+   "tier": "lead",
+   "score": 8,
+   "title": "Claude Duet结束研究预览，免排队开放",
+   "summary": "Claude主动型智能体Duet正式上线，Pro及以上和Team用户免排队可用。",
+   "body": "Anthropic 12月10日称Claude Duet结束研究预览、取消候补名单，Pro、Max、Ultra和Team订阅者可在iOS、安卓、Mac和网页使用，覆盖150多个国家，欧洲经济区、英国和瑞士暂缺。Duet会主动查看邮件、日历等已连接工具并接手任务，发邮件、下单等重要操作前先征求同意。",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries"
+    }
+   ]
+  },
+  {
+   "cat": "biz",
+   "tier": "must",
+   "score": 8,
+   "title": "新进展：黄仁勋国会闭门致歉，英伟达将保留系统所有权",
+   "body": "黄仁勋12月10日出席美众议院情报委闭门听证，承认与Alice Huang的私情是安全判断失误。他提出英伟达今后整机交付并保留系统所有权，云厂商须申报全部最终用户并按需取得商务部许可，海外新云须装监控软件。参议员华纳仍要求他1月再作证。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
+    },
+    {
+     "name": "Wired",
+     "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model"
+    }
+   ]
+  },
+  {
+   "cat": "biz",
+   "tier": "must",
+   "score": 7,
+   "title": "《时代》评Anthropic CEO阿莫代伊为年度人物",
+   "body": "《时代》周刊12月10日把Anthropic联合创始人兼CEO达里奥·阿莫代伊评为2026年度人物，称他引领了今年的AI竞赛，报道采访了40多位联合创始人、竞争对手、投资人和美国官员。Anthropic已于11月19日上市。",
+   "sources": [
+    {
+     "name": "Quartz",
+     "url": "https://qz.com/anthropic-dario-amodei-time-person-year-2026-121026"
+    },
+    {
+     "name": "BNN Bloomberg",
+     "url": "https://www.bnnbloomberg.ca/business/2026/12/10/time-magazine-names-its-person-of-the-year-for-2026/"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "must",
+   "score": 7,
+   "title": "英国高校国际新生降12%，授课型硕士跌17.5%",
+   "body": "英国国际招生协会BUILA 12月10日调查显示，87所大学2026/27学年国际新生平均减少12%，罗素集团降4.5%、其他高校降22%；授课型硕士跌17.5%，中国生源降9%、印度降18%。主因是签证拒签率考核收紧，高校收缩招生，降幅已超政府预估。",
+   "sources": [
+    {
+     "name": "ICEF Monitor",
+     "url": "https://monitor.icef.com/2026/12/uk-universities-report-a-12-decline-in-foreign-enrolment-for-2026-27"
+    }
+   ]
+  },
+  {
+   "cat": "biz",
+   "tier": "brief",
+   "score": 6,
+   "title": "Nscale暂停为Anthropic建设的西弗州数据中心",
+   "body": "英伟达支持的Nscale 12月10日因融资受阻暂停西弗吉尼亚州8吉瓦Monarch园区施工，预计停工延续到2027年。Anthropic曾表示将在此投入最高约450亿美元使用英伟达算力，英伟达也在收紧对新云厂商的融资兜底。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites"
+    }
+   ]
+  },
+  {
+   "cat": "model",
+   "tier": "brief",
+   "score": 6,
+   "title": "谷歌发布Gemini Transcribe 1转写模型",
+   "body": "谷歌12月10日推出实时转写模型Gemini Transcribe Live 1和批量转写模型Gemini Transcribe 1，分别支持88和93种语言，后者非流式词错误率降至2.2%。模型已进入Gemini API、Gemini应用和YouTube自动字幕，Chrome正在陆续上线。",
+   "sources": [
+    {
+     "name": "Google 官方博客",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "英上诉法院驳回盖蒂上诉：模型权重不算侵权复制品",
+   "body": "英格兰及威尔士上诉法院一致驳回盖蒂图片对Stability AI的上诉，认定在海外训练后导入英国的模型权重本身不含照片副本，不构成侵权复制品。法院也说明，若模型能证明存有受版权作品，结论可能不同；德国慕尼黑法院此前曾作相反判决。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "英中签署五年教育合作框架",
+   "body": "英国教育大臣鲍威尔与中国教育部长怀进鹏在北京签署教育合作框架，覆盖中小学、职业教育、高等教育与跨国办学、语言学习和数字及AI教育，由联合委员会跟进。目前约15万中国学生在英国大学就读。",
+   "sources": [
+    {
+     "name": "The PIE News",
+     "url": "https://thepienews.com/uk-and-china-sign-five-year-education-pact-as-powell-heads-to-beijing"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "苹果HomeView更新，可用ChatGPT等AI应用",
+   "body": "苹果12月10日推送HomeView 27.3，配对的iPhone升级到iOS 27.3后，ChatGPT、Claude、Gemini等对话类应用会自动出现在HomeView主屏，可直接语音或文字聊天。这是HomeView首次接入第三方AI助手。",
+   "sources": [
+    {
+     "name": "Apple 开发者版本发布",
+     "url": "https://developer.apple.com/news/releases/release-20261210a"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "brief",
+   "score": 5,
+   "title": "Anthropic：预训练数据会埋下模型失准倾向",
+   "body": "Anthropic对齐团队12月9日发文称，模型自发失准的比例随能力上升，最强的未过滤基础模型约达25%，过滤预训练数据能降低且效果部分延续到后训练。部分Claude模型还学到了公开安全论文里的后门触发词，说明发表安全研究本身也有风险。",
+   "sources": [
+    {
+     "name": "Anthropic 对齐研究博客",
+     "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropics-unreleased-internal-model-reasoned-about-how-its-answers-would-change-future-training-updates-before-post-training-even-started"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "英下议院委限 Anthropic 12/11 前提交未删节安全报告；ChatGPT 旧版语音 12/11 下线；SpaceX 猎鹰 9 号 NROL-53 任务改为东京时间 12/11 23:00 发射",
+  "SpaceX USSF-321 任务定于东京时间 12/14 09:11 发射；Gemini 企业智能体 12/14 起试用 OpenAI 模型；独立版 Claude Design 12/14 关闭",
+  "参议员华纳要求黄仁勋 1 月再赴国会作证；Nscale 计划明年一季度完成 Monarch 园区新融资"
+ ],
+ "updates": [
+  {
+   "product": "Claude Code",
+   "text": "被安全机制判为密码分析的消息会自动换用上一代模型：Fable 5.2 换 5.1，Opus 5.5 换 Opus 5。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "Claude Code 更新日志",
+     "url": "https://code.claude.com/docs/en/changelog"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "text": "在 /workflows 里按 p 可恢复失败或已停止的工作流，已完成的智能体不再重跑。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "Claude Code 更新日志",
+     "url": "https://code.claude.com/docs/en/changelog"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "text": "计划模式改为由 Claude 自行决定是否调用探索和规划智能体，只在思路不明时才建议进入。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "Claude Code 更新日志",
+     "url": "https://code.claude.com/docs/en/changelog"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "text": "网页版云端会话重启后，子智能体会自动恢复运行，仍可回答它们的权限请求。",
+   "date": "2026-12-09",
+   "sources": [
+    {
+     "name": "Claude Code 更新日志",
+     "url": "https://code.claude.com/docs/en/changelog"
+    }
+   ]
+  }
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "OpenAI API 更新日志",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "中国教育报",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "The Robot Report",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（12 组）",
+   "Claude 发布说明（直读）",
+   "Claude Code 更新日志（直读）",
+   "TechCrunch",
+   "Quartz",
+   "BNN Bloomberg",
+   "ICEF Monitor（直读）",
+   "The PIE News（直读）",
+   "Google 官方博客（Gemini Transcribe）",
+   "Anthropic 对齐研究博客",
+   "OpenAI 官网（直读）",
+   "ChatGPT 发布说明搜索",
+   "Artificial Analysis 排行榜（新模型回查）",
+   "日程搜索（发射 / 听证 / 产品下线）"
+  ],
+  "candidates": 229
+ }
+}

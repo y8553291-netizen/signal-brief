@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T07:56:36+09:00",
+ "generatedAt": "2026-12-11T07:56:53+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -94,6 +94,14 @@
    "headline": "谷歌企业智能体全球上线",
    "updatedAt": "2026-12-10T08:05:00+09:00",
    "count": 9,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-11",
+   "headline": "Claude Duet正式上线",
+   "updatedAt": "2026-12-11T07:56:34+09:00",
+   "count": 10,
    "specials": [],
    "models": []
   }

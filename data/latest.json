@@ -1,37 +1,37 @@
 {
- "date": "2026-12-10",
- "headline": "谷歌企业智能体全球上线",
- "updatedAt": "2026-12-10T08:05:00+09:00",
- "count": 9,
+ "date": "2026-12-11",
+ "headline": "Claude Duet正式上线",
+ "updatedAt": "2026-12-11T07:56:34+09:00",
+ "count": 10,
  "lead": {
   "cat": "product",
-  "title": "谷歌Gemini企业智能体全球上线，可选用Claude",
-  "summary": "谷歌企业智能体全球开放，可选用Claude，OpenAI模型14日起试用。"
+  "title": "Claude Duet结束研究预览，免排队开放",
+  "summary": "Claude主动型智能体Duet正式上线，Pro及以上和Team用户免排队可用。"
  },
  "items": [
   {
    "cat": "biz",
-   "title": "新进展：英伟达补交季报，披露多部门调查",
+   "title": "新进展：黄仁勋国会闭门致歉，英伟达将保留系统所有权",
+   "tier": "must"
+  },
+  {
+   "cat": "biz",
+   "title": "《时代》评Anthropic CEO阿莫代伊为年度人物",
    "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "ChatGPT遇暴力倾向对话将警告、终止并可暂停账号",
+   "title": "英国高校国际新生降12%，授课型硕士跌17.5%",
    "tier": "must"
   },
   {
-   "cat": "research",
-   "title": "OpenAI公布ChatGPT单次查询耗电耗水实测",
-   "tier": "must"
-  },
-  {
-   "cat": "product",
-   "title": "Rivian车载助手接入Claude与OpenAI语音模型",
+   "cat": "biz",
+   "title": "Nscale暂停为Anthropic建设的西弗州数据中心",
    "tier": "brief"
   },
   {
-   "cat": "policy",
-   "title": "据报CIA首次向美国AI公司共享对华绝密情报",
+   "cat": "model",
+   "title": "谷歌发布Gemini Transcribe 1转写模型",
    "tier": "brief"
   }
  ],
