@@ -1,37 +1,37 @@
 {
- "date": "2026-12-11",
- "headline": "Claude Duet正式上线",
- "updatedAt": "2026-12-11T07:56:34+09:00",
- "count": 10,
+ "date": "2026-12-12",
+ "headline": "OpenAI推GPT-6.3 Astra",
+ "updatedAt": "2026-12-12T07:55:22+09:00",
+ "count": 6,
  "lead": {
-  "cat": "product",
-  "title": "Claude Duet结束研究预览，免排队开放",
-  "summary": "Claude主动型智能体Duet正式上线，Pro及以上和Team用户免排队可用。"
+  "cat": "model",
+  "title": "OpenAI发布GPT-6.3 Astra，可直接听懂音视频",
+  "summary": "新旗舰原生理解音视频，Codex可连续工作一天。"
  },
  "items": [
   {
-   "cat": "biz",
-   "title": "新进展：黄仁勋国会闭门致歉，英伟达将保留系统所有权",
-   "tier": "must"
-  },
-  {
-   "cat": "biz",
-   "title": "《时代》评Anthropic CEO阿莫代伊为年度人物",
-   "tier": "must"
-  },
-  {
    "cat": "policy",
-   "title": "英国高校国际新生降12%，授课型硕士跌17.5%",
+   "title": "Anthropic上调风险评估，下一代模型预训练推迟",
    "tier": "must"
   },
   {
-   "cat": "biz",
-   "title": "Nscale暂停为Anthropic建设的西弗州数据中心",
+   "cat": "research",
+   "title": "Anthropic研究：多数情景下AI将加速自我改进",
    "tier": "brief"
   },
   {
-   "cat": "model",
-   "title": "谷歌发布Gemini Transcribe 1转写模型",
+   "cat": "biz",
+   "title": "新进展：议员对黄仁勋证词不满，扩大查出口管制",
+   "tier": "brief"
+  },
+  {
+   "cat": "product",
+   "title": "Mozilla借GPT-6 Cyber找出146个火狐漏洞",
+   "tier": "brief"
+  },
+  {
+   "cat": "product",
+   "title": "Chrome版Gemini可自动套用已存技能",
    "tier": "brief"
   }
  ],

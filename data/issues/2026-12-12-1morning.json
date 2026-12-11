@@ -1,0 +1,216 @@
+{
+ "key": "2026-12-12-1morning",
+ "date": "2026-12-12",
+ "edition": "morning",
+ "createdAt": "2026-12-12T07:55:22+09:00",
+ "headline": "OpenAI推GPT-6.3 Astra",
+ "items": [
+  {
+   "cat": "model",
+   "tier": "lead",
+   "score": 9,
+   "title": "OpenAI发布GPT-6.3 Astra，可直接听懂音视频",
+   "summary": "新旗舰原生理解音视频，Codex可连续工作一天。",
+   "body": "OpenAI 12月11日发布新旗舰GPT-6.3 Astra，能直接处理声音和视频，捕捉语气、背景声和细微动作；Codex与API新增持续模式，可就一个任务工作数小时乃至一天。ChatGPT和Codex向Plus及以上付费用户推送，Plus等档用量为上一代3倍，API价格不变。",
+   "sources": [
+    {
+     "name": "OpenAI 官网",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "must",
+   "score": 8,
+   "title": "Anthropic上调风险评估，下一代模型预训练推迟",
+   "body": "Anthropic 12月10日更新8月风险报告：失准风险由「很低」调为「低」，AI自动化研发风险由「低」改为「不确定」，主因是目前没有前沿公司能防住顶级攻击者窃取模型权重。下一代前沿模型的预训练推迟到1月，安全和对齐进展不理想还会再推迟。",
+   "sources": [
+    {
+     "name": "Anthropic 新闻页",
+     "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "brief",
+   "score": 6,
+   "title": "Anthropic研究：多数情景下AI将加速自我改进",
+   "body": "Anthropic网站发布一项六人研究，用219种情景推演AI是否接近递归自我改进，几乎所有情景都显示未来两年进展加快。作者主观判断，到2028年底AI更可能在多数认知任务上远超最强人类，且一旦加速开始，冻结算力作用有限。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029"
+    }
+   ]
+  },
+  {
+   "cat": "biz",
+   "tier": "brief",
+   "score": 6,
+   "title": "新进展：议员对黄仁勋证词不满，扩大查出口管制",
+   "body": "黄仁勋出席众议院情报委闭门听证后，多名共和党议员表示疑虑未消，称不确定这是犯罪还是严重失职。据《华尔街日报》报道，议员正借此调查商务部的芯片出口管制执行情况。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress"
+    },
+    {
+     "name": "Wired",
+     "url": "https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "Mozilla借GPT-6 Cyber找出146个火狐漏洞",
+   "body": "OpenAI公布案例：Mozilla围绕GPT-6 Cyber搭建智能体流程，自动检查火狐代码、用模糊测试验证并给出复现用例和修复建议，约三周报告146个漏洞，其中17个高危。最终补丁仍由工程师编写和审核。",
+   "sources": [
+    {
+     "name": "OpenAI 官网",
+     "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "Chrome版Gemini可自动套用已存技能",
+   "body": "谷歌12月10日更新Chrome中的Gemini：保存的技能会在网页和任务匹配时自动套用，也能通过对话创建技能并附上参考文件，每个技能可单独关闭自动使用。更新面向所有已开通Gemini in Chrome的桌面用户。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "GPT-6.3 Astra 的 Artificial Analysis 综合排名（OpenAI 自报 64.0，略低于 Claude Fable 5.2）",
+  "SpaceX USSF-321 任务定于东京时间 12/14 09:11 发射；独立版 Claude Design 12/14 关闭；Gemini 企业智能体 12/14 起试用 OpenAI 模型",
+  "Anthropic 下一代前沿模型预训练定于 1 月开始；参议员华纳要求黄仁勋 1 月再赴国会作证"
+ ],
+ "updates": [
+  {
+   "product": "Claude",
+   "text": "Cowork里的Dispatch已停用，可改用云端Cowork或Projects，30天内可在桌面端设置中导出数据。",
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/dispatch-is-now-retired"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "text": "收到的作品邀请即使发到别的邮箱，也能用现有Claude账号接受。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
+    }
+   ]
+  },
+  {
+   "product": "ChatGPT iOS",
+   "text": "云端任务和配对电脑的回复可朗读，文件查看器可直接分享，云端任务无需保存环境也能附照片。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "ChatGPT 与 Codex 更新日志",
+     "url": "https://learn.chatgpt.com/docs/changelog#codex-2026-12-10-mobile"
+    }
+   ]
+  },
+  {
+   "product": "Codex",
+   "text": "Codex应用侧栏可一键折叠所有项目，代码审查可开启「最近」回看打开过的PR。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "ChatGPT 与 Codex 更新日志",
+     "url": "https://learn.chatgpt.com/docs/changelog#codex-2026-12-10-app"
+    }
+   ]
+  }
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "OpenAI API 更新日志",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "中国教育报",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "The Robot Report",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（12 组）",
+   "ChatGPT 发布说明（搜索）",
+   "Artificial Analysis 排行榜"
+  ],
+  "candidates": 211
+ }
+}

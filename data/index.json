@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T07:56:53+09:00",
+ "generatedAt": "2026-12-12T07:55:36+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -102,6 +102,14 @@
    "headline": "Claude Duet正式上线",
    "updatedAt": "2026-12-11T07:56:34+09:00",
    "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-12",
+   "headline": "OpenAI推GPT-6.3 Astra",
+   "updatedAt": "2026-12-12T07:55:22+09:00",
+   "count": 6,
    "specials": [],
    "models": []
   }
