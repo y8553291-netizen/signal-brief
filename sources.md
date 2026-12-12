@@ -35,7 +35,7 @@ AI HOT（aihot.news）不接：它的使用规则不允许公开镜像；也不�
 | 日程 | 苹果发布会和 WWDC、英伟达 GTC、OpenAI DevDay、Google I/O 等，有确定日期的写进 `watch` |
 | 付费墙媒体 | Reuters、Bloomberg、Financial Times、The Information：读不到全文时只用标题和其他媒体的转述，正文里写明据某某报道 |
 
-新模型的排名查 Artificial Analysis（见 `models.md`），不在这里。
+新模型的排名查 Arena 文本榜（见 `models.md`），不在这里。
 
 ## 规则
 

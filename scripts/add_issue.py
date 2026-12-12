@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "data" / "issues"
 SPECIALS = ROOT / "data" / "specials"
 MODELS = ROOT / "data" / "models"
-# 新模型卡：只有在综合指数上排进前几名（按模型算，并列同名次）才出卡
+# 新模型卡：只有在 Arena 文本榜上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # 分类颜色的唯一来源：[浅色, 深色, 标签]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
@@ -199,7 +199,7 @@ def rank_text(pos, tie):
 
 def normalize_model(d, force=False):
     """校验一张新模型卡，并算出名次。格式说明见 models.md。
-    卡片回答一个问题：这款新模型在现有模型里排第几、怎么用上。尺子是第三方综合指数，不用厂商自测。"""
+    卡片回答一个问题：这款新模型在现有模型里排第几、怎么用上。尺子是 Arena 文本榜（真人盲测），不用厂商自测。"""
     for f in ("slug", "date", "name", "org", "createdAt", "self", "board", "use", "sources"):
         if d.get(f) in (None, "", []):
             fail(f"新模型卡缺少字段 {f}")
@@ -320,7 +320,7 @@ def rebuild():
             "headline": x["headline"] if x else f'{last_md["name"]} 发布',
             "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(x["items"]) if x else 0,
-            "lead": {"cat": "model", "title": f'{last_md["name"]}：综合排名{last_md["rankText"]}',
+            "lead": {"cat": "model", "title": f'{last_md["name"]}：Arena 排名{last_md["rankText"]}',
                      "summary": f'{u["where"]} {u["value"]}' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
             "items": [_brief(it) for it in (x["items"] if x else [])][:5],

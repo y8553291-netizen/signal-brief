@@ -6,17 +6,19 @@
 
 ## 尺子
 
-只用一把：**Artificial Analysis 综合指数**（Intelligence Index）。所有模型做同一套题，不管哪家、是不是第一代、厂商有没有公布和上一代的对比，都在同一张榜上。
+只用一把：**Arena 文本榜**（原 LMArena / Chatbot Arena，Text Arena 总榜，用页面默认视图）。真人对两个匿名模型的回答盲选更好的一个，累积成分数，最接近实际使用体验。不管哪家、是不是第一代、厂商有没有公布和上一代的对比，都在同一张榜上。
 
-- 按**模型**排名：同一个模型的不同档位（max / xhigh / high……）只留分数最高的那一档，名字去掉档位后缀。
-- 同分并列，名次相同（56、56 都是第 2，下一名是第 4）。脚本自动算。
-- 取数页面：https://artificialanalysis.ai/leaderboards/models （打不开时用各模型页 https://artificialanalysis.ai/models/<模型> 和它的发布评测文章）。
+不用 Artificial Analysis 综合指数这类做题榜：做题分高不等于好用（例如 GPT-6.2 Astra 综合指数排第 2，Arena 文本榜只排四五十名）。
+
+- 按**模型**排名：同一个模型的不同模式或档位（thinking / max / high……）只留分数最高的那一个，名字去掉后缀。
+- 同分并列，名次相同（1502、1502 都是第 2，下一名是第 4）。脚本自动算。分数照页面上的整数抄，不自己估。
+- 取数页面：https://arena.ai/leaderboard/text （打不开时用 https://lmarena.ai/leaderboard 或转载完整榜单的第三方页面，并在 board.source 写明快照日期）。
 
 ## 什么时候出卡
 
-- 新模型在综合指数上**已经出分**，并且按模型算**排进前 5**（并列算同名次）。哪家都算，第一代也算。
+- 新模型在 Arena 文本榜上**已经上榜**，并且按模型算**排进前 5**（并列算同名次）。哪家都算，第一代也算。
 - 没进前 5 不出卡，照常写成新闻条目。脚本会检查名次，没进前 5 直接报错。
-- Artificial Analysis 通常在发布后几小时到两天内出分。发布当天还没分：照常写新闻，早间把「XX 的综合排名」写进 watch；之后每天早间任务都检查最近 7 天发布、还没有卡的前沿模型，出分了就补卡。
+- Arena 通常在发布当天到一周内上榜（攒够投票才公布）。发布当天还没上榜：照常写新闻，早间把「XX 的 Arena 排名」写进 watch；之后每天早间任务都检查最近 7 天发布、还没有卡的前沿模型，上榜了就补卡。
 - 卡挂在**模型发布那天**（JST），不管哪天补的。模型发布本身照常可以写成当期的普通条目，卡只负责「排第几、怎么用上」。
 
 ## 写之前
@@ -37,23 +39,23 @@
   "self": "Gemini 4 Argon",                 // 这款模型在 board.rows 里的名字
   "sibling": "Muse Wonder",                 // 可省略：同一次发布的另一款（如小一号的版本），也在榜单前列时才写，排名里用浅色标出
   "board": {
-    "source": "Artificial Analysis 综合指数 v4.3",  // 榜单名称和版本
+    "source": "Arena 文本榜",                       // 榜单名称（第三方转载时注明快照日期）
     "asof": "2030-10-02",                          // 取数那天
     "rows": [                                      // 6–10 行：榜上最前面的模型，每个模型一行，必须包含这款新模型
-      {"name": "Opus 5.5", "score": 58},
-      {"name": "Gemini 4 Argon", "score": 53},
-      {"name": "Muse Wonder", "score": 53},
-      {"name": "示例模型 D", "score": 52},
-      {"name": "示例模型 E", "score": 51},
-      {"name": "示例模型 F", "score": 50}
+      {"name": "Opus 5.5", "score": 1527},
+      {"name": "Gemini 4 Argon", "score": 1520},
+      {"name": "Muse Wonder", "score": 1520},
+      {"name": "示例模型 D", "score": 1512},
+      {"name": "示例模型 E", "score": 1507},
+      {"name": "示例模型 F", "score": 1504}
     ],
-    "prev": {"name": "Muse Spark 1.3", "score": 48}  // 可省略：同一榜单上的上一代（同系列、同档位）；榜上没有就不写
+    "prev": {"name": "Muse Spark 1.3", "score": 1498}  // 可省略：同一榜单上的上一代（同系列、同档位）；榜上没有就不写
   },
   "use": [                                   // 1–2 项：普通人最先能用上它的地方
     {"where": "Gemini App", "value": "AI Pro 起", "note": "$19.99 / 月"},
     {"where": "Antigravity", "value": "只给 Ultra", "note": "$99.99 / 月起"}
   ],
-  "sources": [ {"name": "Google 官方博客", "url": "https://..."}, {"name": "Artificial Analysis 排行榜", "url": "https://artificialanalysis.ai/leaderboards/models"} ]
+  "sources": [ {"name": "Google 官方博客", "url": "https://..."}, {"name": "Arena 文本榜", "url": "https://arena.ai/leaderboard/text"} ]
 }
 ```
 
@@ -70,4 +72,4 @@
 
 主卡（黑色，有品牌色时用品牌色）：「新模型 · 厂商 · 发布日期」、模型名，下面一排是排名和 use 各项。点开是排名天梯：这款新模型的柱子是强调色，sibling 是浅一点的强调色，其他都是灰色，上一代单独一行、空心。
 
-小组件：最新写入的一张卡如果是当天写的，头条换成「XX：综合排名并列第 4」，下面一行是 use 第一项，点开直接跳到那张卡。
+小组件：最新写入的一张卡如果是当天写的，头条换成「XX：Arena 排名并列第 4」，下面一行是 use 第一项，点开直接跳到那张卡。
