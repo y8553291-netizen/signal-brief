@@ -1,37 +1,37 @@
 {
- "date": "2026-12-12",
- "headline": "OpenAI推GPT-6.3 Astra",
- "updatedAt": "2026-12-12T07:55:22+09:00",
+ "date": "2026-12-13",
+ "headline": "OpenAI 11月营收多项未达标",
+ "updatedAt": "2026-12-13T07:55:48+09:00",
  "count": 6,
  "lead": {
-  "cat": "model",
-  "title": "OpenAI发布GPT-6.3 Astra，可直接听懂音视频",
-  "summary": "新旗舰原生理解音视频，Codex可连续工作一天。"
+  "cat": "biz",
+  "title": "据报OpenAI 11月营收目标几乎全部落空",
+  "summary": "企业销售差目标42%，押注GPT-6.3 Astra挽回增长。"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "Anthropic上调风险评估，下一代模型预训练推迟",
+   "title": "英国AI安全研究所发布首批前沿模型开发规范",
    "tier": "must"
   },
   {
+   "cat": "policy",
+   "title": "前OpenAI、Anthropic安全员工转投游说限制前东家",
+   "tier": "brief"
+  },
+  {
+   "cat": "product",
+   "title": "Midjourney推出V9，可生成成段文字和简单图表",
+   "tier": "brief"
+  },
+  {
    "cat": "research",
-   "title": "Anthropic研究：多数情景下AI将加速自我改进",
-   "tier": "brief"
-  },
-  {
-   "cat": "biz",
-   "title": "新进展：议员对黄仁勋证词不满，扩大查出口管制",
+   "title": "研究：三大AI实验室依赖同一小批数据供应商",
    "tier": "brief"
   },
   {
    "cat": "product",
-   "title": "Mozilla借GPT-6 Cyber找出146个火狐漏洞",
-   "tier": "brief"
-  },
-  {
-   "cat": "product",
-   "title": "Chrome版Gemini可自动套用已存技能",
+   "title": "Claude Duet登上CarPlay，车上也能派活",
    "tier": "brief"
   }
  ],

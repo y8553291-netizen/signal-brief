@@ -1,0 +1,180 @@
+{
+ "key": "2026-12-13-1morning",
+ "date": "2026-12-13",
+ "edition": "morning",
+ "createdAt": "2026-12-13T07:55:48+09:00",
+ "headline": "OpenAI 11月营收多项未达标",
+ "items": [
+  {
+   "cat": "biz",
+   "tier": "lead",
+   "score": 8,
+   "title": "据报OpenAI 11月营收目标几乎全部落空",
+   "summary": "企业销售差目标42%，押注GPT-6.3 Astra挽回增长。",
+   "body": "据《华尔街日报》报道，OpenAI 11月几乎所有营收目标都没达成：企业产品销售比目标低42%，企业收入环比只增1%，消费者订阅也不及预期，GitHub、Jane Street等大客户支出明显下滑。降价和GPT-6.2反响平平被视为主因，公司正指望刚发布的GPT-6.3 Astra扭转局面。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "must",
+   "score": 7,
+   "title": "英国AI安全研究所发布首批前沿模型开发规范",
+   "body": "英国AI安全研究所发布三份前沿AI开发最佳实践讨论稿，涵盖监控高风险内部用途、自动化AI研究的透明度，以及在关键训练前记录风险，要求安全主张可检验、接受独立和政府审查，并指定负责高管。Anthropic、谷歌DeepMind和OpenAI曾对草稿提意见，但研究所称这不代表其认可。",
+   "sources": [
+    {
+     "name": "AISI 博客",
+     "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "前OpenAI、Anthropic安全员工转投游说限制前东家",
+   "body": "前Anthropic员工Gavin Weinberg和刚被OpenAI解雇的Jasmine Wang加入非营利组织Encode，为AI立法提供技术意见。Encode正推动加州SB 27法案，拟限制前沿实验室用于递归自我改进研究的算力，并要求模型权重变更后设等待期。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "Midjourney推出V9，可生成成段文字和简单图表",
+   "body": "Midjourney 12月11日发布V9，能理解更长更复杂的提示词，可生成排版文字、段落和简单图表，新增思考模式、保持人物一致的编辑模型和4K放大，网页界面也已改版。全部用户默认切换到V9，可随时退回V8.2。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "brief",
+   "score": 5,
+   "title": "研究：三大AI实验室依赖同一小批数据供应商",
+   "body": "一项arXiv研究梳理1386家公司间的1950条供应关系，发现OpenAI、谷歌和Anthropic共用少数数据供应商，Scale AI和Mercor是最大的单点风险。另据Forbes报道，谷歌已暂停与Mercor的合作，后者正被指协助中国公司蒸馏美国模型，Mercor否认。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 4,
+   "title": "Claude Duet登上CarPlay，车上也能派活",
+   "body": "据9to5Mac报道，刚正式上线的工作智能体Claude Duet已支持CarPlay，与9月起支持CarPlay的Claude主应用并存。Duet可查看邮件和日历，关掉应用后仍在云端继续完成任务。",
+   "sources": [
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/12/carplay-now-has-two-different-claude-apps"
+    }
+   ]
+  }
+ ],
+ "updates": [
+  {
+   "product": "Codex",
+   "text": "新增持续模式，可围绕一个目标长时间自主工作，等待反馈时不耗额度，在桌面端设置中开启。",
+   "sources": [
+    {
+     "name": "ChatGPT 使用文档",
+     "url": "https://learn.chatgpt.com/docs/long-running-work?surface=app#app-use-persistent-mode"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "GPT-6.3 Astra 已在 Arena WebDev 榜第 1、智能体榜第 2，文本榜成绩待出",
+  "SpaceX USSF-321 任务定于东京时间 12/14 09:11 发射；独立版 Claude Design 12/14 关闭；Gemini 企业智能体 12/14 起试用 OpenAI 模型",
+  "Anthropic 下一代前沿模型预训练定于 1 月开始；参议员华纳要求黄仁勋 1 月再赴国会作证"
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "OpenAI API 更新日志",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "中国教育报",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "The Robot Report",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（12 组）",
+   "Arena 排行榜",
+   "AISI 博客",
+   "WSJ（经 TechCrunch 转述）",
+   "ChatGPT 使用文档"
+  ],
+  "candidates": 183
+ }
+}

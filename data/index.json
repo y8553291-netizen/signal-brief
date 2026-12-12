@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T07:55:36+09:00",
+ "generatedAt": "2026-12-13T07:55:50+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -109,6 +109,14 @@
    "date": "2026-12-12",
    "headline": "OpenAI推GPT-6.3 Astra",
    "updatedAt": "2026-12-12T07:55:22+09:00",
+   "count": 6,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-13",
+   "headline": "OpenAI 11月营收多项未达标",
+   "updatedAt": "2026-12-13T07:55:48+09:00",
    "count": 6,
    "specials": [],
    "models": []
