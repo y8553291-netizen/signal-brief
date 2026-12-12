@@ -127,7 +127,7 @@ class CardTests(DataTestCase):
                 [("A", 58), ("New", 56), ("B", 56), ("C", 52), ("D", 51), ("E", 50)]]
         doc = {"slug": "new-model", "date": self.day, "name": "New", "org": "Lab",
                "createdAt": datetime.now(JST).isoformat(), "self": "New",
-               "board": {"source": "Artificial Analysis 综合指数", "asof": self.day, "rows": rows},
+               "board": {"source": "Arena 文本榜", "asof": self.day, "rows": rows},
                "use": [{"where": "App", "value": "Pro 起", "note": "$20 / 月"}],
                "sources": [{"name": "官方", "url": "https://example.org/new"}]}
         doc.update(kw)
@@ -141,13 +141,13 @@ class CardTests(DataTestCase):
         self.assertEqual([r["rank"] for r in card["board"]["rows"]], [1, 2, 2, 4, 5, 6])
         latest = self.read_json(self.data / "latest.json")
         self.assertEqual(latest["lead"]["model"], "new-model")
-        self.assertEqual(latest["lead"]["title"], "New：综合排名并列第 2")
+        self.assertEqual(latest["lead"]["title"], "New：Arena 排名并列第 2")
         self.assertEqual(latest["lead"]["summary"], "App Pro 起（$20 / 月）")
 
     def test_model_outside_top5_is_rejected(self):
         rows = [{"name": n, "score": s} for n, s in
                 [("A", 60), ("B", 59), ("C", 58), ("D", 57), ("E", 56), ("New", 50)]]
-        board = {"source": "Artificial Analysis 综合指数", "asof": self.day, "rows": rows}
+        board = {"source": "Arena 文本榜", "asof": self.day, "rows": rows}
         with self.assertRaises(SystemExit):
             self.run_main("--model", str(self.model(board=board)))
 
