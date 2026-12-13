@@ -21,6 +21,7 @@
   score  重要度 1–10（打分标准见 README）
   tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
+每期通常 8–10 条。少于 8 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 8 条时 short 会被丢弃。
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
   [{"product": "Claude Code", "text": "一句话说明可感知的变化（60 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
   product 是产品名（14 字以内，例如 ChatGPT、Codex、Claude Code、Claude、Gemini）；date 是官方发布日期（可省略）；sources 至少 1 个官方来源；最多 8 条，不打分、不分档。
@@ -60,6 +61,7 @@ CAT_STYLE = {
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
+MIN_ITEMS, SHORT_MAX = 8, 60   # 条数下限：少于 8 条必须在 short 里写明原因（见 README）
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -127,6 +129,14 @@ def normalize(d):
         fail(f"头条（lead）必须恰好 1 条，现在是 {len(leads)} 条")
     if len(musts) > 3:
         fail(f"必看（must）最多 3 条，现在是 {len(musts)} 条")
+    short = str(d.pop("short", "") or "").strip()
+    if len(items) < MIN_ITEMS:
+        if not short:
+            fail(f"本期只有 {len(items)} 条，少于 {MIN_ITEMS} 条。先从 4–5 分的候选里补足；"
+                 f"候选确实不够时，在 short 字段写明原因（{SHORT_MAX} 字以内），例如「周末，4 分以上候选只有 6 条」")
+        if len(short) > SHORT_MAX:
+            fail(f"short 要在 {SHORT_MAX} 字以内")
+        d["short"] = short
     items.sort(key=lambda it: (TIERS[it["tier"]], -it["score"]))
     if "watch" in d and not isinstance(d["watch"], list):
         fail("watch 必须是数组")
