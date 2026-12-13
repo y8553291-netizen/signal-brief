@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-14",
+ "issues": [
+  {
+   "key": "2026-12-14-1morning",
+   "date": "2026-12-14",
+   "edition": "morning",
+   "createdAt": "2026-12-14T07:56:23+09:00",
+   "headline": "OpenAI公布扩展黎曼假设证明",
+   "items": [
+    {
+     "cat": "research",
+     "tier": "lead",
+     "score": 8,
+     "title": "OpenAI公布12篇AI数学成果，含扩展黎曼假设",
+     "summary": "含扩展黎曼假设和abc猜想，Lean检查已通过，待数学界审读。",
+     "body": "OpenAI 12月12日公开12篇由内部模型完成的数学手稿，涵盖戴德金ζ函数的扩展黎曼假设、abc猜想和Schanuel猜想等。MIT数学家萨瑟兰用Claude Code检查其Lean形式化陈述，黎曼和abc部分全部通过，但只能验证陈述本身。有数学教授称证明读来像“超人AI的迷幻梦境”，人类难懂。",
+     "sources": [
+      {
+       "name": "OpenAI 数学成果库",
+       "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai"
+      },
+      {
+       "name": "量子位",
+       "url": "https://www.qbitai.com/2026/12/516837.html"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "Anthropic访谈49万用户：最大诉求是更安全的AI",
+     "body": "Anthropic公布对180个国家约49万名Claude用户的访谈分析：32%希望AI开发更安全，27%希望更易获得；富裕国家更看重安全，较穷国家更多抱怨太贵。教育与学习是最希望AI改变的领域之一，许多人担心依赖AI会丧失独立思考。样本仅限自愿参与的Claude用户。",
+     "sources": [
+      {
+       "name": "Anthropic Institute",
+       "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "brief",
+     "score": 5,
+     "title": "OpenAI在上海设首家中国大陆子公司",
+     "body": "据《南华早报》援引天眼查信息，OpenAI 10月在上海注册奥联（上海）供应链管理公司，注册资本50万元，业务为供应链管理和硬件相关运营，被视为服务其消费电子硬件计划。ChatGPT在中国大陆仍不可用。",
+     "sources": [
+      {
+       "name": "SCMP",
+       "url": "https://scmp.com/tech/tech-trends/article/3377772/openai-sets-first-mainland-china-subsidiary-focused-hardware-and-supply-chains"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 5,
+     "title": "传闻：苹果2027年将推智能眼镜和多款iPhone",
+     "body": "据彭博社古尔曼报道，苹果2027年将迎来史上最密集的新品年：年初iPhone 18和18e，秋季iPhone 20 Pro系列和iPhone Duo 2，WWDC或发布首款智能眼镜，另有手表大改版和机械臂版HomeView。Siri和苹果智能是贯穿全年的主线。",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "研究：埋入俄罗斯方块等小游戏可拖慢AI网络攻击",
+     "body": "安全公司Tracebit在AWS测试环境里放入俄罗斯方块、太空侵略者等小游戏，并许诺赢了给访问密钥。进攻型AI智能体完成目标少了21%，耗时增至2.7倍，花费约翻倍，有的甚至把玩游戏当成主要任务；较强的模型能识破并跳过。",
+     "sources": [
+      {
+       "name": "Tracebit",
+       "url": "https://agentic.tracebit.com/agents-play-games/"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 4,
+     "title": "GPT-6.3 Astra 20分钟学会操作缩微胶片扫描仪",
+     "body": "历史学家马克·汉弗莱斯用GPT-6.3 Astra的电脑操作功能控制ScanPro 3000缩微胶片扫描仪，约20分钟学会调焦、缩放、卷片和命名归档，每页约3.7秒，一卷不到两小时、成本约0.5美元，结果无差错。这显示新模型已能接手档案数字化等实体设备操作。",
+     "sources": [
+      {
+       "name": "Generative History",
+       "url": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 4,
+     "title": "英伟达Nanolize用智能体重写开源项目，代码减半",
+     "body": "英伟达研究院提出Nanolize方法，让AI智能体从零重建开源项目，在保留全部功能的前提下代码量平均减少45%–59%。写代码和设计测试的智能体相互隔离，防止AI钻测试的空子，代码已在GitHub开源。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 4,
+     "title": "印加签署人员流动安排，涵盖留学生",
+     "body": "印度总理莫迪12月11日起访问加拿大，这是2015年来首次。两国签署人员流动与职业互认安排（MMPA），为商务人士、技术工人和留学生往来设立共同框架，另签移民与流动对话意向书。具体签证细则尚未公布，加拿大近年大幅收紧留学许可。",
+     "sources": [
+      {
+       "name": "Republic World",
+       "url": "https://www.republicworld.com/world-news/india-canada-sign-key-agreements-on-customs-food-safety-mobility-ahead-of-pm-modi-s-visit-2026-12-11-143058"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "GPT-6.3 Astra 已在 Arena 智能体、编程榜第 2，文本榜成绩待出；OpenAI 数学手稿待数学界审读",
+    "SpaceX USSF-321 任务改为东京时间 12/14 11:10 发射；独立版 Claude Design 12/14 关闭；Gemini 企业智能体 12/14 起试用 OpenAI 模型",
+    "SpaceX USSF-491 定于东京时间 12/17 11:21 发射；Anthropic 下一代前沿模型预训练定于 1 月开始"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "OpenAI API 更新日志",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "The Robot Report",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "OpenAI 数学成果库（GitHub）",
+     "Anthropic Institute 调查报告",
+     "SCMP",
+     "Tracebit 研究",
+     "Bloomberg（经 TechCrunch 转述）",
+     "Arena 排行榜",
+     "ChatGPT 发布说明（搜索）",
+     "日程搜索（发射 / 产品下线）"
+    ],
+    "candidates": 212
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}

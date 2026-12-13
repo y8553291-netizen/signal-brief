@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T07:55:50+09:00",
+ "generatedAt": "2026-12-14T07:56:29+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -118,6 +118,14 @@
    "headline": "OpenAI 11月营收多项未达标",
    "updatedAt": "2026-12-13T07:55:48+09:00",
    "count": 6,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-14",
+   "headline": "OpenAI公布扩展黎曼假设证明",
+   "updatedAt": "2026-12-14T07:56:23+09:00",
+   "count": 8,
    "specials": [],
    "models": []
   }

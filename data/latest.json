@@ -1,37 +1,37 @@
 {
- "date": "2026-12-13",
- "headline": "OpenAI 11月营收多项未达标",
- "updatedAt": "2026-12-13T07:55:48+09:00",
- "count": 6,
+ "date": "2026-12-14",
+ "headline": "OpenAI公布扩展黎曼假设证明",
+ "updatedAt": "2026-12-14T07:56:23+09:00",
+ "count": 8,
  "lead": {
-  "cat": "biz",
-  "title": "据报OpenAI 11月营收目标几乎全部落空",
-  "summary": "企业销售差目标42%，押注GPT-6.3 Astra挽回增长。"
+  "cat": "research",
+  "title": "OpenAI公布12篇AI数学成果，含扩展黎曼假设",
+  "summary": "含扩展黎曼假设和abc猜想，Lean检查已通过，待数学界审读。"
  },
  "items": [
   {
-   "cat": "policy",
-   "title": "英国AI安全研究所发布首批前沿模型开发规范",
+   "cat": "research",
+   "title": "Anthropic访谈49万用户：最大诉求是更安全的AI",
    "tier": "must"
   },
   {
-   "cat": "policy",
-   "title": "前OpenAI、Anthropic安全员工转投游说限制前东家",
+   "cat": "biz",
+   "title": "OpenAI在上海设首家中国大陆子公司",
    "tier": "brief"
   },
   {
    "cat": "product",
-   "title": "Midjourney推出V9，可生成成段文字和简单图表",
+   "title": "传闻：苹果2027年将推智能眼镜和多款iPhone",
    "tier": "brief"
   },
   {
    "cat": "research",
-   "title": "研究：三大AI实验室依赖同一小批数据供应商",
+   "title": "研究：埋入俄罗斯方块等小游戏可拖慢AI网络攻击",
    "tier": "brief"
   },
   {
    "cat": "product",
-   "title": "Claude Duet登上CarPlay，车上也能派活",
+   "title": "GPT-6.3 Astra 20分钟学会操作缩微胶片扫描仪",
    "tier": "brief"
   }
  ],
