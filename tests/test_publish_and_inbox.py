@@ -43,6 +43,7 @@ class DataTestCase(unittest.TestCase):
                  "sources": [{"name": "实验室", "url": "https://example.org/quantum/0"}]},
             ],
             "scan": {"checked": ["实验室"], "candidates": 5},
+            "short": "测试数据只有 2 条",
             # 旧提示词可能还会写 skipped：应当被静默丢弃，不进公开数据
             "skipped": [{"title": "示例", "reason": "quota_full", "note": "示例"}],
         }
@@ -72,6 +73,13 @@ class DataTestCase(unittest.TestCase):
 
 
 class PublishTests(DataTestCase):
+    def test_enough_items_need_no_short_reason(self):
+        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief"} for i in range(6)]
+        self.publish({**self.issue, "items": self.issue["items"] + extra, "scan": {"checked": ["实验室"], "candidates": 20}})
+        issue = self.read_json(self.issues / f"{self.key}.json")
+        self.assertEqual(len(issue["items"]), 8)
+        self.assertNotIn("short", issue)
+
     def test_publish_sorts_strips_skipped_and_rebuilds(self):
         self.publish()
         issue = self.read_json(self.issues / f"{self.key}.json")
@@ -105,6 +113,8 @@ class PublishTests(DataTestCase):
     def test_rejects_bad_issues(self):
         evening = {**self.issue, "edition": "evening", "key": f"{self.day}-2evening"}
         self.assert_rejected(evening)
+        self.assert_rejected({k: v for k, v in self.issue.items() if k != "short"})
+        self.assert_rejected({**self.issue, "short": "原" * 61})
         no_lead = {**self.issue, "items": [self.issue["items"][0]]}
         self.assert_rejected(no_lead)
         musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must"} for i in range(4)]
