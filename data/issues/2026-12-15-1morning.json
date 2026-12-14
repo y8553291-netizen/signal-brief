@@ -1,0 +1,259 @@
+{
+ "key": "2026-12-15-1morning",
+ "date": "2026-12-15",
+ "edition": "morning",
+ "createdAt": "2026-12-15T07:57:10+09:00",
+ "headline": "OpenAI推出Skydive操控Mac",
+ "items": [
+  {
+   "cat": "product",
+   "tier": "lead",
+   "score": 8,
+   "title": "OpenAI推出Skydive，ChatGPT实时操控Mac",
+   "summary": "看屏幕、听指令实时操作电脑，速度是原有电脑操控的10倍以上。",
+   "body": "OpenAI在ChatGPT Mac桌面端推出Skydive：ChatGPT实时看屏幕，按语音或文字指令点击、输入、切换应用，可随时打断。官方称比原有电脑操控快10倍以上。先向欧洲以外的Pro用户和全球Business Premium用户开放，占用现有额度，Windows版随后推出。",
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/meet-skydive"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 7,
+   "title": "谷歌免费开放Gemini智能体，可代购物、打电话",
+   "body": "Gemini应用新增「智能体」标签页，在一条持续对话里接入日历、Gmail和云端硬盘，可盯价下单、处理邮件、致电商家查库存或预约。即日起向美、加、澳、韩全部用户推送，覆盖手机、网页和桌面端，正面对标Meta的Muse智能体。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct"
+    },
+    {
+     "name": "Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today"
+    },
+    {
+     "name": "Wired",
+     "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 7,
+   "title": "iOS 27.3扩展Siri AI，新增繁体中文",
+   "body": "苹果推送27.3系统更新，Siri AI可跨日历、信息、邮件、Safari等应用完成多步任务，并新增繁体中文等语言，简体中文仍不支持。配合Apple Watch的录音转写功能Siri Recap和Live Rewind推迟上线，苹果称要继续打磨。",
+   "sources": [
+    {
+     "name": "Apple Newsroom",
+     "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "英国竞争局临时令Meta保留WhatsApp上的对手AI",
+   "body": "英国竞争与市场管理局下达临时命令，要求Meta在调查期间按12月9日立案前的条件，继续让第三方AI助手在WhatsApp上运行；当天Meta正开始在多数国家下架这类助手。Meta不认同此案，欧盟6月已有类似命令。",
+   "sources": [
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/cma-orders-meta-whatsapp-rival-ai-agents-interim-measures"
+    },
+    {
+     "name": "英国竞争与市场管理局",
+     "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "英媒调查：英国内政部暗改学签审核标准",
+   "body": "据《金融时报》调查，英国内政部2025年下半年给签证官下发新审核指引，与学签拒签率飙升同步，却未告知大学，也拒绝信息公开申请。英国学签拒签率现为近十年最高，撤回申请增加近370%。",
+   "sources": [
+    {
+     "name": "The PIE News",
+     "url": "https://thepienews.com/ft-probe-finds-uk-home-office-has-changed-visa-criteria-but-wont-tell-unis-the-details"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "title": "出版商称Meta曾计划扫描2000万本书训练AI",
+   "body": "起诉Meta的出版商援引新解封的法庭文件称，Meta「Vellum项目」计划买下并扫描至多2000万本纸质书训练Muse模型，理由是比买授权便宜，还曾包下两个月的新扫描仪供货。出版商称扎克伯格参与其中。",
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "title": "韩国推出政府支持的免费AI服务「全民AI」",
+   "body": "韩国科学技术信息通信部联合SK电讯、KT和Kakao推出免费「全民AI」，只用本土模型，可通过应用、网站、电话、短信和电视使用，12月15日至30日公测。这是政府直接提供大众AI服务的少见尝试。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 4,
+   "title": "美国教育部改用AI初筛学生民权投诉",
+   "body": "美国教育部民权办公室将付给两家科技公司共1.07亿美元，用AI分拣学生的歧视投诉并建议哪些值得立案，这项工作原由律师完成。该办公室一年前裁员近半，倡导团体担心AI无法替代法律判断。",
+   "sources": [
+    {
+     "name": "Inside Higher Ed",
+     "url": "https://www.insidehighered.com/news/quick-takes/2026/12/14/ed-uses-ai-review-civil-rights-complaints"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "GPT-6.3 Astra 尚未出现在 Arena 文本榜，成绩待出；韩国「全民AI」公测至 12/30",
+  "美国参众两院 12/17 举行卢特尼克听证，聚焦英伟达芯片流向中国；多名参议员要求暂停英伟达对华及东南亚出口许可",
+  "SpaceX USSF-491 定于东京时间 12/17 11:21 发射；星舰第 16 次试飞暂定东京时间 12/21 06:00"
+ ],
+ "updates": [
+  {
+   "product": "ChatGPT",
+   "date": "2026-12-14",
+   "text": "聊天和工作模式合并到同一对话，可提问、生成文件和上网操作；默认Instant，复杂任务自动提高推理。",
+   "sources": [
+    {
+     "name": "ChatGPT 更新日志",
+     "url": "https://learn.chatgpt.com/docs/changelog#codex-2026-12-14-chat-and-work"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "date": "2026-12-14",
+   "text": "iPhone、iPad和安卓版可让Claude生成个人主屏小组件，Pro及以上方案测试中。",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "date": "2026-12-14",
+   "text": "可把自己的对话移入私人项目，Pro、Max和Ultra方案测试中。",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/move-chats-into-projects"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "date": "2026-12-13",
+   "text": "VS Code里可直接问构建为何失败，Claude会读取终端输出和打开的标签页。",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+    }
+   ]
+  }
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "OpenAI API 更新日志",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "中国教育报",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（12 组）",
+   "GOV.UK CMA 案件页",
+   "美国参议院商业委员会",
+   "Arena 文本榜（opencharts 快照）",
+   "The Next Web"
+  ],
+  "candidates": 260
+ }
+}

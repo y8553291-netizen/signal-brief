@@ -1,37 +1,37 @@
 {
- "date": "2026-12-14",
- "headline": "OpenAI公布扩展黎曼假设证明",
- "updatedAt": "2026-12-14T07:56:23+09:00",
+ "date": "2026-12-15",
+ "headline": "OpenAI推出Skydive操控Mac",
+ "updatedAt": "2026-12-15T07:57:10+09:00",
  "count": 8,
  "lead": {
-  "cat": "research",
-  "title": "OpenAI公布12篇AI数学成果，含扩展黎曼假设",
-  "summary": "含扩展黎曼假设和abc猜想，Lean检查已通过，待数学界审读。"
+  "cat": "product",
+  "title": "OpenAI推出Skydive，ChatGPT实时操控Mac",
+  "summary": "看屏幕、听指令实时操作电脑，速度是原有电脑操控的10倍以上。"
  },
  "items": [
   {
-   "cat": "research",
-   "title": "Anthropic访谈49万用户：最大诉求是更安全的AI",
+   "cat": "product",
+   "title": "谷歌免费开放Gemini智能体，可代购物、打电话",
    "tier": "must"
   },
   {
-   "cat": "biz",
-   "title": "OpenAI在上海设首家中国大陆子公司",
-   "tier": "brief"
-  },
-  {
    "cat": "product",
-   "title": "传闻：苹果2027年将推智能眼镜和多款iPhone",
+   "title": "iOS 27.3扩展Siri AI，新增繁体中文",
+   "tier": "must"
+  },
+  {
+   "cat": "policy",
+   "title": "英国竞争局临时令Meta保留WhatsApp上的对手AI",
    "tier": "brief"
   },
   {
-   "cat": "research",
-   "title": "研究：埋入俄罗斯方块等小游戏可拖慢AI网络攻击",
+   "cat": "policy",
+   "title": "英媒调查：英国内政部暗改学签审核标准",
    "tier": "brief"
   },
   {
-   "cat": "product",
-   "title": "GPT-6.3 Astra 20分钟学会操作缩微胶片扫描仪",
+   "cat": "policy",
+   "title": "出版商称Meta曾计划扫描2000万本书训练AI",
    "tier": "brief"
   }
  ],
