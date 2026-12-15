@@ -1,0 +1,318 @@
+{
+ "date": "2026-12-16",
+ "issues": [
+  {
+   "key": "2026-12-16-1morning",
+   "date": "2026-12-16",
+   "edition": "morning",
+   "createdAt": "2026-12-16T07:56:19+09:00",
+   "headline": "国行Apple智能上线，接入千问",
+   "items": [
+    {
+     "cat": "product",
+     "tier": "lead",
+     "score": 8,
+     "title": "Apple智能在中国大陆上线，千问提供云端能力",
+     "summary": "iOS 27.3起国行iPhone、iPad、Mac可用，新一代Siri AI暂缺席。",
+     "body": "苹果随27.3系统更新在中国大陆开放Apple智能，支持简体中文，涵盖实时翻译、照片清理、智绘表情、邮件和通知摘要等。Siri知识问答、写作工具和视觉智能的复杂任务交给阿里千问，需登录千问账号或用苹果账号授权。新一代Siri AI因监管要求暂不提供。",
+     "sources": [
+      {
+       "name": "苹果中国新闻室",
+       "url": "https://www.apple.com.cn/newsroom/2026/10/apple-intelligence-features-are-coming-to-users-in-china/"
+      },
+      {
+       "name": "TechNode",
+       "url": "https://technode.com/2026/12/15/apple-intelligence-launches-in-china-with-alibaba-qwen-integration/"
+      },
+      {
+       "name": "Tech Times",
+       "url": "https://www.techtimes.com/articles/332605/20261215/apple-intelligence-launches-china-alibaba-qwen-behind-sign-siri-ai-withheld.htm"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "must",
+     "score": 7,
+     "title": "Gemini Mac版电脑操控对免费用户开放",
+     "body": "谷歌Gemini Mac应用向免费用户开放后台电脑操控，可在不占用屏幕和鼠标的情况下填表、比价、修图，先在美、印、日、韩英文上线。同时接入邮件、备忘录、提醒事项、日历和信息等苹果应用（仅美国英文），紧随OpenAI的Skydive。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
+      },
+      {
+       "name": "9to5Google",
+       "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "OpenAI提议设立美国联邦AI监管机构",
+     "body": "OpenAI提出新建专管AI的联邦机构，并配套一个国际机构：对最强模型设能力上限和安全检查点，可直接或委托独立专家检查研发，不达标须先处理风险。奥特曼和布罗克曼本周赴华盛顿向国会和白宫游说，这是OpenAI监管立场的又一次明显转向。",
+     "sources": [
+      {
+       "name": "Axios",
+       "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies"
+      },
+      {
+       "name": "Quartz",
+       "url": "https://qz.com/openai-federal-ai-agency-global-body-proposal-121526"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "must",
+     "score": 7,
+     "title": "据报英伟达暂停向中国发运四款合规芯片",
+     "body": "据路透社援引知情人士，英伟达暂停向中国出货L20、RTX Pro 6000D等四款符合美国出口规定的AI芯片，并取消12月少量发运RTX Pro 5500。此前美国两党正调查英伟达芯片被转运到中国，字节、阿里、腾讯的大额订单受影响，英伟达未回应。",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "英国国际学生降4%，授课型硕士新生跌一成",
+     "body": "英国高等教育统计局数据显示，2025/26学年国际学生共65.9万、同比降4%，研究生新生降10%，授课型硕士连续三年下滑，来自中国、印度的人数减少。议会教育委员会主席同日致信内政大臣，批评签证以「牵强理由」拒签，要求1月4日前答复。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/taught-masters-slump-drives-27k-drop-in-uk-international-students"
+      },
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/education-committee-chair-grills-home-secretary-over-spurious-visa-refusals"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "Anthropic再拒英国议会索要未删节安全报告",
+     "body": "英国议会委员会第二次要求Anthropic提供METR对其所做安全评估的未删节版，Anthropic在12月11日的回信中再次拒绝，称删去部分可能帮助其他公司加速，构成安全和商业风险，只愿提供保密简报。METR称被删的正是最关键的结论。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "Anthropic提出向AI公司派驻独立评估员的立法原则",
+     "body": "Anthropic发布七条原则，主张立法让独立评估员进驻前沿AI公司，聚焦失控、自动化AI研发、生物和网络武器等风险，获得接近内部安全团队的访问权，报告公开，政府可据此采取行动。它呼吁各国在2027年就通过相关法律。",
+     "sources": [
+      {
+       "name": "Anthropic",
+       "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+      }
+     ]
+    },
+    {
+     "cat": "model",
+     "tier": "brief",
+     "score": 5,
+     "title": "谷歌、英伟达同日发布AI决策模型",
+     "body": "「决策模型」不生成文字，直接给每个选项打概率，用于合同检查、来电分流和智能体选工具。Gemini Decision 2延迟120–170毫秒，在Artificial Analysis决策指数并列第一，价格不变。英伟达同日开源80亿参数的Nemotron 3.5 Decision。",
+     "sources": [
+      {
+       "name": "Google",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model"
+      }
+     ]
+    },
+    {
+     "cat": "model",
+     "tier": "brief",
+     "score": 5,
+     "title": "DeepMind发布Lyria 4，可围绕自录音轨编曲",
+     "body": "Lyria 4先规划带时间轴的曲目结构再生成，可在用户自己的录音上编曲，支持局部重写、替换分轨和换曲风，单曲最长5分钟。已上线Google Flow Music和Gemini API，Gemini应用向Ultra用户抢先开放，所有作品带SynthID水印。",
+     "sources": [
+      {
+       "name": "Google DeepMind",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "Anthropic封禁用Claude为俄军诱骗招募的团伙",
+     "body": "Anthropic披露一个与俄罗斯有关的团伙用Claude搭建招聘系统和签证应用，以高薪非作战岗位为饵，诱骗津巴布韦、刚果（金）、厄瓜多尔等地求职者入伍。约190人进入流程，Anthropic、OpenAI和Meta均已封禁相关账号。",
+     "sources": [
+      {
+       "name": "Anthropic",
+       "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "product": "Claude Code",
+     "text": "网页和桌面端可与Claude语音对话，Pro、Max、Ultra和Team方案测试中。",
+     "date": "2026-12-15",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+      }
+     ]
+    },
+    {
+     "product": "Claude Desktop",
+     "text": "Code标签页的SSH会话正式可用，可在自己管理的远程机器上跑Claude Code。",
+     "date": "2026-12-15",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "个人主页和用户名扩展到Max方案，测试中。",
+     "date": "2026-12-15",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+      }
+     ]
+    },
+    {
+     "product": "Claude Code",
+     "text": "/buddy 回归，Pro、Max、Ultra账号可用至1月3日。",
+     "date": "2026-12-15",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "Claude Design并入Claude对话，独立网站claude.ai/design已于12月14日关闭。",
+     "date": "2026-12-14",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-design-built-into-claude"
+      }
+     ]
+    },
+    {
+     "product": "Claude 企业版",
+     "text": "管理员可开启测试中的自动路由Auto，每个新对话自动选模型和推理强度。",
+     "date": "2026-12-14",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/auto-model-router-beta"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "美国参议院 12/17 举行卢特尼克听证，聚焦英伟达芯片流向中国；英国内政部须在 1/4 前答复议会对学签拒签的质询",
+    "SpaceX USSF-491 定于东京时间 12/17 11:21 发射；星舰第 16 次试飞暂定东京时间 12/21 06:00",
+    "GPT-6.3 Astra 尚未出现在 Arena 文本榜；特斯拉辅助驾驶已获欧盟成员国投票通过，待欧委会公布后在欧洲推送"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "OpenAI API 更新日志",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "Axios",
+     "TechNode",
+     "Tech Times",
+     "苹果中国新闻室",
+     "Google 博客（Gemini Decision 2、Lyria 4）",
+     "The PIE News",
+     "Electrek",
+     "ChatGPT 发布说明（搜索）"
+    ],
+    "candidates": 269
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}

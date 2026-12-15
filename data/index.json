@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T07:57:10+09:00",
+ "generatedAt": "2026-12-16T07:56:27+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -134,6 +134,14 @@
    "headline": "OpenAI推出Skydive操控Mac",
    "updatedAt": "2026-12-15T07:57:10+09:00",
    "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-16",
+   "headline": "国行Apple智能上线，接入千问",
+   "updatedAt": "2026-12-16T07:56:19+09:00",
+   "count": 10,
    "specials": [],
    "models": []
   }
