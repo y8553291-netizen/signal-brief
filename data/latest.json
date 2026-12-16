@@ -1,37 +1,37 @@
 {
- "date": "2026-12-16",
- "headline": "国行Apple智能上线，接入千问",
- "updatedAt": "2026-12-16T07:56:19+09:00",
+ "date": "2026-12-17",
+ "headline": "美多州起诉前沿AI公司",
+ "updatedAt": "2026-12-17T07:57:27+09:00",
  "count": 10,
  "lead": {
-  "cat": "product",
-  "title": "Apple智能在中国大陆上线，千问提供云端能力",
-  "summary": "iOS 27.3起国行iPhone、iPad、Mac可用，新一代Siri AI暂缺席。"
+  "cat": "policy",
+  "title": "美国多州起诉OpenAI、Anthropic等前沿AI公司",
+  "summary": "要求暂停高风险AI研发，直到安全获独立验证。"
  },
  "items": [
   {
-   "cat": "product",
-   "title": "Gemini Mac版电脑操控对免费用户开放",
-   "tier": "must"
-  },
-  {
    "cat": "policy",
-   "title": "OpenAI提议设立美国联邦AI监管机构",
+   "title": "谷歌付10亿美元和解，学校可关闭搜索里的AI",
    "tier": "must"
   },
   {
-   "cat": "biz",
-   "title": "据报英伟达暂停向中国发运四款合规芯片",
+   "cat": "model",
+   "title": "谷歌发布网络安全模型Gemini Titanium",
    "tier": "must"
   },
   {
-   "cat": "policy",
-   "title": "英国国际学生降4%，授课型硕士新生跌一成",
+   "cat": "model",
+   "title": "谷歌推出全双工语音模型，Gemini Live升级",
+   "tier": "must"
+  },
+  {
+   "cat": "research",
+   "title": "Anthropic经济指数：AI尚未冲击美国就业",
    "tier": "brief"
   },
   {
-   "cat": "policy",
-   "title": "Anthropic再拒英国议会索要未删节安全报告",
+   "cat": "biz",
+   "title": "据报SpaceX与博通合作自研AI芯片",
    "tier": "brief"
   }
  ],

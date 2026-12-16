@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T07:56:27+09:00",
+ "generatedAt": "2026-12-17T07:57:38+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -141,6 +141,14 @@
    "date": "2026-12-16",
    "headline": "国行Apple智能上线，接入千问",
    "updatedAt": "2026-12-16T07:56:19+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "美多州起诉前沿AI公司",
+   "updatedAt": "2026-12-17T07:57:27+09:00",
    "count": 10,
    "specials": [],
    "models": []
