@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T07:57:38+09:00",
+ "generatedAt": "2026-12-18T07:57:00+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -150,6 +150,14 @@
    "headline": "美多州起诉前沿AI公司",
    "updatedAt": "2026-12-17T07:57:27+09:00",
    "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "美拟强制芯片入华即锁死",
+   "updatedAt": "2026-12-18T07:57:00+09:00",
+   "count": 9,
    "specials": [],
    "models": []
   }

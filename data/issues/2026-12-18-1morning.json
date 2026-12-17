@@ -1,0 +1,304 @@
+{
+ "key": "2026-12-18-1morning",
+ "date": "2026-12-18",
+ "edition": "morning",
+ "createdAt": "2026-12-18T07:57:00+09:00",
+ "headline": "美拟强制芯片入华即锁死",
+ "items": [
+  {
+   "cat": "policy",
+   "tier": "lead",
+   "score": 8,
+   "title": "美商务部拟强制芯片内置定位，流入中国即锁死",
+   "summary": "卢特尼克听证会称新规一个月内出台，参议院要传唤英伟达董事会。",
+   "body": "美国商务部长卢特尼克在参议院银行委员会听证会上承认走私确实存在，称商务部正起草规则，要求芯片厂商在芯片中内置定位软件，一旦进入中国就自动停用，最快一个月内出台，适用于所有芯片公司。委员会同时要求英伟达董事长等人1月公开作证，拒绝则发传票。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "must",
+   "score": 7,
+   "title": "Anthropic公开Claude生物猜想，出资1亿美元验证",
+   "body": "Anthropic用成千上万个Claude智能体在生物学各领域搜索，从数万个候选中精选数百条猜想公开成目录，并拿出最多1亿美元资助实验室验证：每个项目12万美元现金加10万美元Claude额度，结果须在6个月内公开，阴性结果也要公开。1月第一周开始评审。",
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 7,
+   "title": "Claude桌面版推出随处听写，免费用户也能用",
+   "body": "新功能Quick write让用户在任意应用里按住右侧Command或Ctrl说话，Claude会把整理过的文字直接打到光标处，支持macOS、Windows和Linux，免费版到Ultra都可用，正分批测试。付费用户还能用语音让Claude做演示文稿、写文档或改表格。",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/dictate-with-quick-write"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
+    },
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice"
+    }
+   ]
+  },
+  {
+   "cat": "model",
+   "tier": "brief",
+   "score": 6,
+   "title": "Mistral联手英伟达预览开源模型Mistral 5",
+   "body": "Mistral发布Mistral 5 Nano和Flash预览版，均为开放权重的混合专家模型，总参数分别为950亿和4220亿，Nano可在单张英伟达Hopper显卡上运行。Mistral称两者都进入开放权重模型前五，Flash以更小体量追平DeepSeek、GLM和Qwen的新模型。",
+   "sources": [
+    {
+     "name": "Mistral",
+     "url": "https://mistral.ai/news/mistral-5"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "Meta开放Muse实时语音模型API",
+   "body": "Meta把一直驱动Muse助手的语音对语音模型Muse Realtime Voice开放给开发者，可在自家应用里搭建语音智能体，提供200多种预设声音并可调整性格和风格，以低价与谷歌、OpenAI的实时语音模型竞争。",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "brief",
+   "score": 5,
+   "title": "Anthropic与Arm把模型硬件标准扩展到机器人",
+   "body": "Anthropic、Arm和霍华德·休斯医学研究所Janelia园区把模型硬件标准MHS扩展到机器人和工业自动化，让AI智能体用自然语言描述发现并控制不同厂商的设备。AWS、英飞凌和优傲机器人已在使用或测试，计划2027年上半年开源。",
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry"
+    }
+   ]
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "据报OpenAI智能音箱推迟到明年3、4月",
+   "body": "据The Information报道，OpenAI首款甜甜圈形状的AI音箱从原定2月推迟到最早3月、可能4月，原因包括供应链问题，OpenAI也在考虑把它转向企业客户。售价预计超过300美元。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/openais-donut-shaped-ai-speaker-reportedly-slips-to-march-or-april-amid-supply-chain-issues"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "title": "韩国拟要求留学生会韩语才能打工",
+   "body": "韩国法务部考虑把韩语能力作为留学生打工的条件，英语授课学位也不例外，现行凭英语成绩每周最多打工30小时的豁免将取消，可能给两到三年过渡期；毕业生求职签证第三年也只留给达到韩语要求的人，目标2027年上半年实施。",
+   "sources": [
+    {
+     "name": "The PIE News",
+     "url": "https://thepienews.com/south-korea-may-bar-students-with-limited-korean-from-part-time-work"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "brief",
+   "score": 5,
+   "title": "清华研究者借GPT-6.3 Astra提出椭圆曲线理论攻击",
+   "body": "清华大学研究者借助GPT-6.3 Astra提出求解椭圆曲线离散对数的经典算法，这类密码保护着比特币和网页加密。作者承认算法太慢、对256位曲线不优于现有方法，预印本大多由AI生成，尚无人完整核验。",
+   "sources": [
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption"
+    }
+   ]
+  }
+ ],
+ "updates": [
+  {
+   "product": "Claude",
+   "text": "可同时连接多个Gmail、谷歌日历和谷歌云端硬盘账号，一次对话里搜所有收件箱、跨日历找时间。",
+   "date": "2026-12-16",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/connect-multiple-google-accounts"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "text": "可用Claude账号注册和登录支持的插件，少记一套密码，测试中。",
+   "date": "2026-12-16",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "text": "PowerPoint插件可同时生成多页幻灯片，整套演示文稿出得更快。",
+   "date": "2026-12-16",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "text": "Word插件把对对方修订稿的改动集中列为修订记录，可逐条接受或拒绝。",
+   "date": "2026-12-16",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/claude-for-word-redlining"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "text": "网页和桌面端可与Claude语音对话，Pro、Max、Ultra和Team方案测试中。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+    }
+   ]
+  },
+  {
+   "product": "Claude Desktop",
+   "text": "Code标签页的SSH会话正式可用，可在自己管理的远程机器上跑Claude Code。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+    }
+   ]
+  },
+  {
+   "product": "Claude",
+   "text": "个人主页和用户名扩展到Max方案，测试中。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+    }
+   ]
+  },
+  {
+   "product": "Claude Code",
+   "text": "/buddy 回归，Pro、Max、Ultra账号可用至1月3日。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "Claude 发布说明",
+     "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "英伟达董事长等被要求 1 月赴参议院公开作证；商务部芯片定位新规预计一个月内出台",
+  "星舰第 16 次试飞暂定东京时间 12/21 06:00",
+  "GPT-6.3 Astra、Mistral 5 尚未出现在 Arena 文本榜；Claude 生物学猜想资助 1 月第一周开始评审"
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "OpenAI API 更新日志",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "中国教育报",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（12 组）",
+   "Anthropic Claude Conjectures 页面",
+   "ChatGPT 发布说明（搜索）",
+   "Arena 文本榜（OpenCharts 快照）",
+   "CBS News",
+   "网页搜索：教育产品公告",
+   "网页搜索：发布日程"
+  ],
+  "candidates": 268
+ }
+}

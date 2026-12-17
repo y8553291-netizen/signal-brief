@@ -1,37 +1,37 @@
 {
- "date": "2026-12-17",
- "headline": "美多州起诉前沿AI公司",
- "updatedAt": "2026-12-17T07:57:27+09:00",
- "count": 10,
+ "date": "2026-12-18",
+ "headline": "美拟强制芯片入华即锁死",
+ "updatedAt": "2026-12-18T07:57:00+09:00",
+ "count": 9,
  "lead": {
   "cat": "policy",
-  "title": "美国多州起诉OpenAI、Anthropic等前沿AI公司",
-  "summary": "要求暂停高风险AI研发，直到安全获独立验证。"
+  "title": "美商务部拟强制芯片内置定位，流入中国即锁死",
+  "summary": "卢特尼克听证会称新规一个月内出台，参议院要传唤英伟达董事会。"
  },
  "items": [
   {
-   "cat": "policy",
-   "title": "谷歌付10亿美元和解，学校可关闭搜索里的AI",
-   "tier": "must"
-  },
-  {
-   "cat": "model",
-   "title": "谷歌发布网络安全模型Gemini Titanium",
-   "tier": "must"
-  },
-  {
-   "cat": "model",
-   "title": "谷歌推出全双工语音模型，Gemini Live升级",
-   "tier": "must"
-  },
-  {
    "cat": "research",
-   "title": "Anthropic经济指数：AI尚未冲击美国就业",
+   "title": "Anthropic公开Claude生物猜想，出资1亿美元验证",
+   "tier": "must"
+  },
+  {
+   "cat": "product",
+   "title": "Claude桌面版推出随处听写，免费用户也能用",
+   "tier": "must"
+  },
+  {
+   "cat": "model",
+   "title": "Mistral联手英伟达预览开源模型Mistral 5",
    "tier": "brief"
   },
   {
-   "cat": "biz",
-   "title": "据报SpaceX与博通合作自研AI芯片",
+   "cat": "product",
+   "title": "Meta开放Muse实时语音模型API",
+   "tier": "brief"
+  },
+  {
+   "cat": "research",
+   "title": "Anthropic与Arm把模型硬件标准扩展到机器人",
    "tier": "brief"
   }
  ],
