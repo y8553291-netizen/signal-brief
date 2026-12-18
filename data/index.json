@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T07:57:00+09:00",
+ "generatedAt": "2026-12-19T07:56:35+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -158,6 +158,14 @@
    "headline": "美拟强制芯片入华即锁死",
    "updatedAt": "2026-12-18T07:57:00+09:00",
    "count": 9,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-19",
+   "headline": "ChatGPT语音能看能说同时进行",
+   "updatedAt": "2026-12-19T07:56:35+09:00",
+   "count": 8,
    "specials": [],
    "models": []
   }

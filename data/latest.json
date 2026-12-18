@@ -1,37 +1,37 @@
 {
- "date": "2026-12-18",
- "headline": "美拟强制芯片入华即锁死",
- "updatedAt": "2026-12-18T07:57:00+09:00",
- "count": 9,
+ "date": "2026-12-19",
+ "headline": "ChatGPT语音能看能说同时进行",
+ "updatedAt": "2026-12-19T07:56:35+09:00",
+ "count": 8,
  "lead": {
-  "cat": "policy",
-  "title": "美商务部拟强制芯片内置定位，流入中国即锁死",
-  "summary": "卢特尼克听证会称新规一个月内出台，参议院要传唤英伟达董事会。"
+  "cat": "model",
+  "title": "ChatGPT语音换GPT-Live-1.2，可开摄像头",
+  "summary": "语音对话中可开摄像头或共享屏幕，付费版默认启用。"
  },
  "items": [
   {
-   "cat": "research",
-   "title": "Anthropic公开Claude生物猜想，出资1亿美元验证",
+   "cat": "model",
+   "title": "谷歌发布Gemini Helium，速度快成本低",
    "tier": "must"
   },
   {
-   "cat": "product",
-   "title": "Claude桌面版推出随处听写，免费用户也能用",
+   "cat": "research",
+   "title": "谷歌Gemini智能体系统攻克多道数学难题",
    "tier": "must"
   },
   {
    "cat": "model",
-   "title": "Mistral联手英伟达预览开源模型Mistral 5",
-   "tier": "brief"
-  },
-  {
-   "cat": "product",
-   "title": "Meta开放Muse实时语音模型API",
+   "title": "Meta开源Muse Glimmer 1.5，单卡本地跑编程",
    "tier": "brief"
   },
   {
    "cat": "research",
-   "title": "Anthropic与Arm把模型硬件标准扩展到机器人",
+   "title": "OpenAI：研究员常不知Codex做了何决定",
+   "tier": "brief"
+  },
+  {
+   "cat": "policy",
+   "title": "英国议会继续追索Anthropic未删节安全报告",
    "tier": "brief"
   }
  ],

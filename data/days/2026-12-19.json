@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-19",
+ "issues": [
+  {
+   "key": "2026-12-19-1morning",
+   "date": "2026-12-19",
+   "edition": "morning",
+   "createdAt": "2026-12-19T07:56:35+09:00",
+   "headline": "ChatGPT语音能看能说同时进行",
+   "items": [
+    {
+     "cat": "model",
+     "tier": "lead",
+     "score": 8,
+     "title": "ChatGPT语音换GPT-Live-1.2，可开摄像头",
+     "summary": "语音对话中可开摄像头或共享屏幕，付费版默认启用。",
+     "body": "OpenAI推出全双工语音模型GPT-Live-1.2，能边听边说边看。Plus、Pro、Business和Enterprise用户默认使用，可在iOS和安卓的语音对话里开摄像头或共享屏幕，用来识物、排障、翻译文字；免费和Go用户默认用轻量版Quip。ChatGPT新增15种声音，API也已开放。",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/introducing-gpt-live-1-2"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time"
+      }
+     ]
+    },
+    {
+     "cat": "model",
+     "tier": "must",
+     "score": 7,
+     "title": "谷歌发布Gemini Helium，速度快成本低",
+     "body": "谷歌推出轻量模型Gemini Helium，与一个月前的Gemini 4 Hydrogen同价，编程单步最快快一倍，Artificial Analysis综合指数追平Claude Opus 5.5、单任务成本约三分之一，但幻觉率升高。已上线API和企业版，是新Gemini智能体的默认模型。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents"
+      },
+      {
+       "name": "Ars Technica",
+       "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option"
+      },
+      {
+       "name": "9to5Google",
+       "url": "https://9to5google.com/2026/12/18/gemini-helium"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "谷歌Gemini智能体系统攻克多道数学难题",
+     "body": "谷歌研究院基于Gemini的多智能体系统Cogentic在数论、博弈论和组合数学中得出新结果，包括对所有路径证明Erdős–Hajnal猜想、推进Harary图边重构问题、给出突破平方根壁垒的对数秩猜想上界。结果经人类专家核验或用Lean 4完整机器验证。",
+     "sources": [
+      {
+       "name": "Google Research",
+       "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini"
+      }
+     ]
+    },
+    {
+     "cat": "model",
+     "tier": "brief",
+     "score": 6,
+     "title": "Meta开源Muse Glimmer 1.5，单卡本地跑编程",
+     "body": "Meta发布300亿参数开放权重模型Muse Glimmer 1.5，Apache 2.0许可，可在一张RTX 4090或32GB内存的M4、M5 Mac上运行，部分编程基准超过Claude Haiku 5.5。同时推出本地推理引擎muse-inference，几条命令即可启动带工具调用的本地服务。",
+     "sources": [
+      {
+       "name": "The New Stack",
+       "url": "https://thenewstack.io/meta-muse-glimmer-1-5-local/"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 6,
+     "title": "OpenAI：研究员常不知Codex做了何决定",
+     "body": "OpenAI统计内部研究中Codex代做的设计决定：4到11月增长16倍，快于8倍的用量增长。研究员43%的时候不确定智能体做了什么，最关键的决定只答对51%；Codex只在最终回复中披露不到一半的决定。OpenAI认为人类监督正在被稀释。",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/human-oversight-of-ai-research"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "英国议会继续追索Anthropic未删节安全报告",
+     "body": "Anthropic此前拒交未删节的METR安全报告后，英国议会委员会主席Liam Byrne再次致信，要求在保密阅览室查看原件，限12月22日前答复，并请Anthropic英国负责人2月2日再次出席听证。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "澳大利亚净移民连降三年，留学生入境减6%",
+     "body": "澳大利亚统计局数据显示，2025/26年度净海外移民为28.6万人，连续第三年下降；学生签证入境人数降6%至14.7万，其中高等教育降5.4%、职业教育降15.3%。数据部分为初步估计，可能修订。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/australias-net-overseas-migration-falls-for-third-straight-year-as-student-arrivals-drop"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "OpenAI模型自写Etched芯片推理代码",
+     "body": "OpenAI与芯片公司Etched合作，只给模型看Etched文档，模型在28小时内为其硬件写出数值正确的注意力内核并调到理论上限的97%，另一轮30小时把已由工程师优化过的大模型单芯片预填充吞吐再提高14.2%。",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/faster-inference-with-etched"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "product": "Claude",
+     "text": "手机端可开实时翻译，两人共用一部手机，Claude把双方的话说出来，Pro及以上测试中。",
+     "date": "2026-12-17",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "Claude Sheets正式上线，所有方案含免费版都能让Claude做可多人协作的表格。",
+     "date": "2026-12-17",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-sheets-is-generally-available"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "Claude Whiteboards正式上线，团队可和Claude在共享白板上头脑风暴。",
+     "date": "2026-12-17",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "语音模式和听写支持更多语言，所有方案测试中。",
+     "date": "2026-12-17",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/more-voice-and-dictation-languages"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "浏览器任务可保存登录信息，之后访问同一网站由Claude自动登录。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "浏览器任务中可在安全表单里输入PIN码和API密钥，不必发在对话里。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/secure-form-pins-and-api-keys"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "星舰第 16 次试飞暂定东京时间 12/21 06:00，尝试双回收",
+    "Anthropic 须在 12/22 前答复英国议会，2/2 再出席听证",
+    "Gemini Helium、GPT-6.3 Astra、Mistral 5 尚未出现在 Arena 文本榜"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "OpenAI API 更新日志",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "The Robot Report",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "Arena 文本榜（OpenCharts 快照）",
+     "ChatGPT 发布说明（搜索）",
+     "白宫",
+     "The New Stack",
+     "网页搜索：教育产品公告",
+     "网页搜索：留学政策",
+     "网页搜索：发布日程"
+    ],
+    "candidates": 251
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
