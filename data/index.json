@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T07:56:35+09:00",
+ "generatedAt": "2026-12-20T07:56:58+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -108,10 +108,15 @@
   {
    "date": "2026-12-12",
    "headline": "OpenAI推GPT-6.3 Astra",
-   "updatedAt": "2026-12-12T07:55:22+09:00",
+   "updatedAt": "2026-12-20T07:56:27+09:00",
    "count": 6,
    "specials": [],
-   "models": []
+   "models": [
+    {
+     "slug": "gpt-6-3-astra",
+     "name": "GPT-6.3 Astra"
+    }
+   ]
   },
   {
    "date": "2026-12-13",
@@ -165,6 +170,14 @@
    "date": "2026-12-19",
    "headline": "ChatGPT语音能看能说同时进行",
    "updatedAt": "2026-12-19T07:56:35+09:00",
+   "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-20",
+   "headline": "Claude下代Opus将拦截预训练研究",
+   "updatedAt": "2026-12-20T07:56:58+09:00",
    "count": 8,
    "specials": [],
    "models": []

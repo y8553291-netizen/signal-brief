@@ -219,5 +219,82 @@
   }
  ],
  "specials": [],
- "models": []
+ "models": [
+  {
+   "slug": "gpt-6-3-astra",
+   "date": "2026-12-12",
+   "name": "GPT-6.3 Astra",
+   "org": "OpenAI",
+   "createdAt": "2026-12-20T07:56:27+09:00",
+   "self": "GPT-6.3 Astra",
+   "board": {
+    "source": "Arena 文本榜（OpenCharts 快照 12/19）",
+    "asof": "2026-12-19",
+    "rows": [
+     {
+      "name": "GPT-6.3 Astra",
+      "score": 1549,
+      "rank": 1
+     },
+     {
+      "name": "Gemini 4 Carbon",
+      "score": 1528,
+      "rank": 2
+     },
+     {
+      "name": "Gemini 4 Argon",
+      "score": 1523,
+      "rank": 3
+     },
+     {
+      "name": "Muse Wonder",
+      "score": 1513,
+      "rank": 4
+     },
+     {
+      "name": "Gemini 4 Neon",
+      "score": 1511,
+      "rank": 5
+     },
+     {
+      "name": "Claude Fable 5.2",
+      "score": 1507,
+      "rank": 6
+     },
+     {
+      "name": "Claude Opus 5.5",
+      "score": 1504,
+      "rank": 7
+     },
+     {
+      "name": "Claude Fable 5",
+      "score": 1504,
+      "rank": 7
+     }
+    ]
+   },
+   "use": [
+    {
+     "where": "ChatGPT",
+     "value": "Plus 起"
+    },
+    {
+     "where": "Codex",
+     "value": "Plus 起"
+    }
+   ],
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+     "name": "Arena 文本榜（OpenCharts 快照）",
+     "url": "https://opencharts.com/benchmarks/tests/arena-text"
+    }
+   ],
+   "pos": 1,
+   "rankText": "第 1"
+  }
+ ]
 }
