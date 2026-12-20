@@ -26,7 +26,7 @@
      "url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs"
     }
    ],
-   "impact": "日常写作、编程不受影响，只有问预训练、模型架构这类 AI 研发问题时会被换成旧模型。若其他厂商跟进，高校和小团队借顶尖模型做 AI 研究会更难。"
+   "impact": "日常写作、编程不受影响，只有问预训练、模型架构这类AI研发问题时会被换成旧模型。若其他厂商跟进，高校和小团队借顶尖模型做AI研究会更难。"
   },
   {
    "cat": "model",
