@@ -124,6 +124,19 @@ class PublishTests(DataTestCase):
         long_body = {**self.issue, "items": [{**self.issue["items"][1], "body": "很长" * 76}]}
         self.assert_rejected(long_body)
         self.assert_rejected({**self.issue, "headline": "标" * 21})
+        lead = self.issue["items"][1]
+        self.assert_rejected({**self.issue, "items": [{**self.issue["items"][0], "impact": "brief 不写解读"}, lead]})
+        self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "长" * 81}]})
+        imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。"} for i in range(2)]
+        self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "影响。"}] + imps})
+
+    def test_impact_kept_on_lead_and_blank_dropped(self):
+        lead = {**self.issue["items"][1], "impact": "  日常使用不受影响。  "}
+        brief = {**self.issue["items"][0], "impact": ""}
+        self.publish({**self.issue, "items": [brief, lead]})
+        saved = self.read_json(self.issues / f"{self.key}.json")["items"]
+        self.assertEqual(saved[0]["impact"], "日常使用不受影响。")
+        self.assertNotIn("impact", saved[1])
 
     def test_refuses_overwrite_without_force(self):
         self.publish()

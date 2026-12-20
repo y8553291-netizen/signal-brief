@@ -74,6 +74,9 @@ button{font:inherit;color:inherit}
 .card.lead .panel span{font-size:56px}
 .card.lead h4{font-size:24px}
 .card.lead p{color:var(--ink);opacity:.86}
+/* 影响解读：只有部分头条和必看有，正文下一条细线，分类色小字「影响」接正文色解读 */
+.card p.imp{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink);opacity:1}
+.card p.imp b{color:var(--k);font-weight:600;margin-right:8px}
 
 .src{font-size:12.5px;line-height:1.5;color:var(--sub)}
 .src a{color:inherit;text-decoration:none}
@@ -269,7 +272,7 @@ function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])
 function card(it,lead){
   return h("article",{class:"card"+(lead?" lead":""),style:kv(it.cat)},
     h("div",{class:"panel","aria-hidden":"true"},h("span",{},(CATS[it.cat]||CATS.model)[0])),
-    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),src(it.sources)));
+    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),it.impact?h("p",{class:"imp"},h("b",{},"影响"),it.impact):null,src(it.sources)));
 }
 function row(it){
   return h("details",{style:kv(it.cat)},
