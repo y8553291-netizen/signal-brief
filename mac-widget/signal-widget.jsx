@@ -249,36 +249,37 @@ const open = () => run(`osascript -e 'tell application "Finder" to activate' >/d
 
 const CSS = `
 .dan { --bg:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e5e5ea; --shadow:rgba(0,0,0,.12);
-  width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+  width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-  -webkit-font-smoothing: antialiased; }
+  -webkit-font-smoothing: antialiased; text-autospace: normal; }
+@supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 .dan .k-dark { display: none; }
 @media (prefers-color-scheme: dark) {
   .dan { --bg:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --shadow:rgba(0,0,0,.35); }
   .dan .k-light { display: none; }
   .dan .dan-pan.k-dark { display: flex; }
   .dan .dan-dot.k-dark { display: block; } }
-.dan-pan { position: relative; height: 100px; padding: 11px 15px 12px; display: flex; flex-direction: column;
+.dan-pan { position: relative; height: 100px; padding: 12px 16px; display: flex; flex-direction: column;
   justify-content: space-between; color: #fff; overflow: hidden; }
 .dan-pan::before { content: ""; position: absolute; inset: 0;
   background: radial-gradient(120% 90% at 90% 0%, rgba(255,255,255,.3), transparent 60%),
               linear-gradient(160deg, transparent 40%, rgba(0,0,0,.2)); }
 .dan-pan > * { position: relative; }
-.dan-d { font: 600 11px/1 -apple-system, sans-serif; opacity: .92; }
+.dan-d { font: 600 11px/1 -apple-system, sans-serif; opacity: .92; text-autospace: no-autospace; }
 .dan-k { font: 700 40px/1 -apple-system, "PingFang SC", sans-serif; letter-spacing: .02em; }
-.dan-b { flex: 1; min-height: 0; padding: 12px 15px 14px; display: flex; flex-direction: column; gap: 5px; }
-.dan-t { flex: none; font: 700 17px/1.32 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
+.dan-b { flex: 1; min-height: 0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.dan-t { flex: none; font: 700 17px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-s { flex: none; font: 400 13px/1.45 -apple-system, "PingFang SC", sans-serif; color: var(--sub); display: -webkit-box;
+.dan-s { flex: none; font: 400 13px/1.6 -apple-system, "PingFang SC", sans-serif; color: var(--sub); display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-rows { flex: none; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); display: flex;
-  flex-direction: column; gap: 7px; }
-.dan-row { display: flex; align-items: center; gap: 7px; font: 500 13px/1.25 -apple-system, "PingFang SC", sans-serif; min-width: 0; }
+.dan-rows { flex: none; margin-top: auto; padding-top: 8px; border-top: .5px solid var(--line); display: flex;
+  flex-direction: column; gap: 8px; }
+.dan-row { display: flex; align-items: center; gap: 8px; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; min-width: 0; }
 .dan-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
 .dan-row span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.dan-empty { padding: 18px; font: 400 13px/1.5 -apple-system, "PingFang SC", sans-serif; color: var(--sub); }
-.dan-empty b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+.dan-empty { padding: 16px; font: 400 13px/1.6 -apple-system, "PingFang SC", sans-serif; color: var(--sub); }
+.dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
 // 分类色随深浅色切换：两份颜色都画出来，用 CSS 显示其中一份

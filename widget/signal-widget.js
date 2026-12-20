@@ -1,6 +1,7 @@
 // Signal · 桌面小组件（Scriptable）
 // 用法：在 Scriptable 里新建脚本，整段粘贴，命名为「Signal」。
 // 然后长按主屏 → 添加小组件 → Scriptable → 选尺寸 → 编辑小组件 → Script 选「Signal」。
+// 设计规则和网页一致：字号只用 11 / 13 / 15 / 17 / 20（色块大字除外），间距取 4 的倍数，日期写成「12月20日」。
 // 小尺寸：头条；中号：头条 + 两条必看；大号：头条 + 一句摘要 + 4 条动态。锁屏也能用。点小组件打开网页。
 
 const SITE = "https://y8553291-netizen.github.io/signal-brief/";
@@ -62,13 +63,10 @@ async function getData() {
     return fm.fileExists(cachePath) ? JSON.parse(fm.readString(cachePath)) : null;
   }
 }
-const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Tokyo", month: "numeric", day: "numeric",
-});
-
+// 日期统一写成「12月20日」，和网页一致
 function shortDate(d) {
-  const dt = new Date(d + "T00:00:00+09:00");
-  return shortDateFormatter.format(dt);
+  const [, month, day] = d.split("-").map(Number);
+  return `${month}月${day}日`;
 }
 function longDate(d) {
   const dt = new Date(d + "T00:00:00+09:00");
@@ -91,15 +89,18 @@ function text(stack, s, font, color, lines) {
   return t;
 }
 
+// 窄色块里「12月20日 · 未更新」放不下时整体缩小一点，不截断
+const fit = (t) => { t.minimumScaleFactor = 0.8; return t; };
+
 // 色块：左上角日期，大字分类
 function panel(parent, lead, dateLabel, size, bigSize, horizontal) {
   const p = parent.addStack();
   p.size = size;
   p.backgroundGradient = panelGradient(lead.cat);
-  p.setPadding(11, 13, 11, 13);
+  p.setPadding(12, 16, 12, 16);
   if (horizontal) {
     p.layoutHorizontally();
-    text(p, dateLabel, Font.semiboldSystemFont(11), Color.white());
+    fit(text(p, dateLabel, Font.semiboldSystemFont(11), Color.white(), 1));
     p.addSpacer();
     const col = p.addStack();
     col.layoutVertically();
@@ -110,7 +111,7 @@ function panel(parent, lead, dateLabel, size, bigSize, horizontal) {
     p.layoutVertically();
     const top = p.addStack();
     top.layoutHorizontally();
-    text(top, dateLabel, Font.semiboldSystemFont(11), Color.white());
+    fit(text(top, dateLabel, Font.semiboldSystemFont(11), Color.white(), 1));
     top.addSpacer();
     p.addSpacer();
     const bottom = p.addStack();
@@ -133,13 +134,13 @@ function rows(parent, items, size) {
     const r = parent.addStack();
     r.layoutHorizontally();
     r.centerAlignContent();
-    r.spacing = 7;
+    r.spacing = 8;
     const dot = r.addStack();
     dot.size = new Size(6, 6);
     dot.cornerRadius = 3;
     dot.backgroundColor = catColor(it.cat);
-    text(r, it.title, Font.mediumSystemFont(size), C.ink, 1);
-    if (i < items.length - 1) parent.addSpacer(7);
+    text(r, it.title, Font.systemFont(size), C.ink, 1);
+    if (i < items.length - 1) parent.addSpacer(8);
   });
 }
 
@@ -164,7 +165,7 @@ async function build() {
   if (fam === "accessoryCircular") {
     const t = text(w, data ? String(data.count) : "–", Font.boldSystemFont(20), Color.white());
     t.centerAlignText();
-    const s = text(w, "条", Font.systemFont(10), Color.white());
+    const s = text(w, "条", Font.systemFont(11), Color.white());
     s.centerAlignText();
     return w;
   }
@@ -173,8 +174,8 @@ async function build() {
   w.setPadding(0, 0, 0, 0);
 
   if (!data) {
-    w.setPadding(15, 15, 15, 15);
-    text(w, "Signal", Font.semiboldSystemFont(12), C.sub);
+    w.setPadding(16, 16, 16, 16);
+    text(w, "Signal", Font.semiboldSystemFont(11), C.sub);
     w.addSpacer();
     text(w, "联网后会自动显示今天的内容。", Font.systemFont(13), C.ink);
     w.addSpacer();
@@ -191,8 +192,8 @@ async function build() {
     panel(w, lead, shortDate(data.date) + flag, new Size(0, 64), 24, true);
     const b = w.addStack();
     b.layoutVertically();
-    b.setPadding(9, 13, 12, 13);
-    text(b, lead.title, Font.boldSystemFont(14), C.ink, 4);
+    b.setPadding(8, 16, 12, 16);
+    text(b, lead.title, Font.boldSystemFont(15), C.ink, 4);
     w.addSpacer();
     return w;
   }
@@ -203,10 +204,10 @@ async function build() {
     panel(root, lead, shortDate(data.date) + flag, new Size(118, 0), 30, false);
     const r = root.addStack();
     r.layoutVertically();
-    r.setPadding(13, 14, 13, 14);
+    r.setPadding(12, 16, 12, 16);
     text(r, lead.title, Font.boldSystemFont(15), C.ink, 3);
     r.addSpacer();
-    rows(r, (musts.length ? musts : data.items).slice(0, 2), 12.5);
+    rows(r, (musts.length ? musts : data.items).slice(0, 2), 13);
     return w;
   }
 
@@ -214,9 +215,9 @@ async function build() {
   panel(w, lead, longDate(data.date) + flag, new Size(0, 118), 40, false);
   const b = w.addStack();
   b.layoutVertically();
-  b.setPadding(13, 15, 14, 15);
+  b.setPadding(12, 16, 16, 16);
   text(b, lead.title, Font.boldSystemFont(17), C.ink, 2);
-  b.addSpacer(6);
+  b.addSpacer(4);
   if (lead.summary) text(b, lead.summary, Font.systemFont(13), C.sub, 2);
   b.addSpacer();
   rows(b, data.items.slice(0, fam === "extraLarge" ? 5 : 4), 13);
