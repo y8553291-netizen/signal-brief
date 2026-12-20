@@ -1,39 +1,37 @@
 {
- "date": "2026-12-20",
- "headline": "Claude下代Opus将拦截预训练研究",
- "updatedAt": "2026-12-20T07:56:58+09:00",
+ "date": "2026-12-21",
+ "headline": "美参议院一致通过芯片出口管制",
+ "updatedAt": "2026-12-21T07:56:55+09:00",
  "count": 8,
  "lead": {
-  "cat": "model",
-  "title": "GPT-6.3 Astra：Arena 排名第 1",
-  "summary": "ChatGPT Plus 起",
-  "model": "gpt-6-3-astra",
-  "date": "2026-12-12"
+  "cat": "policy",
+  "title": "美参议院一致通过AI芯片出口管制法案",
+  "summary": "禁止向中国等出口最强AI芯片，要求追踪芯片位置，下一步交众议院。"
  },
  "items": [
   {
-   "cat": "model",
-   "title": "Anthropic：下代Opus将拦截预训练研究",
-   "tier": "lead"
-  },
-  {
-   "cat": "model",
-   "title": "GPT-6.3 Astra登上Arena文本榜第1",
+   "cat": "research",
+   "title": "OpenAI称内部模型证明BSD猜想，待同行审查",
    "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "前研究员宣誓指控OpenAI、Anthropic放松安全标准",
-   "tier": "must"
-  },
-  {
-   "cat": "research",
-   "title": "Anthropic开源可验证编程语言Rattle",
+   "title": "美上诉法院驳回特朗普哈佛留学生禁令上诉",
    "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "Meta拟用Muse聊天内容定向广告",
+   "title": "荷兰监管：学校按原方案用Gemini违反GDPR",
+   "tier": "brief"
+  },
+  {
+   "cat": "research",
+   "title": "星舰第16次试飞因地面燃料泄漏推迟",
+   "tier": "brief"
+  },
+  {
+   "cat": "research",
+   "title": "斯坦福：越来越多用户协议限制独立AI测试",
    "tier": "brief"
   }
  ],

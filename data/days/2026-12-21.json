@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-21",
+ "issues": [
+  {
+   "key": "2026-12-21-1morning",
+   "date": "2026-12-21",
+   "edition": "morning",
+   "createdAt": "2026-12-21T07:56:55+09:00",
+   "headline": "美参议院一致通过芯片出口管制",
+   "items": [
+    {
+     "cat": "policy",
+     "tier": "lead",
+     "score": 8,
+     "title": "美参议院一致通过AI芯片出口管制法案",
+     "summary": "禁止向中国等出口最强AI芯片，要求追踪芯片位置，下一步交众议院。",
+     "body": "美国参议院一致通过合并AI Overwatch、芯片安全等三项提案的法案：禁止向中国、伊朗等出口最先进AI芯片和制芯设备，并要求企业追踪先进芯片的位置，众议院最早12月21日审议。此前商务部已把47家涉芯片转运的实体列入黑名单。",
+     "sources": [
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls"
+      },
+      {
+       "name": "Axios",
+       "url": "https://axios.com/2026/12/18/commerce-department-entity-list-nvidia-howard-lutnick"
+      }
+     ],
+     "impact": "普通用户用AI服务暂不受影响。若众议院通过并签署，英伟达等厂商的先进芯片要带位置追踪，中国企业更难拿到算力，海外数据中心和经销商的合规成本也会上升。"
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "OpenAI称内部模型证明BSD猜想，待同行审查",
+     "body": "OpenAI称一个未公开的内部模型给出了千禧年大奖难题之一贝赫和斯维纳通-戴尔猜想（弱形式）的证明，Lean形式化版本和文字证明已放上GitHub，尚未经过同行评审。克雷数学研究所表示，AI辅助的证明需要人类充分理解并严格审查。",
+     "sources": [
+      {
+       "name": "GitHub（OpenAI）",
+       "url": "https://github.com/openai/math/blob/main/history.md#december-19-2026"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "美上诉法院驳回特朗普哈佛留学生禁令上诉",
+     "body": "美国第一巡回上诉法院以禁令已于2025年12月过期为由，驳回政府对「禁止哈佛国际学生入境」公告禁令的上诉，原判暂时保留，案件发回地区法院。法官提示若政府重发公告，可能引发新诉讼。",
+     "sources": [
+      {
+       "name": "The Crimson",
+       "url": "https://www.thecrimson.com/article/2026/12/19/first-circuit-dismissal-international-students/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "荷兰监管：学校按原方案用Gemini违反GDPR",
+     "body": "荷兰数据保护局就一所中学引入Google Gemini的方案给出意见：课堂可以用AI，但学生可能输入敏感个人信息，按原方案会违反GDPR，需收紧与谷歌的数据处理协议，谈不拢就不应采购，否则可能调查执法。学校已着手调整。",
+     "sources": [
+      {
+       "name": "Security.NL",
+       "url": "https://www.security.nl/posting/966540/AP+adviseert+school+over+AI+in+de+klas:+'Mag,+maar+niet+op+deze+manier'"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "星舰第16次试飞因地面燃料泄漏推迟",
+     "body": "SpaceX在得州加注到近一半时，地面设备燃料泄漏触发自动中止，原定12月21日的星舰第16次试飞推迟。SpaceX计划次日重试，本次目标是首次用发射塔机械臂同时回收助推器和飞船；若周二前飞不了，将推迟到1月初。",
+     "sources": [
+      {
+       "name": "PBS NewsHour",
+       "url": "https://www.pbs.org/newshour/science/fuel-leak-halts-launch-countdown-for-spacexs-super-sized-starship"
+      },
+      {
+       "name": "Spaceflight Now",
+       "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "斯坦福：越来越多用户协议限制独立AI测试",
+     "body": "斯坦福研究者分析3万多份现行服务条款和许可协议，发现1538份含有可能妨碍独立安全测试或限制公开结果的条款，2019到2026年间这类限制在产品协议中的占比增长约70%，多见于年收入超10亿美元的软件公司。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 5,
+     "title": "苹果将在日本向第三方手表开放iPhone通知",
+     "body": "日本公平贸易委员会的移动软件竞争法首份年报显示，苹果将于2027年在日本向第三方智能手表开放iPhone通知（含回复操作）、靠近配对和Wi-Fi共享三项功能，此前这些功能已按欧盟数字市场法向欧洲配件厂开放。",
+     "sources": [
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/20/iphone-notification-replies-third-party-smartwatches-japan"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 4,
+     "title": "Perplexity新增导入Claude Code项目",
+     "body": "Perplexity Mac应用新增导入功能，可把Codex和Claude Code里的项目、技能和连接器搬过来，项目说明随之迁移，但对话记录不迁移、之后也不同步。浏览器操控和编程智能体需要含Computer的Pro或Max方案。",
+     "sources": [
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/19/perplexity-for-mac-import-codex-claude-code"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "product": "Claude Code",
+     "text": "全屏模式可用键盘选中文字、打开链接；VS Code里可翻回更早的消息。",
+     "date": "2026-12-19",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/also-shipped-december-14-2026"
+      }
+     ]
+    },
+    {
+     "product": "ChatGPT",
+     "text": "Skydive电脑操控上线Windows版ChatGPT桌面应用，可用语音让ChatGPT看屏幕并操作。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/meet-skydive/"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "可让Claude把文件发到已连接的应用，或从这些应用存回文件，正式上线。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/files-now-work-with-connectors"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "MCP服务器附带的技能正式上线，Pro、Max、Ultra默认开启。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "浏览器任务可保存登录信息，之后访问同一网站由Claude自动登录。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "手机端可开实时翻译，两人共用一部手机，Claude把双方的话说出来，Pro及以上测试中。",
+     "date": "2026-12-17",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "星舰第16次试飞改为东京时间12月22日 06:00重试，尝试双回收",
+    "美芯片出口管制法案进入众议院；Anthropic须在12月22日前答复英国议会",
+    "Gemini Helium、Mistral 5尚未出现在Arena文本榜；OpenAI的BSD证明等待同行审查"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "OpenAI API 更新日志",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "The Robot Report",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "Axios",
+     "The Crimson",
+     "PBS NewsHour",
+     "Spaceflight Now",
+     "Security.NL",
+     "GitHub（OpenAI math）",
+     "ChatGPT 发布说明（搜索）",
+     "网页搜索：留学政策",
+     "网页搜索：发布日程"
+    ],
+    "candidates": 161
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
