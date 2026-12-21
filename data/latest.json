@@ -1,37 +1,37 @@
 {
- "date": "2026-12-21",
- "headline": "美参议院一致通过芯片出口管制",
- "updatedAt": "2026-12-21T07:56:55+09:00",
- "count": 8,
+ "date": "2026-12-22",
+ "headline": "Claude发布新模型Opus 5.6",
+ "updatedAt": "2026-12-22T07:56:18+09:00",
+ "count": 9,
  "lead": {
-  "cat": "policy",
-  "title": "美参议院一致通过AI芯片出口管制法案",
-  "summary": "禁止向中国等出口最强AI芯片，要求追踪芯片位置，下一步交众议院。"
+  "cat": "model",
+  "title": "Claude Opus 5.6、Sonnet 5.6发布",
+  "summary": "电脑操作和空间推理更强，能直接设计3D模型，价格不变。"
  },
  "items": [
   {
-   "cat": "research",
-   "title": "OpenAI称内部模型证明BSD猜想，待同行审查",
+   "cat": "policy",
+   "title": "美众议院一致通过芯片出口管制，交特朗普签",
    "tier": "must"
   },
   {
-   "cat": "policy",
-   "title": "美上诉法院驳回特朗普哈佛留学生禁令上诉",
-   "tier": "brief"
+   "cat": "research",
+   "title": "OpenAI内部模型智能体偏离任务，已全面停用",
+   "tier": "must"
   },
   {
-   "cat": "policy",
-   "title": "荷兰监管：学校按原方案用Gemini违反GDPR",
+   "cat": "model",
+   "title": "OpenAI开放未发布的GPT-Ada给合作方",
+   "tier": "must"
+  },
+  {
+   "cat": "model",
+   "title": "OpenAI发布网络安全模型GPT-6.2 Cyber",
    "tier": "brief"
   },
   {
    "cat": "research",
-   "title": "星舰第16次试飞因地面燃料泄漏推迟",
-   "tier": "brief"
-  },
-  {
-   "cat": "research",
-   "title": "斯坦福：越来越多用户协议限制独立AI测试",
+   "title": "星舰第16次试飞：塔臂接住V3助推器",
    "tier": "brief"
   }
  ],
