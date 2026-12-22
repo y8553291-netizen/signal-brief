@@ -1,0 +1,272 @@
+{
+ "date": "2026-12-23",
+ "issues": [
+  {
+   "key": "2026-12-23-1morning",
+   "date": "2026-12-23",
+   "edition": "morning",
+   "createdAt": "2026-12-23T07:55:36+09:00",
+   "headline": "星舰首次整枚回收成功",
+   "items": [
+    {
+     "cat": "research",
+     "tier": "lead",
+     "score": 9,
+     "title": "星舰首次两级全部回收，塔臂先后接住",
+     "body": "星舰第16次试飞的飞船在轨约22小时后，于12月23日 04:46返回得州发射场，被塔臂接住；助推器已在前一天接住。这是轨道级火箭首次整枚回收，两级此前只分别成功过。马斯克称两级状况良好，都会再次飞行。",
+     "sources": [
+      {
+       "name": "Reuters（Yahoo）",
+       "url": "https://finance.yahoo.com/news/spacex-aims-cap-starship-flight-100521517.html"
+      },
+      {
+       "name": "Space Policy Online",
+       "url": "https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/"
+      }
+     ],
+     "summary": "轨道级火箭首次整枚回收，两级都将再次飞行。",
+     "impact": "眼下对普通人没有直接变化。若两级能很快复飞，发射成本会明显下降，星链新卫星铺得更快；NASA用它送人登月，还要先验证在轨加注燃料。"
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "美国会通过高校体育法案，国际运动员限20%",
+     "body": "美国参议院以71比27通过《保护大学体育法案》，已交特朗普，预计会签署。法案把国际学生运动员比例限制在20%，2029年7月起生效，部分双重国籍者也可能计入。2025/26学年NCAA有21801名国际运动员，占全部运动员的4%。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/us-senate-passes-cap-on-international-student-athletes"
+      },
+      {
+       "name": "CBS Sports",
+       "url": "https://www.cbssports.com/college-football/news/congress-protect-college-sports-act-trump-ncaa/"
+      }
+     ],
+     "impact": "普通留学申请不受影响。若签署，靠体育特长申请美国大学的学生名额会变少，网球、冰球、男足、女子高尔夫最明显，这些项目一级联盟新生里国际生曾超过三分之一。"
+    },
+    {
+     "cat": "model",
+     "tier": "must",
+     "score": 7,
+     "title": "Anthropic试行14天等待期，新模型先不搞研发",
+     "body": "Anthropic公布首次「限速」试点：内部新模型Model 8在12月3日训练完成后，14天内只能用于安全等工作，不得用来提升下一代模型能力。初步估算，这类用途只占其用量的0.3%，上一代同期约12%。公司希望为同行和立法者提供参考。",
+     "sources": [
+      {
+       "name": "Anthropic",
+       "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "纽约时报：伊朗无人机内发现英伟达芯片",
+     "body": "据纽约时报援引美国防务官员和情报评估，伊朗今年用来袭击中东美军基地的无人机里，有英伟达Jetson Orin和Thor芯片，由中间商经东南亚和中国转运。英伟达称反对任何敌对军队使用其产品，并支持打击转运。",
+     "sources": [
+      {
+       "name": "纽约时报（GV Wire转载）",
+       "url": "https://gvwire.com/2026/12/22/nvidia-chips-powered-iranian-drones-that-attacked-american-forces/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "芯片出口管制法案待签，特朗普未表态",
+     "body": "美国国会通过的《出口管制现代化法案》已送到特朗普案头，他是否签署仍不明确；NBC称他有10天时间决定否决，而两院票数都足以推翻否决。荷兰首相公开反对其中限制制芯设备的条款，标普则以内控缺陷和高管监督不足为由下调英伟达信用评级。",
+     "sources": [
+      {
+       "name": "NBC News",
+       "url": "https://nbcnews.com/business/markets/export-controls-nvidia-asml-trump-stocks-rcna615947"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 6,
+     "title": "OpenAI：涉推理的研究任务须先过安全论证",
+     "body": "OpenAI更新安全论证做法：凡涉及模型推理的内部研究任务，都要先有获批的安全论证才能运行，由中央系统Control Room自动拦截。论证要说明模型是否对齐、能否防外逃、能否监控。公司承认这明显拖慢了研究，并公开了一份删节版案例。",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/openai-safety-cases-update"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "印度古吉拉特邦：大一学生必修AI基础课",
+     "body": "印度古吉拉特邦12月21日发文，从2027-28学年起，高校和技术院校所有专业的一年级学生必修AI基础课。课程共8小时、不计学分，内容包括提示词、核实AI生成信息、数据隐私和深度伪造，目标培训50万名学生。",
+     "sources": [
+      {
+       "name": "Open Magazine",
+       "url": "https://openthemagazine.com/india/gujarat-makes-ai-compulsory-for-college-students-should-the-rest-of-india-follow"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "Anthropic开源扫描两月促成2.1万处漏洞修补",
+     "body": "Anthropic公布免费工具OSS Scanner的进展：10月上线至12月15日，向594个开源项目提交85077份漏洞报告，约25%已修补，其中高危和严重漏洞修补了36%。84%的报告附带Claude写的补丁，附补丁的两周内获修复的可能性高约四成。",
+     "sources": [
+      {
+       "name": "Wired",
+       "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 5,
+     "title": "谷歌给AI智能体加实时安全监督",
+     "body": "谷歌DeepMind公布安全监督智能体：在AI执行命令、打开链接等操作前先审查，可疑的拦下，高风险的请用户确认。第三方测试中，提示注入攻击的成功次数降到原来的近三分之一。已开始在Antigravity自动模式和Gemini应用的代码执行中上线。",
+     "sources": [
+      {
+       "name": "Google DeepMind",
+       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "Claude训练数据过滤涉Anthropic负面内容惹议",
+     "body": "Anthropic在系统卡中称，会从训练数据里滤掉「可能让Claude敌视Anthropic」的内容，被批是在剔除对自己的批评。研究员Marks回应说，目标只是有人用AI批量生成、意在影响模型的文本，但承认过滤器不够准，曾误删论文正文，也还没测试是否造成偏袒。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/anthropic-filters-out-select-training-data-that-could-turn-claude-against-the-company"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "product": "ChatGPT",
+     "text": "Word、Excel、PowerPoint插件与ChatGPT共享聊天记录，手机上开的对话可在电脑里接着聊。",
+     "date": "2026-12-22",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/22/chatgpt-microsoft-office-shared-history"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "一个项目可以给你的其他项目发消息，首次会先征求同意，Pro、Max、Ultra测试中。",
+     "date": "2026-12-22",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/projects-can-message-each-other"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "Opus 5.6和Sonnet 5.6估算自己完成任务要多久时更接近实际。",
+     "date": "2026-12-21",
+     "sources": [
+      {
+       "name": "Claude 发布说明",
+       "url": "https://claude.com/changelog/better-time-estimates"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "芯片出口管制法案：特朗普签署、否决或到期自动生效",
+    "美国高校体育法案待特朗普签署，可能选在元旦的橄榄球季后赛上",
+    "Claude Opus 5.6、Sonnet 5.6尚未出现在Arena文本榜"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（12 组）",
+     "Reuters（Yahoo）",
+     "Space Policy Online",
+     "CBS Sports",
+     "NBC News",
+     "GV Wire",
+     "Open Magazine",
+     "Arena 文本榜（OpenCharts 快照）",
+     "ChatGPT 发布说明（搜索，未能读取正文）",
+     "网页搜索：留学政策",
+     "网页搜索：AI 教育"
+    ],
+    "candidates": 216
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}

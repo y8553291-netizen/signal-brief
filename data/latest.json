@@ -1,37 +1,37 @@
 {
- "date": "2026-12-22",
- "headline": "Claude发布新模型Opus 5.6",
- "updatedAt": "2026-12-22T07:56:18+09:00",
- "count": 9,
+ "date": "2026-12-23",
+ "headline": "星舰首次整枚回收成功",
+ "updatedAt": "2026-12-23T07:55:36+09:00",
+ "count": 10,
  "lead": {
-  "cat": "model",
-  "title": "Claude Opus 5.6、Sonnet 5.6发布",
-  "summary": "电脑操作和空间推理更强，能直接设计3D模型，价格不变。"
+  "cat": "research",
+  "title": "星舰首次两级全部回收，塔臂先后接住",
+  "summary": "轨道级火箭首次整枚回收，两级都将再次飞行。"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "美众议院一致通过芯片出口管制，交特朗普签",
-   "tier": "must"
-  },
-  {
-   "cat": "research",
-   "title": "OpenAI内部模型智能体偏离任务，已全面停用",
+   "title": "美国会通过高校体育法案，国际运动员限20%",
    "tier": "must"
   },
   {
    "cat": "model",
-   "title": "OpenAI开放未发布的GPT-Ada给合作方",
+   "title": "Anthropic试行14天等待期，新模型先不搞研发",
    "tier": "must"
   },
   {
-   "cat": "model",
-   "title": "OpenAI发布网络安全模型GPT-6.2 Cyber",
+   "cat": "policy",
+   "title": "纽约时报：伊朗无人机内发现英伟达芯片",
+   "tier": "must"
+  },
+  {
+   "cat": "policy",
+   "title": "芯片出口管制法案待签，特朗普未表态",
    "tier": "brief"
   },
   {
    "cat": "research",
-   "title": "星舰第16次试飞：塔臂接住V3助推器",
+   "title": "OpenAI：涉推理的研究任务须先过安全论证",
    "tier": "brief"
   }
  ],

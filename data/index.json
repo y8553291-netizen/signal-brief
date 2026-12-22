@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T07:56:31+09:00",
+ "generatedAt": "2026-12-23T07:55:36+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -195,6 +195,14 @@
    "headline": "Claude发布新模型Opus 5.6",
    "updatedAt": "2026-12-22T07:56:18+09:00",
    "count": 9,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "星舰首次整枚回收成功",
+   "updatedAt": "2026-12-23T07:55:36+09:00",
+   "count": 10,
    "specials": [],
    "models": []
   }
