@@ -3,6 +3,7 @@
 
 收件箱不进仓库：第一次运行时现抓一份放在 /tmp/signal-inbox（约 1 分钟），30 分钟内复用，--fresh 强制重抓。
 程序只做三件事：去掉重复标题（合并时列出各家来源）、按关注清单分组、标明能不能当出处。不截断、不打分。
+清单写进 /tmp/signal-inbox/list.txt，屏幕上只显示说明、⚠ 和各组条数。
 每条前面有编号，`python3 scripts/read.py 编号 …` 直接读原文。
 --checked 输出抓取成功的来源名称，供 scan.checked 使用。
 """
@@ -19,6 +20,7 @@ UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
 INBOX = Path("/tmp/signal-inbox")
 LISTING = "listing.json"       # 编号 → 网址，给 read.py 用
+LIST_FILE = "list.txt"         # 完整清单。太长，直接打印会被截断，所以写成文件
 REUSE_MIN = 30
 
 GROUPS = ["Anthropic/Claude", "OpenAI/ChatGPT", "Google/Gemini", "Meta/Muse", "英伟达", "苹果", "SpaceX",
@@ -159,34 +161,38 @@ def main():
     gen = pdt(doc.get("generatedAt"))
     stamp = gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?"
 
-    print("# 收件箱（东京时间 %s 生成，最近 %g 小时，共 %d 条候选，已全部列出）" % (stamp, args.hours, len(news) + len(logs)))
+    print("# 收件箱（东京时间 %s 生成，最近 %g 小时，共 %d 条候选）" % (stamp, args.hours, len(news) + len(logs)))
     print("格式：编号、时间、来源、标题。✓ 可以当出处；没有 ✓ 的只是线索，要回到原文。同一标题的多家来源合并在一行；"
           "同一件事常有不同标题、分在不同组，判断几家在报时请跨组合并。读原文：python3 scripts/read.py 编号 …")
     if err:
         print("⚠ 这次现抓失败（%s），下面是 %s 的旧结果。" % (err, stamp))
     print_warnings(sources)
 
-    urls = {}
+    urls, lines, counts = {}, [], []
 
-    def show(rows):
+    def show(name, rows):
+        counts.append("%s %d" % (name, len(rows)))
+        lines.append("\n## %s（%d）" % (name, len(rows)))
         for it in rows:
             urls[len(urls) + 1] = dict(url=it["url"], title=it["title"], primary=it.get("role") == "primary")
-            print(line(it, len(urls)))
+            lines.append(line(it, len(urls)))
             if it.get("kind") == "changelog" and it.get("snippet"):
-                print("    " + it["snippet"])
+                lines.append("    " + it["snippet"])
 
-    print("\n## 功能更新候选（%d）" % len(logs))
-    show(logs)
+    show("功能更新候选", logs)
     for g in GROUPS:
         rows = [i for i in news if i["group"] == g]
         if rows:
-            print("\n## %s（%d）" % (g, len(rows)))
-            show(rows)
+            show(g, rows)
     try:
         (d / LISTING).write_text(json.dumps(urls, ensure_ascii=False), encoding="utf-8")
+        (d / LIST_FILE).write_text("\n".join(lines).strip() + "\n", encoding="utf-8")
+        print("各组条数：" + "、".join(counts))
+        print("完整清单 %d 行：%s，从头读到尾再选" % (sum(x.count("\n") + 1 for x in lines), d / LIST_FILE))
     except OSError as e:
-        print("⚠ 编号没存下来（%s），read.py 只能用网址" % e)
-    print("\n---\nscan.candidates 从 %d 起算，再加上搜索额外看过的条数。" % len(urls))
+        print("⚠ 清单存不成文件（%s），直接打印；read.py 只能用网址" % e)
+        print("\n".join(lines))
+    print("scan.candidates 从 %d 起算，再加上搜索额外看过的条数。" % len(urls))
     return 0
 
 
