@@ -1,37 +1,37 @@
 {
- "date": "2026-12-23",
- "headline": "星舰首次整枚回收成功",
- "updatedAt": "2026-12-23T07:55:36+09:00",
+ "date": "2026-12-24",
+ "headline": "METR：Anthropic难防AI失控",
+ "updatedAt": "2026-12-24T07:57:19+09:00",
  "count": 10,
  "lead": {
   "cat": "research",
-  "title": "星舰首次两级全部回收，塔臂先后接住",
-  "summary": "轨道级火箭首次整枚回收，两级都将再次飞行。"
+  "title": "独立审查：Anthropic难防内部AI失控",
+  "summary": "861次模拟脱管，自动系统只拦下15%；未发现蓄意破坏。"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "美国会通过高校体育法案，国际运动员限20%",
+   "title": "特朗普或否决芯片法案，中美休战延长半年",
+   "tier": "must"
+  },
+  {
+   "cat": "policy",
+   "title": "SpaceX承认10月限制乌克兰星链速度",
+   "tier": "must"
+  },
+  {
+   "cat": "biz",
+   "title": "据报SpaceX明年拟购2500亿美元英伟达芯片",
    "tier": "must"
   },
   {
    "cat": "model",
-   "title": "Anthropic试行14天等待期，新模型先不搞研发",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "纽约时报：伊朗无人机内发现英伟达芯片",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "芯片出口管制法案待签，特朗普未表态",
+   "title": "Opus 5.6大量拒答数学题，数学家不满",
    "tier": "brief"
   },
   {
    "cat": "research",
-   "title": "OpenAI：涉推理的研究任务须先过安全论证",
+   "title": "Anthropic公开222篇Claude写的密码学论文",
    "tier": "brief"
   }
  ],

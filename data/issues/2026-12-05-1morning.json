@@ -38,7 +38,7 @@
   {
    "cat": "biz",
    "title": "OpenAI 营收停滞在 500 亿美元，IPO 前转抓创收",
-   "body": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化营收停留在约 500 亿美元，与两个月前基本持平，较内部第四季度预期低近 20%，引发周五全球 AI 概念股集体承压。报道指出，11 月 17 日推出的新旗舰模型 GPT-6.2 反响平淡，叠加初期计费错误令多数用户实际用量被意外打折，加上 Anthropic 与谷歌在企业及开发者市场的分流，拖累了其商业化增速。另据彭博社查阅的内部备忘录，面对 2027 年 IPO 审视，总裁 Greg Brockman 已要求全员放弃以周活用户数为核心指标，改以“时间折现营收”作为新“北极星”，立项需优先考量约六个月内的直接创收贡献。",
+   "body": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化营收停留在约 500 亿美元，与两个月前基本持平，较内部第四季度预期低近 20%，引发周五全球 AI 概念股集体承压。报道指出，11 月 17 日推出的新旗舰模型 GPT-6.2 反响平淡，叠加初期计费错误令多数用户的用量被少计、修复后额度消耗明显加快，加上 Anthropic 与谷歌在企业及开发者市场的分流，拖累了其商业化增速。另据彭博社查阅的内部备忘录，面对 2027 年 IPO 审视，总裁 Greg Brockman 已要求全员放弃以周活用户数为核心指标，改以“时间折现营收”作为新“北极星”，立项需优先考量约六个月内的直接创收贡献。",
    "score": 8,
    "tier": "must",
    "sources": [
@@ -53,6 +53,10 @@
     {
      "name": "Reuters（Investing.com 转载）",
      "url": "https://www.investing.com/news/stock-market-news/openai-trails-internal-fourthquarter-revenue-targets-wsj-reports-5066184"
+    },
+    {
+     "name": "Bloomberg（内部备忘录）",
+     "url": "https://news.bgov.com/antitrust/openai-tells-staff-to-target-revenue-as-north-star-before-ipo"
     }
    ]
   },
@@ -80,7 +84,7 @@
   {
    "cat": "product",
    "title": "新进展：Chrome 明年 3 月停信 P-256 证书",
-   "body": "继美国国安局与九大科技巨头急催加速后量子加密迁移后，谷歌于 12 月 4 日宣布 Chrome 浏览器将自 2027 年 3 月 15 日起（预计从 164 版开始）停止信任证书链中包含 ECDSA P-256（secp256r1）密钥的证书颁发机构（CA）。届时未能在 101 天内更换证书的网站将在 Chrome 中触发全屏安全警告；据证书透明度统计服务 ctlogs.dev 测算，仅 11 月新签发的 TLS 证书中就有至少 27.5%（约 1.73 亿张）由 P-256 CA 签发，涉及众多主流网站与服务。谷歌同时敦促网站运营方尽快替换自有服务器 P-256 密钥、启用混合后量子密钥交换算法 X25519MLKEM768，并预告明年初联合主流浏览器与 CA 推进后量子默克尔树证书（MTC）落地。",
+   "body": "继美国国安局与九大科技巨头急催加速后量子加密迁移后，谷歌于 12 月 3 日宣布 Chrome 浏览器将自 2027 年 3 月 15 日起（预计从 164 版开始）停止信任证书链中包含 ECDSA P-256（secp256r1）密钥的证书颁发机构（CA）。届时未能在 101 天内更换证书的网站将在 Chrome 中触发全屏安全警告；据证书透明度统计服务 ctlogs.dev 测算，仅 11 月新签发的 TLS 证书中就有至少 27.5%（约 1.73 亿张）由 P-256 CA 签发，涉及众多主流网站与服务。谷歌同时敦促网站运营方尽快替换自有服务器 P-256 密钥、启用混合后量子密钥交换算法 X25519MLKEM768，并预告明年初联合主流浏览器与 CA 推进后量子默克尔树证书（MTC）落地。",
    "score": 8,
    "tier": "must",
    "sources": [
@@ -132,7 +136,7 @@
    "sources": [
     {
      "name": "英国学生办公室（OfS）",
-     "url": "https://www.officeforstudents.org.uk/publications/financial-sustainability-of-higher-education-providers-in-england-1/"
+     "url": "https://www.officeforstudents.org.uk/news-blog-and-events/press-and-media/institutions-should-take-a-much-more-conservative-approach-to-financial-planning-ofs/"
     },
     {
      "name": "The PIE News（OfS 报告）",
@@ -173,7 +177,7 @@
    "tier": "brief",
    "sources": [
     {
-     "name": "Bloomberg（LiveMint 转载）",
+     "name": "Bloomberg（Business Standard 转载）",
      "url": "https://www.business-standard.com/world-news/us-congress-moves-closer-to-tougher-curbs-on-nvidia-chip-sales-to-china-126120400074_1.html"
     },
     {
