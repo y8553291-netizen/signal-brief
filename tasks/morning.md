@@ -10,7 +10,7 @@
 1. 确认东京时间（JST）日期 D：TZ=Asia/Tokyo date +%F。
 2. 接入仓库 y8553291-netizen/signal-brief：有 checkout 就 git pull，没有就从 https://github.com/y8553291-netizen/signal-brief 克隆。
 3. 运行 python3 scripts/add_issue.py --exists D-1morning。已存在则只回复一行「已发布」并结束。再检查前一天的 key；缺刊时本期采集窗口改为 48 小时，合并补报。
-4. 读 README.md、watchlist.md、sources.md。specials.md 和 models.md 只在要写专题或模型卡时再读。用 add_issue.py 的 --recent 3、--specials、--models 查看已报道内容；同一事件合并，已有报道只补实质进展。昨天 watch 里已经到期的事项查一下结果：有结果就按新闻打分，没查到就写进本期 watch 说明尚无结果，不要直接消失。
+4. 读 README.md、watchlist.md、sources.md。specials.md 和 models.md 只在要写专题或模型卡时再读。用 add_issue.py 的 --recent 3、--specials、--models 查看已报道内容；同一事件合并，已有报道只补实质进展。昨天 watch 里已经到期的事项查一下结果：有结果就按新闻打分，没查到就写进本期 watch 说明尚无结果，不要直接消失；watch 放不下时把同类事项并成一条。
 5. 采集与核实，规则以 watchlist.md（收什么、各层门槛、中国区、圈外、功能更新）和 sources.md（去哪找、能否当出处、scan 怎么记）为准：
    - 运行 python3 scripts/inbox_view.py --hours 30（补刊 48）。它会现抓全部信源，约 1 分钟，把全部候选（约 800 条，每条一行）写进 /tmp/signal-inbox/list.txt。用 Read 从头到尾分段读完，每段约 250 行，不要跳过任何一组，也不要用关键词筛着看。通读后先自己归并出「几家在报同一件事」，再按门槛挑选。
    - 按 sources.md 第二节做搜索补漏：AI 教育产品公告、中国区突破核实、未来一周日程。开头有 ⚠ 时补查受影响信源。
