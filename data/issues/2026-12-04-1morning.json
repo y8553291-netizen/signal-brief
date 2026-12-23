@@ -15,23 +15,23 @@
    "sources": [
     {
      "name": "Anthropic 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEC-lsdyUD7lvfpB9uABGsI03XJSGVAsDSpJAtskHkYwzP5_3_0MOWpTZQ27KTuHLoaJlNlyMxTNHA24d9hvVkHmPiS_NdH9kXlPdaLCTOOA9bJVXmIt5n68CnjB93tw1IJOJAkYCCQjlgUcRg8rb7PJS-5IyQdrViHlFxj4g=="
+     "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
     },
     {
      "name": "OpenAI 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFQVHIo66XFBGukuxAkPtns-qPluTJJLflAXAy8Wh0j2P1DM_DzEI1iMA1hp4ePNn43ZTS89yNh6as5uyXGG2nh3OOfYaRRRxfveJlr9EtRzyhnBT1roOI57ddf7QGSYmPK-IiCiTtqFeNfGR00SFwpMlblFn2u7dAN"
+     "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
     },
     {
      "name": "Cloudflare 官方博客",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFryj1WMMIf4NBGnzQutpxlrQZ_Qm0UlpEOVpXAPmsJPx8xx3EnPYMVAQShyIYk42qxTtUC_Rb_6zz2_srCM6p1Yx3CKlzble3QAfkTH7CB6FF-rREkUqvwsK37MTDXjwZ-2BkFqik="
+     "url": "https://blog.cloudflare.com/project-quantum-leap"
     },
     {
      "name": "CNN",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9NxeEkz0ZUCXqqYXpq7a75bvmw12MGluEYbmGyUDHa2xgJGU1-cPEinhtWkfzPntOj_qM1AxfwDwRwk9AkuPMeMJ_ZefN8s9diu5r_g9Xb0O-qWZ4z7VYVQ_Y42hTW3I1HcCswIBvEfzIFk-6KjeZHrL9Mx-RQeaAamleW5NbWDCaRRbstjN37Kn8"
+     "url": "https://www.cnn.com/2026/12/03/business/encryption-threat-post-quantum-computing-intl"
     },
     {
      "name": "MLQ.ai（引述 NYT/FT）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVd3MoAH3ksMb8Pm9n-LS_7hrT6Ax_nwYYEJoS1FKuVlbQ73OrCAnjLSxej_NHyKdEz5OArFCdK3yHvrVSLss3HZmUCdLFeIc_MZGxjC1ObltbasNXJF5uWnlnxDzxD3oOB_TMgm2i3g8s_PUSQXDm4_8PVPklJnkR6n-syQr_zJ39rRf6boHPPUrk8dupjvgqjn8="
+     "url": "https://mlq.ai/news/nsa-asked-openai-and-anthropic-to-pause-cryptography-research-nyt-reports/"
     }
    ]
   },
@@ -44,19 +44,19 @@
    "sources": [
     {
      "name": "美国参议院银行委员会",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1ADTDBpET_DQSjnqeyL_qM6hh6gxrPZr7H9kbk-vyPqBrCm8Dny4eP8rLivzMB5Rweyfd1gca-q7PFoZbHaDuUbJCUUQ8bLqrZFolZa6NEfoH4RyEuWxPJy2Aglpsu_VBIoaRtNaDodqL4sS7F5aLzpVrGwE="
+     "url": "https://www.banking.senate.gov/download/huang-testimony-12-3-26"
     },
     {
      "name": "CBS News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK4lbuPv8TkBSNVVZMGG_1z1FF2RzMaU-lnUw62GfJY0fUW6Tt8_hhbJTK6XQvtpi8qiZzkVXdxLLDu7cvFnGNNo7bWZ3GJWvuP1of5nwTLXV4cVp7I638dMUbAbfkRTGmeA2_-gnRX5gyLU-pu24ZYGxn5oYlQLURNn85gXTtvpsH0S4jBNvx7CwuBeKXozQkEHVkrOPj"
+     "url": "https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
     },
     {
      "name": "PBS News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxMhijrxdEAjBB_JR-git5sAXIqsguR07LpdioYsSw39nF42bjmU-NJvpyFdd1NqCNPTubyq_Gg7lQEgb0sATufHcwsOmPr-kWCsp-6_kPLk3a_xaA0I6Im8SSiXYL-pBkjdlm_yfXtfJ31L0Go88tSoqmjOYJjBBlwlbxys28tGICAoD11R2hKhFsIAueknNsA8mKYmc="
+     "url": "https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony"
     },
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHxXyh-Shf4yjvFk-d7apb9pEXj9CrpOH4T_GdQkVBb9BPxrM7gMt3rnTbS06cz3Hjab9xtGtRrZkZnqqkz7cyi5EUXYg_QOwfXPDT722sM_kubywKRv_w-53bQLQekZtL41G53lwuHBTlBFVBFp36hA6ebCpvrYmY2ieHaHwHtzdq7gDYqMPZbYwK93_K00pa8-Fo6nnjNfnT-2o8"
+     "url": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/"
     }
    ]
   },
@@ -69,15 +69,15 @@
    "sources": [
     {
      "name": "Reuters",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRSgiHeoybITFHkk4bKa7bcFrgLn8raeqUaNxTvKK6DMt3WDmetXSbJRIDGGueM9cEaSEbgsCDlbiuxtAEhMTbqkp6cswc4-vv06pWaM527hvZ62VE8WSEIwkNGIpMUUjYX7WHbVWKis096q6hbW03bRJDfFZC1WCiUbX2aAjzXtkJG1D7t2s98O51pczdW7v8paRAyCHux1b2vR371A6DcQdtF2er9qriQ5Mz3eg="
+     "url": "https://www.933thedrive.com/2026/12/03/chinas-deepseek-sets-limits-on-open-source-models-as-global-ai-safety-fears-mount/"
     },
     {
      "name": "36氪（智东西）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEp72VuP2Q4EePzA_BOJ6mun3L3niFOfF34sc-enpNcvR3l51xsPm10AS43UzeLCS5CqqADQ-RYlhSY2jVlqteULZMQ-IhoDHAGy0ujyqjt134tkjaCJSylNJS85g=="
+     "url": "https://www.36kr.com/p/4097103784330247"
     },
     {
      "name": "36氪",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG33KylpJPYEs4LYOFznzWXlngqRhEHEbN2UvssYcPSwd62DalqwESmbq2BvrK-JcPYFPvK3pjRVUJGDCz4NfV4y_GGL72DQi_kFE20I7Q0Aiu5JMuYb4JJ_j5d"
+     "url": "http://www.36kr.com/p/4097153439269892"
     }
    ]
   },
@@ -90,15 +90,15 @@
    "sources": [
     {
      "name": "Meta Newsroom",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEM8PZnvqyTHAjjannA_5AV0eOeIv-ez0bz4DyttFVOEH90QSHDQ3wXE4zwUvLWgYQMKdG7jY1R6wxnUSccIm-pWBAERspnUi3gXq2hhHHdnjxMqOipjoKW3sf1rDaStlGi7t0mZR1Bo_TqCf7t1tqSzwIx6M1zksKxydc8GkOwKWUbckolzh9tOJBUIRA5NRvXG_ByZA=="
+     "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
     },
     {
      "name": "Verizon 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7oEcLXNH1q0GC0AnVzugTpQKCRzy9JVMYtEp6AJiwk2ATL5w2TXGajhaDKUANkZlE83ml24mq_ta9pu7ZzF63fdjKH8cZAUIbSULXaQmgxFko1Po6tX_ROERLVD3Pc3W9sYIVRkBd1gCoYq_hvCOgzcdTcVU4TLDID_tM024="
+     "url": "https://www.verizon.com/about/news/verizon-connects-metas-new-muse-charm"
     },
     {
      "name": "9to5Google",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETGAZTKLXJaFVK4OYdXurpQ740Hje-9hWB1lFClTm4Uo_7s5qlooRPP5S9_QUk2Uh_o4uCIBnf_m2ZbLVvPuu71bYPqEJozcmcQGsCf22DwvRNSa0b-yF_fmIgsb6Cb0bDEldNABO2-XZWxILJ4n6KKMBOsaDvUTq1O-3yfzBlGnKIyfgAqvXbIp2d__HzJpScQpf3tKq474X2W5WsIZwJDqRLShmGudMk6xFvomSbZy_Ynlg8wqPhXJKd8BE="
+     "url": "https://9to5google.com/2026/12/03/metas-muse-charm-is-so-popular-its-reportedly-reviving-the-companys-smartphone-and-smartwatch-plans/"
     }
    ]
   },
@@ -111,15 +111,15 @@
    "sources": [
     {
      "name": "MiniMax 官方博客",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK0E95uU7krdoq9ff0M-Yx1s3PpJvo1LFFRfIBepXeiW078Oogyk64GykXzdVhgJoJZ20RBWPGCcRgosfHdWpDTE4FTHPWJKJLqzri1eh0f4unYQ=="
+     "url": "https://www.minimax.io/blog/m4"
     },
     {
      "name": "VentureBeat",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHX7ljSWgq11GId3htoiyEaamMcgmNZisiYAB8j0-8qxnTT1F7Haj9Nmf77gelmPgngLoTpE_1P3Tk9xncTiFh7DlARQgcS2yshmS8DipEZqqDT0diI5u0zjcTgRYrnzIqB2s2RzZXVAbMlanhlzoF0n_eoIj-4knPlaOH1ocGbcgebsD2VZaDdgcvUxeaYAA6L-EeYiynLu358ER675y39TaUlsQ1d3O7RkwDns__1Ix2I6kXwrP057A=="
+     "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
     },
     {
      "name": "36氪（爱范儿）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjVKNKAu3GjI6cFjT2_48aC41wkNjpkCf2w_rI9_3zv9nHYVQQixR-gHfN2y71TajX01aIBxlRrQx3Lx9uiV5Qun-AE2H47xrFc-h6jZgqAbuWZvVI4njYsow="
+     "url": "https://m.36kr.com/p/4097110350267394"
     }
    ]
   },
@@ -132,11 +132,11 @@
    "sources": [
     {
      "name": "Crypto Briefing",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQErbAi48AnmlRjgR6SXypG8y1e89olaOO084D0-xvUNGav8703CxDsm3LnHD2hcRWcJZppoZ1VJTG_PMR-bjlD6EEKcF_4DO-3K2EFv9YjU_1x5-8NfCZpbQq5wB5PDDTSAz0UayyD8Dysv6OwayaZxGKw8-ppighqtKK8nvAZnWODyjg=="
+     "url": "https://cryptobriefing.com/google-deepmind-cohen-lenstra-conjecture-gemini-4/"
     },
     {
      "name": "MLQ.ai",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTQq6jvI6fw1zCTKyDDVES6L3CdF2XLcJdZ4Me2fD6JrEIxPPApUm70zKjTl-jEbkWCUOhBtpMJ7f52vPhS5dTA1ZkG5U5wmRQVEfbLdniYXZStNJhfH6Yo1QVHF_rcabyhSnlqFS1Bc2eAHD8WCh91HIkFu4PAGjqxqyeousWY7VFFRyUnchtYD_YTDg="
+     "url": "https://mlq.ai/news/google-deepmind-claims-cohen-lenstra-5-torsion-proof-with-gemini-4/"
     }
    ]
   },
@@ -149,15 +149,15 @@
    "sources": [
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOQsmbgg7WwC_Mgs5LU1MUIJOOxOupiHIsUVzl_Y8vJ_Ea7eF9gW-0dOQksW_zQi12uhhMcggV3tAcEmG1qXsjHwnt-xUS43DRRugztc2Mv34i84L8662_UUMJYKnLkURErzLwjHwKuSxvYSSc2yqHjus6OrJyBhcTAN6Z-HWVQUvLC6ammskkQhTr5u0="
+     "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/"
     },
     {
      "name": "Bloomberg",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEI86kIS8ZHbS6KH72PsIeGA0SJmI4mRXuNevoh7o0fmrdvNnLdf-Ci3krZJ2uOaGqCkfwhZtOlySCdbyMYtgb-AXxj1OZZL2NP2bcCY2FMOLXtkhVju05p0BixeuQj7qccsQUEnVFEnHZiL2A6TQTE-YjahbpRBu11rD15MnhrxAdlY8E6d7g95oYrSKW5JY03rPR3_-LzO-jEIQZKSdKLcbkreHSdC8d19qo6GVaGb9a9aEIIc3WG8NTpvHBdZGgc_fK0MfU="
+     "url": "https://www.investing.com/news/stock-market-news/baseten-raises-3-billion-at-30-billion-valuation-to-scale-ai-inference--bloomberg-93CH-5065096"
     },
     {
      "name": "PYMNTS",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbVF6hs202Lv5twm5a4aJR-UB7lkrttpkJYufAehIdCWv3dar58ZrEqFULfWAPbnswhUnn5J-2u3m0JTc1QgP3YiRVza6F5qwE6cB9XPLSjNTaXWunIHM4So25boJp86vSGAqOvjEqBESzDJlgvsBtyESqGAI0f8ZVSQez4k8fdp9qGJDWeDUzHFPrd6rLpax8iLBIuOqHCA=="
+     "url": "https://www.pymnts.com/news/investment-tracker/2026/ai-inference-startup-baseten-raises-3-billion/"
     }
    ]
   },
@@ -170,7 +170,7 @@
    "sources": [
     {
      "name": "The PIE News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFF3mHvtQUQ8pKkrHTya_L3rf8n2JEwlEROVr-ybocVXwwr2yEwO0a2uTcvoJdtu97GCDj3qWPvdNi8O3VkxqW1W0LL7QVyjr3AtDWIA47eqNROI1dn0MYgiFrkMUR-lqKs3Ccfn2j_ywaRHpciHnp6KTj6UxqaEK8giZYpJlRTsTJgD2bf8Un978DLo6zv2ndKweDbalgZoncrTeUscI2BFPM0oA=="
+     "url": "https://thepienews.com/breaking-uk-home-office-revokes-buckinghamshire-new-universitys-student-sponsor-licence/"
     }
    ]
   },
@@ -183,15 +183,15 @@
    "sources": [
     {
      "name": "埃隆大学官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF8dO9BGvPUshoR1JCDR3X7JdQHgyzIkCALwXlm5L9CRahlTOKUC8tl2GaRTkC-iWVyDZ3TPUV2HuLPTzGHw2zgCH-zjoNsuHHZjMILQ01XiCrQK2afCdw2U9GbE-21T0PaKARehHME93yrDVjX6lmGQojMv48EmFfFe_1ArtQ4FOAVl0XkHC_-yFfAtwVhBD9dNviYlFfHXbPj5PixprX7Fdpvlbglnj2Z3WFYJW0bEXgx61VdIzdqpnvVEPDVUuQDq4USUFm5a0LDW4L5poCglqw="
+     "url": "https://www.elon.edu/u/news/2026/12/03/google-and-four-leading-business-schools-launch-the-ai-in-education-observatory-to-rethink-learning-in-the-age-of-ai/"
     },
     {
      "name": "UC Berkeley Haas News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeq1mA6I3SAFGvxLN31x0i2qLN4gAik4wpMRoUPRZsqQmwMfgX0BOiLW8rXEauDl2e5Lj5hLfj-aoq9kQ_KF-n4Qzpwxc6jsRibRnhflGOC4-c-K7WCF0nZegIPmmf5poEL84="
+     "url": "https://newsroom.haas.berkeley.edu/browse-all/"
     },
     {
      "name": "Google 官方博客",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhMxAJwDUmSXHdoPMIDHDyxXlsyaC9B_p_CNpCJD0kYEZLLx9SpshR25RLKKKbJI5HIUYKoOrX7HWGK6b8Kch3n71ifKMXWza1kuFgpherKr25mYwZB_MuHGiKtvTJvk3ci4c9eVhhRLIXTuYZyyuuvvBp_efNF_0="
+     "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
     }
    ]
   },
@@ -204,15 +204,15 @@
    "sources": [
     {
      "name": "Character.AI 官方博客",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEghGmQ-pkdw_aoz8lCOEQ6e0Xr37Qem2dpEuCqqlt-JRv2qUtDmuq44qtcTzVmQAmyLr49E0YwgWWXapl4Y_EhOuoIefWQXy1i5cSYb0FeT2kBUlyvTtoZq1aTaHC75P3XV61rTJNan6azHlJwNJmVFwNDpFh1pCTHST_VrpGrRRCLoAqt4Bs_OCAE0K-xMMWzQaaICP7PgzOk"
+     "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/"
     },
     {
      "name": "Reuters（WMBD 转载）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgjd5h35GRvvxhevKmMUq4GA7vD71XbgHBRhTfRXKlkinnGerYfTZQ4RDzrTnSRj8RBvLlYXRBJVajZ5JTD1IIkeSef_KI4wVU_fDggYEZhxCqEgehR_IKXpn9MrzHNjdGSe0-BUBir5FKhfz84QRVd8LShJ4hgvzf6n0bJOao9q7cIG5JMJt6PlfuXgZyAYA8wTr57wM2Ho83pw=="
+     "url": "https://wmbdradio.com/2026/12/02/character-ai-to-sell-app-and-ongoing-business-for-24-7-million-cash/"
     },
     {
      "name": "Forbes",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGD-bu2rN7rVHm1TfeNnIjcWCLvhSNJKlyeMwxYGjnxPFQOHEfrE1n2tNt67V1az6IfJBXERix5UecnpxoiZLhQRC4Ocodx8WDR4RLPq-lVXeOVB2Mb3Z4Q_Px9VhwriRjW3rdD7NH5XB0_bt7jEZspkDQigQGzdQL9LSTXqErYuAKrg_1htwVcM7NxLJhhDJLmkd_x01bBosNHwAAYCcDzqJafTHasiFviYtEuwg=="
+     "url": "https://www.forbes.com/sites/larsdaniel/2026/12/03/is-characterai-selling-your-data-what-the-sale-means-for-your-chats/"
     }
    ]
   }
@@ -291,7 +291,7 @@
    "sources": [
     {
      "name": "OpenAI Help Center",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQjIxGSjaGhELdv4hlmnveW879_xb433dnXOJ-qP-ej2e5w3DtLF_i_CVXgrCvqCRjf9qvKsxgYJFrQf_RPDii2ajY1jG7W8JkEsNGRuUkhiJPZeycxK7b8vttS6B_Uhk09HjztjbpsmaziqNEiyPLe0vOEYjE"
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     }
    ]
   },
@@ -302,11 +302,11 @@
    "sources": [
     {
      "name": "Anthropic 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFe00WGzpCTCpIpWe7QICumpAQZxtfaM5TnIZRofZtsLIAaGSLVIlTdWYgylnjOaJRXvM-1LJIyvrlQUdeBgKDf9qqHJkhXWcuR00Nb543w48Rf61FAZ-0P7PECER24MCcWa3sPBrPSkcUcSHqyObo="
+     "url": "https://www.anthropic.com/news/claude-science-ai-workbench"
     },
     {
      "name": "Claude Changelog",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEU4Ea2jsBYY67TXTNlm-ehUeZP_DitUn7nGlLvF1otUWdraR1PWIYmAY8wmYe_v03tS1_FYUdNdiBBuU-T8MU6wQ7M4dm2qdWER_IrePkLoih-x0wca1nXQNavIYoqxoTiztn8aNMVpbOPAtlhkGEQk_Wq"
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
     }
    ]
   },
@@ -317,7 +317,7 @@
    "sources": [
     {
      "name": "Claude Help Center",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGA2jx1YFLAgmGfoN-Up6Oak4W6yENinpynTS2xrhq6IwYTCJttIzKrpNBFeJJujP6ycgIsry45e281EkPOQuEHUFk9Fu67QZF2EaNBlgXnzG9mxRDLase41oaHyu4GYOtuomOyIUQlKVEst5EIT1-3UuC5yKj5E7NA-vdeGU1fHWZrbBkJvElwN7nVaR0OcqFj0IBSKwyzTR_nFa6yXUuxIz7fwg=="
+     "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
     }
    ]
   }

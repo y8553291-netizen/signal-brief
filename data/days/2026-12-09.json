@@ -18,19 +18,19 @@
      "sources": [
       {
        "name": "Anthropic 官方更新日志",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2ZI0EYJR3ody3HRrlub6NQ--d8V4OPXcznn28Tx3MbcLFX7q0lTheI-OpHdeTpdsIVSbMGtXb_fgIAfTiv4NpNBt2KJ0lg989N94zjNod-lovemRCTOUuqdkv9_t9vQ60u1guEHJ02oXZfZf920nilw=="
+       "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
       },
       {
        "name": "TechCrunch",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElUqD6qq8zWy5gJLt_ETIq3fiszRvDybpgxBEkDyQB_BbB2dtmGymzYspK57-j6V4791FzwtXo9TVcNWW_zQ074yLgAKQDhszyR8cDqXn5mVqj_IS2yDz3hx5LDC8XV84xP66m58RR-QUrFFglZoHTYoUS8Jp4VgHwGyUppSlytM4dJe3NNn3gMmOf-j6j2nCnApiqxxSERCWOAuj9Y5sKmkyEtW7N5DzxVg=="
+       "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
       },
       {
        "name": "Reuters（Macon Telegraph 转载）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuYWjMiEaWFCNaOotXPBMXfy0SB3CkuJ8HfVJzC5Ek86Kq1LsRtEYzlHdhqAMd7huXVwrN4W3oacvpfuVRP1p5Gxq1hI7YaVejbyTe-NFLe78mh2iA3uqfuENjq3XbTs4uNy1E_PqOt_h3p5nZCb--heB_0FF9Ko5MVmgi"
+       "url": "https://www.macon.com/news/nation-world/national/article318454241.html"
       },
       {
        "name": "The Guardian",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeJX0sv6HJ5tC6xs7DW5nbpIFXacBotAF1_-YLzIsNJfvVSdTVI9GnYh7oObtYaDKr7QEjcLf9fRTp-gG-501Da6by7s7MVA_Zg_wk577tRXaPGOQjENnxo1GxNQZ7KuBNvxI4tZ5hev5XyO7HVllYrw1SgyY-8XFFE8a8jAoZdgD0Q5-27w=="
+       "url": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
       }
      ]
     },
@@ -43,19 +43,19 @@
      "sources": [
       {
        "name": "美国司法部（DOJ）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcRfwTLRPbcxNfcPdOzigl9X2bVFC0nwfsbfDirIkukYW9muUcGNU2RIftlTeJuHonhObqhM9FPOKmlfOkl32LyF2nixqQV6y8-dV-bFhOzCHBaa41VmuMKKfNk4OkLhVBLnIhDb5KPNGZVvxlQnRcorgB57597XrTbpfXiPT8tz5h0GGIwfEKSCSk5pWOK3ZuIbfGu1h70ohp9RQlJ7VJyrwdiXOR0-tP3g=="
+       "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
       },
       {
        "name": "AP News",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExhYHnirA2HR39GDPvcZlQy7NR1ZJsq9233qyXbJ20Zl-Gp_5OyhquO0xc_BU8bd50eObIDwXc8cloYUSG8LyF5ndPuv8Ur11MkfSgzYyfocWS48zFMLAGI-Twlcsx_2Ttrxu-O0DSsQCvYz4fFegTbbUv6hyI5lY05j3_QD2UsOHYcGnbyg8jTpclTQRDXfQhYCkBlsuq5r_TiWgN9yX7SA=="
+       "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5"
       },
       {
        "name": "The Washington Post",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElfIv66oJHoC1R4_kH2410iKsTq6YgT1aaLobUI7Fwuxfxxb1zIuWx8Wm-rBnv4tito_VbjVoejXogO8z-hPAwwPZfhWc-2vr1FJ_Or19reEPOu6yw2rE6F0hAkHMxLojTe8cBwmhheXH_ne10RcoGLRWMf-qFyuS26_pRb9bIAaJps4WnUR2iNmeT2BeiMOs-26ZTL-mHdZ6_ZBXILm4zvW6tvkgMUJnqJEPZf36pxxI="
+       "url": "https://www.washingtonpost.com/national-security/2026/12/08/chinese-ceo-helped-smuggle-nvidia-technology-china-doj-alleges/"
       },
       {
        "name": "Forbes（引述《纽约时报》）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjpn9rLBT8uUZ12YFYp2hY5YnsbdGSR4D8BhyR_ErE3_5mx4_0XhmsSxHMVTRx2UlOnUsoGtMtSMIrSlUeX8USmLKAN6FlVrOWzwXG4eHBNbl02jE2lPHuhnCI3sZADmbTH_SPpCAqpJmPHPqCzT5cZUjmJwCUei95si3OasoptwUINBoCM3tCa4WYPozo44pDHBqa-JgPdCeh6_ppK9y0Ly3hWkN4R9UJUx-FSwVA"
+       "url": "https://www.forbes.com/sites/saradorn/2026/12/08/megaspeed-executives-were-in-contact-with-chinese-spy-agency-report-says/"
       }
      ]
     },
@@ -68,15 +68,15 @@
      "sources": [
       {
        "name": "Microsoft 官方博客",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCDeeRCPRVdEgeqcjTSYF_-vggeBDNtJhNQ30-WNU7B90Lbh6FW4PDwbaEDwMRpjKj2rRa0fa6mRs-ZNPW9d5EoBAAi3OW6bW1sPP4Zc0mzUt5A0mSCr6bePA7Te7U-pprTpMID9e4amjP9lxGAwmQscPif6FT"
+       "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
       },
       {
        "name": "TechCrunch",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJEjMPhw-LRWoacEl78t2QPk6y8qzewQqW74r2hyw_xxEX6HOgg5RlMidU-D4e6RuLDR4wBxdWtnGgPZmt25AwtiI0gRbwUJyzT2qrYs7fIWLqYkz5ynQtwwOloxuUzXo79Z_2rKdDvoJTUqH9hpkNJ-lYaSivd5toG32wdUUMEn0_golEZOOTknfDGMLU4zdAxpoMXZz9WZ_6DReLggWKD5N7Cp3FlYpuBKvGNCZwaIJ236QYfDjUqQ=="
+       "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
       },
       {
        "name": "The Guardian",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETYqb0u36kNr7zkxcXvQKKKbGGQWI8x_gwULnnPN6nfML8CSi25tPrmBVds-TzaIIFXuaJU89hiymFekafBLO8eEPx4C3JYZDwvVaQdZdfWNi3IH2ufwN9aavUDFKWNDZrqpuXr7mB6VYT0UfQeMOh5OzkA8yLPuGqI351o4l4KBzCbWD9-vYIgpy4qfOYXEQpxdcmjxo="
+       "url": "https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith"
       }
      ]
     },
@@ -89,15 +89,15 @@
      "sources": [
       {
        "name": "Google 官方博客",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOuQlXuzcmy6p-BjoAbnv2TVUAipDe84oML20HY-W5VCVVoC2GmpcHBQ7oKXpJ0h-6cbHpCmVD9dBCpqhrPKxTkAx0WR70-pll1dd0TA--4BSx_3MGR3AnfuknucGZZ7TW4yMd8jtx5lp5GaEcsKEqn9UXXvA6sctrJrpGSY6aaHXM679bpIwBqjDNRg=="
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
       },
       {
        "name": "ZDNET",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFey00AQ4ccodyGC8dGwsonhPIMA4SdUZx8hx2vlKU3awkrc_mbWQl4cr7oicp4dhzXtfbn18uj-89MjpMF2ibOYM5M2TJ3buRtzVhlU1Uq0XmKaFoXaPkIiCvjJQDCdpQur4txgXywTN5KP5RRiYOwwOAqJg=="
+       "url": "https://www.zdnet.com/innovation/google-nano-banana-3-release/"
       },
       {
        "name": "TNW",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGt0xY4_fBLClCS5F1iNwBtLS5JzsOjxdK1G55AoFsKhoOaAZgrTHU-DgRjlhJasoPkbDpSuPcZvCMu9qLG_PZ0biX84-N9ciu_a3fdvYtQLq9Kwgt9ILKSftK8Ep-Z7q377vXsV_I0thpHxZZKHVGSH-Jk0EgRqEivl0ykR45nAVpBtk1sDOxy"
+       "url": "https://thenextweb.com/news/google-nano-banana-3-image-model-layers-object-editing"
       }
      ]
     },
@@ -109,16 +109,8 @@
      "tier": "brief",
      "sources": [
       {
-       "name": "Fortune",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGBEr4BghoGJAskyPmTUcyTucZR9VuTAPp6Qc-szD_FBOKoUeu0sBnYKfHjw3tLYOoTiyBIHGwqg-lzsVb2F6nzWF5Ckr6gfb3Fy1CfWZpMUH_rA1ek3LPcZLVMjyl4_Aazf3IRyqvnHtKbXdBkQm4_19q7zEDKMydcAc0aUJZgjxG8EBA0BzUMyjJAO8pe9mRZswGaNj_Fo9IuVRrcY1xpTzaWYC1QFxNtm3SC0kAx3c8KDp8X4FQxlsq47_hWJaRxpgfnJg=="
-      },
-      {
        "name": "OpenAI 官方博客",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcDKTeZ6_ayRPQSso_cwm1kW6JhvniccXQVSAwJ9K6IWhcCWf8nzmEp5gizn4KfsnCMCz17LJbS8BlvT30oe5zoBPf_us0nr6UXlRyKR75Mzkv_oZi4MLvm3eeMNYVd-39XDyWiDrUqW72dk4DVQ=="
-      },
-      {
-       "name": "Unite.AI",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGagcoZkkXQiWHa7vOtvagoAIQptrpOdhmcyPMBRDGDOaBPFUpX-M86nbHL3DhngmXWctrkgrtzmlzCOD-0PLfM8AkVVmlky8RQ78mBXy04FE_-ndi9Y1Hz1WzOLZYz5pjeOlGhhbQtadh6l9pt5w_h7Pxq50lL7MU3S1-573lD8DgcsUrS7RoXH6qR-iA=="
+       "url": "https://openai.com/index/vulnerability-response-with-ai/"
       }
      ]
     },
@@ -131,11 +123,11 @@
      "sources": [
       {
        "name": "Anthropic 官方研究博客",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUFvp8W65SiOc2Tkn2aCbpFVuN3qpMqxG0rc19Rs29okZK4-OPrzQZdCGWBPuvIkZdlEiMOTAF8PVsXZCM1OXmco85phlxu7UtDrKzn6FT8o0vxEb1FIX7feN01lcnEi2TrRNGFDPPvD2XHecNZfZ5QJ3CPnqOIXZ18fLGoPr_"
+       "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
       },
       {
        "name": "Reuters（Dunya News 转载）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpu8_1IncDNHOKwuAImC45YmZ6nvC7yg8hcJl5GKV60Aq_p_bRy1h0VyZvFKxJtj4ezayvrz5tEUom52t_hpzekKniQWJZ09lDTa4P1lxZk8dD5iWnjYpy0RpGeTBW9Vzm"
+       "url": "https://dunyanews.tv/amp/english/987289.php"
       }
      ]
     },
@@ -148,11 +140,11 @@
      "sources": [
       {
        "name": "The PIE News",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgtERjPYA2QK8ong3GDncH2eHnyIrpsO1zEgtepfYctAAJRJd0BmzqT4qpS9lY7PK9xvgCSI3uQ-MRX1jhe65Pjlp0pKDy-vFuXCHHLBSAwIHp4h_RDMvhWvUsS_IpnBnn94qmQkRWstDC1HZ6b_I6E5u6sVncpq9WrLz8F7yj49kZC_oS"
+       "url": "https://thepienews.com/four-in-10-international-grads-stay-on-in-study-country/"
       },
       {
        "name": "英国政府官网（GOV.UK）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuzESZyGSdqbYdCnxjKzILUbdcKy028-HE4RHqLK8FS4Y7MEBzfd0TTc06NIVGkddBwYq6BaEpACpNZFm5IlDHiDtN3l9W-xlGg2ErHr_voBN3E67tHg=="
+       "url": "https://www.gov.uk/graduate-visa"
       }
      ]
     },
@@ -165,11 +157,11 @@
      "sources": [
       {
        "name": "Reuters（Euronext 转载）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKheN-cA_53wYS5VhNoIT7SVPTkGNcOd1q_u1shFvNASY9lku_lF9bANUmZ9ArMhCrovmN19PL3ZF5ENjHzrhJ4SYx8vTsQkWTwF_7LDOgyTNBvEoScAeN6BagUPldsD9tl9xZwTHVtTSiztjDQF-9jiKtg2T2rCNNvF7crlDm-ZbTlbNt-erjsozqdPotYubFHuUi9LjTr0cEE4AfdW3rfnnPYpFogrAETwEfm0E="
+       "url": "https://live.euronext.com/en/financial-news/200-platforms-face-uk-under-16-social-media-ban-unless-they-remove-addictive"
       },
       {
        "name": "The Independent",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMf02Y9291EodFGm_IH21DetIgenphQivZUZJIoGGH0480vUUDgf1GtkwlHchHfDOaIjnj7JBV7TKpFQK6KrR1btTRNzXeQpFFGerkDRisHtCpX_uuo-IilmW8LTPe_JzM11koaC0yVy5J_jne03uP5G4DueGSvs7GTpsG_IziulFVv7Q_fCAdy8HU5nPCWAabsbu8C1exAus="
+       "url": "https://www.the-independent.com/news/uk/politics/government-ofcom-andy-burnham-reddit-b3098410.html"
       }
      ]
     },
@@ -182,11 +174,11 @@
      "sources": [
       {
        "name": "Mac Daily News（引述 Bloomberg）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFktDNm4wZYlB5FwW5iunNK3Wtq2K1_umo1VOMEqbyvF_BgI1uEOZvaFAXDZmcpf_tdRSnEJzfIl-Nvxu40mD94SZ27BbKqLLVJ2ysxXexieYs4jyGfv5xhaKV2_ONbCMZIYerhfOK4F8gyslEO8O00Bd86sC-PgudV6woYg1yYJL8_2J9-pjh3F8scbDVdsvNPkhXIVdUkdTLMTv9bO6zQv9i41HbQSjDOLVz8OfRHw8jTAQ=="
+       "url": "https://macdailynews.com/2026/12/08/apple-eyes-2027-launch-for-robotic-homeview-with-larger-screen-and-ai-companion-features/"
       },
       {
        "name": "StreetInsider（引述 Bloomberg）",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLOs8K5zZ7H3dHsGquOC-s28TZ0pIqTHJBXVCcPJjjPzPjqI2i08c66ddpxj6ZIcffrobG_jwrGlC5PwmVBKAIai-Uk8_qhIk6lk5oFdkzwTUKeGZ6HrIE0dpsW6VYlrkWhtNQrFQGmrL7uKA6402mhANh8BrsqAcljGIM5vANNtx2jVhoCR4zG95IQWSWVo1bxTKOJV0Jzp0OvtxwASX5Bj9kzssQaKwSardy0_J9iw=="
+       "url": "https://www.streetinsider.com/Investing/Apple+targets+2027+release+for+robotic+HomeView%2C+Bloomberg+reports/27451239.html"
       }
      ]
     }
@@ -250,11 +242,7 @@
      "sources": [
       {
        "name": "OpenAI Help Center",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_xnnPalRW_YmjSEIT94doHPmGWbSzyT7S3zNZvI6thoT8pyQsUrw1kOM0EjT_gu8Dg_MgEgUIrtakRCZwLvbr9YxI5FqTvMNcjciey4ExUzH1rGgBg-5pGr7Wfdw4QbSWysMZlIwUdYnQHTxuA0NKbOxYUCY-9Q=="
-      },
-      {
-       "name": "MacRumors",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGeHGpXZXkRp06Q1RGidR5AifP2YdeNQnT8oRn273iNmSIuMtTGMy6SKLbAkGiugOYlP0A_lMaT2QgiH2Zq3tcwQ_tzM-ry2ypAMSIHM-2JLYudSd7wG9hRB3fdfQ-FeywTW8GgCskjK1H-UztS3DRftpkIbbZNZOE=="
+       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       }
      ]
     },
@@ -265,11 +253,11 @@
      "sources": [
       {
        "name": "Claude Code 官方更新日志",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRoBdy8jCstmalc7rMwd38vEYS5YgNnhyhUOUoskUSbjopCCrIbLlbbT0Azp4PfY9Upr2PJO9FQxpTpoqOHb0leWqdh6-c9Bw0q7nlQsQ1U4xlc_nrrdI0PTOyEWc1Sw=="
+       "url": "https://code.claude.com/docs/en/changelog"
       },
       {
        "name": "Anthropic GitHub Releases",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH56jnInJuQMBLbHkWO5KONSZAspzM-eQQYceaCzyMaAu4-oLPgTpMTTJI6HHmeSkHJXz7kF6Jusafa67B7ZIY4bjvujmoE0hJtH57p268rANvKIOjv4O3GlB1EdEvI182AVTx5HgtgNA=="
+       "url": "https://github.com/anthropics/claude-code/releases"
       }
      ]
     },
@@ -280,7 +268,7 @@
      "sources": [
       {
        "name": "Claude 官方更新日志",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-GJiXMKgwNkeUu0WpgIjdw3JbBs02LTYi7UgLbAx-KcVxKJKcyy6TLI2wsEs-Oq_o8zAGOiwFByWhPm8qh5_uJNTnQkdi9y-qK268rpXGjlqvwW2_we66M_EQSGmy7h78ZiiuR7Yn71xvSnphLfvEpo0hZy9a-iiS4VFUtg=="
+       "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
       }
      ]
     },
@@ -291,11 +279,11 @@
      "sources": [
       {
        "name": "Claude 官方更新日志",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMm9S2SHFv5egQANThpTtKp_WGeG4ugVXG9rQsOfNUziaZxNM7pxNXrJkYTESmEtMKqNg9Qt9GhR3tacnckN47K3k9Hf5ym73gZHYYlivthoFzaICQVTXPWOf2m8ja4f1U7-ASxRKqMEfBo2Qy8Q=="
+       "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
       },
       {
        "name": "Claude 官方博客",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7xbkUfBK-250fGQNBVZ77SUiWGHFepseM0XFeZ-h2-6xgIRMHiucNVUGDBQChsJTu0UqOMZ4wVtiW7Hur46vDQyn8NiNrvfE3llyDfoV68CXXXE6s4bviZ8JHnc9i31fUQS_wyyZzdR-USYu0AXJoQlFts1iYYQ=="
+       "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude"
       }
      ]
     },
@@ -306,11 +294,11 @@
      "sources": [
       {
        "name": "Claude 帮助中心",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCn65kkESHQnyRZtEZXmOfudZo7hDlQevMS3RPBA_ZslSjFyWorKyjE9qZ-ij5KRkCif8zJVYW7xT5fAzNCCJbWlEPKsHv2FtL5h09bLKeYpDFKcXtlxRWn_3yOZAqdwWgdGDv6jmFFmK0qK_T_HtF-EAJBWClLfBshAsws42uPe_sNpTEA9lW045qhyno06pIaA=="
+       "url": "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
       },
       {
        "name": "Claude 帮助中心",
-       "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1EHk8KSq9mDn3yTy8gzZ8ApvN2rvGt3bbNequ4UDIokdFAyvYAPlfWho4FE6qtJFqENWh47Z-TdS9CwyQkztVI0ieZx0aulE5Jjwn2pkEht290MciLzV3hfuZCBKpQ2qLAdTCTsCpRBI04L8UjDCPIL3PAjkNQtvXnjjFzVl-KGVH61JHgIwTttlhGlpdUg7-2kTjJDheB63HWdENKyNOn78oMw=="
+       "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
       }
      ]
     }

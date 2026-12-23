@@ -26,6 +26,7 @@
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
   [{"product": "Claude Code", "text": "一句话说明可感知的变化（60 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
   product 是产品名（14 字以内，例如 ChatGPT、Codex、Claude Code、Claude、Gemini）；date 是官方发布日期（可省略）；sources 至少 1 个官方来源；最多 8 条，不打分、不分档。
+  text 里写清适用范围（订阅、地区、平台有限制时）；和最近 14 天写过的几乎一样会报错。
 每期还要有 scan：{"checked": [实际检查过的来源名称], "candidates": 看过的候选条数}，见 sources.md
 写入时按 头条 → 必看 → 其余、同档内按 score 从高到低 自动排序。
 
@@ -38,6 +39,8 @@
   data/latest.json         小组件读取：最新一期的摘要（当天新出了模型卡或专题时，头条换成它）
 """
 import json, math, re, sys
+from difflib import SequenceMatcher
+from urllib.parse import urlsplit
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -65,11 +68,37 @@ HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短�
 IMPACT_MAX, IMPACT_PER_ISSUE = 80, 2   # 影响解读：只给头条和必看里经过别的环节才起作用的新闻（见 README）
 MIN_ITEMS, SHORT_MAX = 8, 60   # 条数下限：少于 8 条必须在 short 里写明原因（见 README）
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# 跳转地址过一阵就失效，不能当出处
+REDIRECT_HOSTS = {"news.google.com", "vertexaisearch.cloud.google.com", "t.co"}
+UPDATE_REPEAT_DAYS = 14   # 功能更新和最近几天里写过的不能重复
 
 
 def fail(msg):
     print(f"错误：{msg}", file=sys.stderr)
     sys.exit(2)
+
+
+def check_sources(sources, where):
+    """出处必须是原文直链。"""
+    for s in sources:
+        url = str(s.get("url", ""))
+        if not url.startswith(("http://", "https://")):
+            fail(f"{where} 有无效来源链接")
+        if urlsplit(url).hostname in REDIRECT_HOSTS:
+            fail(f"{where} 的来源是跳转地址（{urlsplit(url).hostname}），换成原文直链")
+
+
+def check_repeated_updates(d):
+    """功能更新不重复：和最近 14 天里的某条几乎一样就报错。有新进展（扩大范围、正式上线）时把新进展写出来即可通过。"""
+    day = datetime.fromisoformat(d["date"])
+    for old in load_all():
+        gap = (day - datetime.fromisoformat(old["date"])).days
+        if not 0 < gap <= UPDATE_REPEAT_DAYS:
+            continue
+        for u in d.get("updates") or []:
+            for o in old.get("updates") or []:
+                if SequenceMatcher(None, u["text"], o["text"]).ratio() >= 0.8:
+                    fail(f"功能更新「{u['text']}」在 {old['date']} 已经写过，删掉这条；有新进展就只写新进展")
 
 
 def normalize_created_at(value):
@@ -118,9 +147,7 @@ def normalize(d):
             fail(f'items[{i}].tier 只能是 lead / must / brief，实际是 {it["tier"]}')
         if not isinstance(it["score"], int) or not 1 <= it["score"] <= 10:
             fail(f"items[{i}].score 必须是 1–10 的整数")
-        for s in it.get("sources", []):
-            if not str(s.get("url", "")).startswith(("http://", "https://")):
-                fail(f"items[{i}] 有无效来源链接")
+        check_sources(it.get("sources", []), f"items[{i}]")
         it.pop("must", None)
         if "impact" in it:
             imp = str(it["impact"] or "").strip()
@@ -167,9 +194,9 @@ def normalize(d):
             if u.get("date") and not DATE_RE.match(str(u["date"])):
                 fail(f"updates[{i}].date 格式应为 YYYY-MM-DD")
             srcs = u.get("sources")
-            if not isinstance(srcs, list) or not srcs or not all(
-                    str(x.get("url", "")).startswith(("http://", "https://")) for x in srcs):
-                fail(f"updates[{i}] 至少要有 1 个有效来源链接（sources）")
+            if not isinstance(srcs, list) or not srcs:
+                fail(f"updates[{i}] 至少要有 1 个来源链接（sources）")
+            check_sources(srcs, f"updates[{i}]")
     scan = d.get("scan")
     if scan is not None:
         if not isinstance(scan.get("checked"), list) or not all(isinstance(x, str) for x in scan["checked"]):
@@ -208,9 +235,7 @@ def normalize_special(d):
     for k in ("forYou", "availability"):
         if k in d and not (isinstance(d[k], list) and all(isinstance(x, str) for x in d[k])):
             fail(f"{k} 必须是字符串数组")
-    for s_ in d["sources"]:
-        if not str(s_.get("url", "")).startswith(("http://", "https://")):
-            fail("sources 里有无效链接")
+    check_sources(d["sources"], "sources")
     return d
 
 
@@ -270,9 +295,7 @@ def normalize_model(d, force=False):
     for i, u in enumerate(use):
         if not u.get("where") or not u.get("value") or len(u["where"]) > 12 or len(u["value"]) > 9 or len(u.get("note", "")) > 14:
             fail(f"use[{i}] 需要 where（在哪用，12 字以内）和 value（要什么订阅，9 字以内），note 可选（14 字以内，例如月费）")
-    for s_ in d["sources"]:
-        if not str(s_.get("url", "")).startswith(("http://", "https://")):
-            fail("sources 里有无效链接")
+    check_sources(d["sources"], "sources")
     return d
 
 
@@ -430,6 +453,7 @@ def main(argv):
         return
     raw = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     d = normalize(raw)
+    check_repeated_updates(d)
     dest = ISSUES / f'{d["key"]}.json'
     if dest.exists() and "--force" not in argv:
         fail(f'{d["key"]} 已存在（要覆盖请加 --force）')

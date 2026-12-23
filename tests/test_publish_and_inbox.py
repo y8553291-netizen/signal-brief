@@ -130,6 +130,19 @@ class PublishTests(DataTestCase):
         imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。"} for i in range(2)]
         self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "影响。"}] + imps})
 
+    def test_rejects_redirect_links(self):
+        for url in ("https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", "https://news.google.com/rss/x", "https://t.co/x"):
+            lead = {**self.issue["items"][1], "sources": [{"name": "跳转", "url": url}]}
+            self.assert_rejected({**self.issue, "items": [self.issue["items"][0], lead]})
+
+    def test_rejects_updates_already_published(self):
+        up = {"product": "Claude", "text": "网页和桌面端可与Claude语音对话，Pro方案测试中。",
+              "sources": [{"name": "官方", "url": "https://example.org/voice"}]}
+        old_day = (self.created - timedelta(days=1)).date().isoformat()
+        self.publish({**self.issue, "date": old_day, "key": f"{old_day}-1morning", "updates": [up]})
+        self.assert_rejected({**self.issue, "updates": [up]})
+        self.publish({**self.issue, "updates": [{**up, "text": "语音对话扩展到免费版，手机端也能用。"}]})
+
     def test_impact_kept_on_lead_and_blank_dropped(self):
         lead = {**self.issue["items"][1], "impact": "  日常使用不受影响。  "}
         brief = {**self.issue["items"][0], "impact": ""}
@@ -260,14 +273,19 @@ class ParserTests(unittest.TestCase):
                                   "Claude Code 2.1.339：Faster startup"])
         self.assertEqual(r["entries"][0]["snippet"], "Added Google sign-in")
 
-    def test_openai_api_changelog_with_single_word_tag(self):
-        md = ("## December, 2026\n\n### Dec 6\n\nUpdate\n\nReleased the Java SDK 5.0. More details.\n\n"
-              "### Dec 4\n\nFeature · API: v1/organization\n\nUse an Admin API key to read settings.\n")
-        with patch.object(fetch_inbox, "http_get", fake_http({source("openai-api-changelog")["url"]: md})):
-            r = fetch_inbox.fetch_changelog_api(source("openai-api-changelog"), self.ctx)
+    def test_chatgpt_release_notes_keep_availability(self):
+        html = ("<h1>ChatGPT release notes</h1><p>Review the latest updates.</p>"
+                "<h1>December 17, 2026</h1><h2>Your dot on Apple Watch</h2><p>See messages from your dot.</p>"
+                "<p>Add shortcuts.</p><p>Available to Plus and Pro users globally.</p>"
+                "<h2><b>Reminders on iPhone</b></h2><p>Create a reminder.</p>"
+                "<h1>December 15, 2026</h1><h2>Email your dot</h2><p>Rolling out on Plus.</p>")
+        src = source("chatgpt-release-notes")
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: html})):
+            r = fetch_inbox.fetch_changelog_chatgpt(src, self.ctx)
         self.assertEqual([e["title"] for e in r["entries"]],
-                         ["OpenAI API：Released the Java SDK 5.0", "OpenAI API：Use an Admin API key to read settings"])
-        self.assertEqual(r["entries"][0]["published"].date().isoformat(), "2026-12-06")
+                         ["ChatGPT：Your dot on Apple Watch", "ChatGPT：Reminders on iPhone", "ChatGPT：Email your dot"])
+        self.assertEqual(r["entries"][0]["snippet"], "See messages from your dot. … Available to Plus and Pro users globally.")
+        self.assertEqual(r["entries"][0]["published"].date().isoformat(), "2026-12-17")
 
     def test_chatgpt_codex_changelog_skips_release_mirror(self):
         html = ('<ul><li id="codex-2026-12-08-memory" class="scroll-mt-28" data-codex-topics="general">'
@@ -301,6 +319,7 @@ class ParserTests(unittest.TestCase):
         import re
         rx = re.compile(source("anthropic-news")["link_re"])
         self.assertTrue(rx.match("https://www.anthropic.com/news/claude-frontier-academy"))
+        self.assertTrue(rx.match("https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"))
         self.assertFalse(rx.match("https://www.anthropic.com/news/announcements"))
 
     def test_run_writes_snapshot_without_state(self):

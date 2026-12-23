@@ -14,20 +14,16 @@
    "summary": "美NSA拟要求AI密码研究持安全许可并先交审核，谷歌等三巨头已暂停。",
    "sources": [
     {
-     "name": "Reuters（Investing.com 转载）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEW3oqUv2kTEJVGS7tAUhLXWlm2EPwJQ_dv72GQSdLdNwKChp9rvkGPtzSHArUFmeWf8bJX_JdBP7wEk3QzwWE4Kdnwe_4a-UdjFELe4JOL-EgXtXpRL8IsNUYyladZ614X-ZtksMaJE_ST34bYvpXu81c855EveC-cw8JWt-x6A_cUYL2J6rXUXb39XB82WLDa27873JEnR6oJ8Uno_GQCp0wo03daAMFOmkaKnzrW6CWsyUZkViWlEr4=="
-    },
-    {
      "name": "Axios",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1jqevG5tx3W1ueO0ZAifNYHIS9ydFkUUWxdtsiuhciX29dxGQYOvQD_Fk35unpKmiVaEEti8o5zF5wJkoYLR5HSBy-Z7ZOo9IRPjX5i6yHdzdFb0KYYUMGVXTS8JGGPf5EkGbKg3OLH_iTmE8lCG5qeCMpI0vucDh"
+     "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
     },
     {
      "name": "Crypto Briefing（引述 a16z 播客）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZsUxMZ-ZPyh4wtxN4FaafC90rG2G4g1QaITN8MBvXHJfJV9rJs-t7Ti7zdx_59bROc-VYKk5ZrQBMiiQOY4n0HCbKf6HssAOZHR_HqJ_auURooggwX6H8ur8KG04bNqsoy2HxaFD1Xr9h16Hcxu6c1AMJuDYO0LZBCH_a0AKkqA=="
+     "url": "https://cryptobriefing.com/us-government-ai-cryptography-oversight-altman/"
     },
     {
      "name": "OpenSSH GitHub",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdiSEPJkrJ78ZsIPbbho1TL-8FGazVk3xWEI8C1vUF5tqaORruIPERmtIoA73tLs2aoed25FZ6gLUREjYPGxNf3CB3ryAUpFAfVeLp-W_a8zsu6CZOK3KuCmJCLmeL3e2aphY5VIe7vPTVDgN3SsLwvnHoWr1UPkGAAnwXzDiUiIMtBj9q7FKlSctSw3Rqa6Iz"
+     "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
     }
    ]
   },
@@ -40,19 +36,15 @@
    "sources": [
     {
      "name": "CBS News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELLjzwUwQOBqSatgIAP0dD1u_0EQF9h8e4mZDcHOc-ZM2z22VpL8wohS6O7PV2j-4hweNIHp6gRueErMDesl4iyAB7zwv1XBVeo45pGmTQsVCCx4uIp77SvH3yX-8oQbmYxOvzM9hhbr0aQ-8g6i8IDADDmhcwVOFv5uzq9i5gGUx-UkrL39wYpl4LEy3j5-2eeG4kG0ku"
+     "url": "https://www.cbsnews.com/news/todd-blanche-attorney-general-face-the-nation-transcript-12-06-2026/"
     },
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-mYQ3wR6LJaNz3lt2Da382z_9wGYvArURnGXgmTeRsPKsgO3cUCRSvWtRVPd6osL66pMQMmwjZ4Ex7HdYoRtXIv3zoy9cnN_y6pZFTX3anhY-fKOvu0gHjTlewE0IDlOhTGWqmJ2JDfvXVPRompKLncFXPLdBaTuZcrN7Mb7ij42rqYRV4lEPJeUa6o_ACJcUCJcXnF28zdAVBkADZg=="
-    },
-    {
-     "name": "AP News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGL2vC91mOeAuNQ9L4mBHsFRhVqFYn-1DvYXq0Ra0KXMLD2Ro_zEHYCODeFkvr9YiozQ05Cu75xCES1GEC6Gks2k5q5Zk-Kz03WcV5JI6ZtjxL2-JSKvlQ4fGLC-a9nfajDZdkOKhUcefMWF2Iu1iYRvC1ODDoXlKp7a6NCeJBoEEH9s1ykW3hFs4KXL182dvmnFTgrk1hVo-rbp70h8BY=="
+     "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
     },
     {
      "name": "The Washington Times",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaqYXEenpU_3CjcBdn3O2nrw2khPNu816rjr6yyiv4DAMbNP3Qniwt61BQwy6u7jINfShVuIseGTf4xjmEQkY1b82Klrzv8UN2jO_1gQdgSNBhYbqGBKpGf4bwe1jYWqE9qa8Lo79Pr6V21s7gstG8-b_VmH_5pIGT-WGlvCC8Hxn1jnJUc9gBBpziO05xjgqELNXxIuMY9inwv31C24UA1hRvIHiDxOEkPGdE"
+     "url": "https://www.washingtontimes.com/news/2026/dec/6/cia-director-reported-alice-huangs-chinese-intelligence-ties-congress/"
     }
    ]
   },
@@ -65,11 +57,11 @@
    "sources": [
     {
      "name": "The Korea Herald",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwlxgv2afFXRQ_MtX8k5k_vKU7oBUh7G_EArA_rgtNx9DJZ4kJurK1-6j7piCTvKWEPTFssuZEOHIwqRpy5vGT2JozDMcmVKdf5XWfrACR1zjmfOITeKmZp3X2wASKj5cOsg=="
+     "url": "https://www.koreaherald.com/article/10960565"
     },
     {
      "name": "The Korea Times（引述韩联社）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGa2FChFGay1sW22MhRxITPoEhCo1Vi5O7TRcSXPx5P9OT873E0ch-GgwekSLdumg8RhZdzXbPRTiuq0DOnJJUokqit0qK0408irRv72FP3uFSxLF2z7_ieEMKeYGUNoSrMvY-MksOYJgRoC3RZrIojDOuSLzr4AvqC8yfoDxwE-Idg2GhtiIC6lbnp46WcZgxoSaBBN3mMHgUuqn4owHz9qPkmdrD_ZiGT2i1R3YCV-xU6Rt3lSPNKk3D9PrjiFFfYddAXZFIwdZxzAU27hFkC"
+     "url": "https://www.koreatimes.co.kr/southkorea/education/20261206/govt-to-provide-free-access-to-paid-versions-of-generative-ai-services-for-university-students"
     }
    ]
   },
@@ -82,11 +74,7 @@
    "sources": [
     {
      "name": "The Guardian",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7yIyX5I6LZYSk-B-A5cRmOweANRndMf0rxpXJ7leLpdAi1Ubjfbb22zwI8nU5uxvcKYejww5bAALZ4RmVCgihl9v2PrqI6VnigwYoLBHfkCvC1kE4tuAFdl95p9kg3BMgtQsSORzxDRH9HYeVp_gNE78CqICFNLOD93yypJOSgM6FQmUGyCoBMSVIi9eFKGjv4ZUzojU8aVY1psCXgjuyGd5qjEqNTD-k2-RQUuesE_Kv"
-    },
-    {
-     "name": "ITV News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGB33i_To-2t29GFqaXyMd0aa1qzgTmhnHkDoyzLLxWelAUqQCFBKiGQFm62H4-uCb9qGK6ddLnyG9qbJJmZqtK-gZNjS8mpdEJDnZkkTKuYIb42TQLuqezTuELwL63PiP4LNHusZUci6Q_rds9N87q2DSpgxwFsmdwWj7kI1_ncQdaW-IUMOkZEqoPRy6safBpIWgyvv75e8CdYpx3bPw=="
+     "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai"
     }
    ]
   },
@@ -98,16 +86,8 @@
    "tier": "brief",
    "sources": [
     {
-     "name": "Google DeepMind GitHub",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhwhMes1bJcieGegtkGkeolkIXrXfXXZC43v4GrS-3CG7tH8NyJD6fnd3T9m0goR3jiy-dTvRZTiBkwXL4UrU3SsOveUXUSP5vi3p2z81qN5PaqTlZjnFEFyH37uM2mfCiGvsJrSE=="
-    },
-    {
-     "name": "MLQ.ai",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGILmz5hODShRqVW1y95mAEAdUDYyD0S1MGmYdl7otktVczlZBbzKuAAD-yanDF7B-1RXzHDPhHucpLP1CVgnt5RXCqC1hVvZOzMe_4PHCdoEmiNwNLIEQbx8rs-Lr1MbWyUvUlP3OpLZkK3F681_TkGroBlKppdqgwGlJnbBBkdbqFowBAnQmLJ4-xGyvMECSeYBs=="
-    },
-    {
      "name": "36氪",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuRDUmJLuveTDsYIxbweOEfAUCzfoujVID_vzn-YAOhMeZ4y6OY_kJtyEeiBjA-2dGUbcOouqa-eXWNoNiapheGb9wMo9O-fuD0FXcSK23WmYcSbQjtFJx1zt6CHwyaQ=="
+     "url": "https://eu.36kr.com/en/p/4101488137012224"
     }
    ]
   },
@@ -120,7 +100,7 @@
    "sources": [
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGobYQ9ngwbe9QyHNPQh7JWgGu3f0QxhIJ3IFqgGvbLkUDklCjxd7G0HVAfEj2qsdLre4NNaEgKKDcEJ7oT9FC1KwysUu6XgviI3kwyrPTQGEjHdvsGK6EjLr1yTPhLc_RofROzpIqO8SX35SeJZpdaJXhElMhSa8NMqnPiWgF4FqGgkQWrG6Owt_TO4MaZNWlAeTrKFFJKlA4YyG0UOojeJzEFl5jdacf-jdaotK_svLMD_ldyLo37"
+     "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
     }
    ]
   },
@@ -133,15 +113,7 @@
    "sources": [
     {
      "name": "MacRumors（引述彭博社）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGG1uA6TYkav8V1L5AbOycahmdZ2QxX0TF3_-PQY3w_wGR74zjme46ELw4tZnWCrxYJEDic-_Kwh2psxRCeXP9zpmliEER0Ya_pNrsUjehxAn5gVXXsuoFof5Flq0WJUa6incXXm-B7S1c-l7arfhnEyMsLmM0YJ-okG4l-TMX01eM=="
-    },
-    {
-     "name": "MLQ.ai（引述彭博社）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFT7eP2mQNX1DZBfTCu79nAZDGp2foUxLG9SpH3bdfkLtfrPjocxYhiLaWNJ-RiqFV9VCqgqcC4kSJlLVMrpfKCa-hN_ToMsjyT184Hv1g1W-xqe7vMSuWh4tIys0f2toIc7jzOd4y2XQcSneLsIkvjUNC9HMdT8UpsvyKh2mtbxIi5c_J7i6f2KFtjelxSPsKqmsY6m-i7uHeEjLVSXCFlloGChqswkP9_MQ-kCtc=="
-    },
-    {
-     "name": "DailyAI（引述彭博社）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2xPZ6gHknPha-bZLb2J5y1JnDPSniYfnh8Ix4u_8Qept-yVH4AvkHWpVU9kMYisRTNLQpI_8k-BS7xbmBK_fvo7jZO6-MP2XfkysFSraOjxei4Le-r-momTxQJM4QCB_LidQL7xZANlUcHu3kNIdfxbIvnCuofLsXfa69odTSB5uYaJ-MCUO_LtNJoZA=="
+     "url": "https://www.macrumors.com/2026/12/07/apple-ai-agent-app-store-considered/"
     }
    ]
   },
@@ -154,7 +126,7 @@
    "sources": [
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRFoYg1cRnxfGtA_B11NIhBBM5GPhKS5gYlFxTcuq4jHi6hKEyLB5IDpiioINH_fPPqwarGR6PcwwDk56TvdJOG9ZOqsfPgGu5RDn4tqE9azjTnENwdO62PsX3xeDHIJOilhEwPr2j7YZ_I63HzFDbVtrTAMkkjHyOKYv7D-6n8ftUp9ODacBLs5ePPKzwmWdIhdVf3aq4hD04zyE=="
+     "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
     }
    ]
   }
