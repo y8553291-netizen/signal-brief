@@ -142,8 +142,52 @@ a.up-row:hover .up-t{color:var(--link)}
 .skel .c2{height:180px}
 @keyframes skel{to{opacity:.55}}
 /* 点按反馈：手机上所有能点的地方统一变淡 */
-@media (hover:none){.card:active,.list summary:active,.arch button:active,.up-row:active,.sp-card:active,.md-card:active{opacity:.6}}
+@media (hover:none){.card:active,.list summary:active,.arch button:active,.up-row:active,.chips button:active,.sp-card:active,.md-card:active{opacity:.6}}
 
+/* 搜索：盖在当天页面上的一层，没输入时是按月排的全部往期。黄色底只表示命中的词 */
+:root{--hit:#ffe58a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hit:#6b5600}}
+:root[data-theme="dark"]{--hit:#6b5600}
+.nav #find::before{width:11px;height:11px;border:1.75px solid currentColor;border-radius:50%;corner-shape:round;margin:0;transform:translate(-2px,-2px)}
+.nav #find{position:relative;margin-left:var(--s1);margin-right:-8px}
+.nav #find::after{content:"";position:absolute;width:6px;height:1.75px;background:currentColor;left:18px;top:20px;transform:rotate(45deg)}
+#search{display:flex;flex-direction:column;gap:var(--s6);width:100%;max-width:820px;margin-inline:auto}
+.q{display:flex;align-items:center;gap:var(--s3)}
+.q label{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:var(--r-m);height:48px;padding-inline:var(--s4)}
+.q label:focus-within{outline:2px solid var(--link);outline-offset:-2px}
+.q input{flex:1;min-width:0;border:0;background:none;color:inherit;font:400 var(--t-body)/1.4 var(--sans);padding:0;height:100%;outline:0;appearance:none}
+.q input::placeholder{color:var(--sub);opacity:1}
+.q input::-webkit-search-cancel-button{display:none}
+.q button{border:0;background:none;color:var(--link);cursor:pointer;height:44px;padding:0 var(--s1);font-size:var(--t-body);flex:none}
+.q .clr{color:var(--sub);font-size:var(--t-foot);margin-right:-4px}
+.chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:calc(var(--s3)*-1) calc(var(--s5)*-1) 0;padding-inline:var(--s5)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:var(--r-s);background:var(--card);height:36px;padding-inline:var(--s3);font:600 var(--t-foot)/1 var(--sans);cursor:pointer;font-variant-numeric:tabular-nums}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chips button small{font:400 var(--t-cap)/1 var(--sans);opacity:.7}
+.chips .dot{transform:none}
+.res{display:flex;flex-direction:column;gap:var(--s8)}
+.res .note{margin:0;font-size:var(--t-foot);color:var(--sub)}
+.res h3 small{font:400 var(--t-cap)/1 var(--sans);color:var(--sub);margin-left:var(--s2)}
+.res summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 8px;row-gap:var(--s1)}
+.res .x{grid-row:2;grid-column:2/-1;font-size:var(--t-foot);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res details[open] .x{display:none}
+.res .more p{white-space:pre-line}
+.res .more .imp{color:var(--ink)}
+.res .more .imp b{color:var(--k);font-weight:600;margin-right:var(--s2)}
+.res mark{background:var(--hit);color:var(--ink);border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lnk{align-self:flex-start;border:0;background:none;cursor:pointer;color:var(--link);font:400 var(--t-foot)/1 var(--sans);padding:var(--s2) 0}
+.arch .lnk{padding:var(--s3) var(--s5)}
+.arch .lnk:hover{background:none}
+.res .arch{gap:0;background:var(--card);border-radius:var(--r-m);overflow:hidden}
+.res .arch button{border-radius:0;padding:var(--s4) var(--s5)}
+.res .arch button + button{border-top:var(--hair) solid var(--line)}
+.res .arch .h{font-size:var(--t-body)}
+.bar.off .nav{visibility:hidden}
+.sp-back.back{position:sticky;top:calc(var(--s3) + env(safe-area-inset-top,0px));z-index:2;margin-bottom:calc(var(--s4)*-1);background:var(--card);border:var(--hair) solid var(--line);border-radius:var(--r-s);padding:var(--s3)}
+/* 从搜索结果跳过来时，对应那条闪一下 */
+@keyframes spot{from{background:var(--hit)}}
+.spot{animation:spot 1.6s var(--ease)}
 @media (min-width:720px){
   .wrap{padding-inline:var(--s10);padding-block:var(--s10) 72px}
   .head h2{font-size:var(--t-xl)}
@@ -268,8 +312,10 @@ a.up-row:hover .up-t{color:var(--link)}
       <button type="button" id="prev" aria-label="前一天" disabled>‹</button>
       <span id="date">　</span>
       <button type="button" id="next" aria-label="后一天" disabled>›</button>
+      <button type="button" id="find" aria-label="搜索往期">搜索</button>
     </div>
   </div>
+  <section id="search" aria-label="搜索往期" hidden></section>
   <main id="main">
     <div class="skel" aria-label="正在加载"><i class="h"></i><i class="c"></i><i class="c2"></i></div>
   </main>
@@ -281,6 +327,7 @@ const TIER={lead:0,must:1,brief:2};
 const weekdayFormatter=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Tokyo",weekday:"long"});
 const Q=new URLSearchParams(location.search);
 let dates=[],dateInfo={},selDate=Q.get("d"),selSpecial=Q.get("s"),selModel=Q.get("m");
+let backTo=null; // 从搜索结果跳进某一天时，页面顶上显示「返回搜索」
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
@@ -344,7 +391,7 @@ function staleDays(last){
   return Math.max(0,Math.round((due-Date.parse(last+"T00:00:00Z"))/864e5));
 }
 
-function go(d,sp){selDate=d;selSpecial=sp||null;selModel=null;history.replaceState(null,"","?d="+d+(sp?"&s="+sp:""));show();window.scrollTo({top:0})}
+function go(d,sp){backTo=null;selDate=d;selSpecial=sp||null;selModel=null;history.replaceState(null,"","?d="+d+(sp?"&s="+sp:""));show();window.scrollTo({top:0})}
 
 async function fetchDay(date,fresh){
   if(!fresh&&dayCache[date])return dayCache[date];
@@ -367,6 +414,7 @@ async function show(fresh){
     if(want===selDate){
       const sp=selSpecial&&day.specials.find(x=>x.slug===selSpecial);
       if(sp)renderSpecial(sp);else render(day);
+      if(backTo)main.prepend(h("button",{type:"button",class:"sp-back back",onclick:backToSearch},"‹ 返回搜索结果"));
     }
     const near=[dates[di-1],dates[di+1]].filter(Boolean); // 顺手预取前后一天，翻页更快
     near.forEach(d=>fetchDay(d).catch(()=>{}));
@@ -471,13 +519,19 @@ function render(dayObj){
       rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),h("div",{class:"list"},rest.map(row))):null,
       watch.length?h("section",{class:"watch"},h("h3",{},"接下来"),h("ul",{},watch.map(w=>h("li",{},w)))):null,
       archive.length>1?h("nav",{class:"arch","aria-label":"往期"},h("h3",{},"往期"),archive.map(d=>h("button",{type:"button",...(d===selDate?{"aria-current":"date"}:{}),onclick:()=>go(d)},
-        h("span",{class:"d"},dateCN(d)),h("span",{class:"h"},(dateInfo[d]||{}).headline||"")))):null)
+        h("span",{class:"d"},dateCN(d)),h("span",{class:"h"},(dateInfo[d]||{}).headline||""))),
+        dates.length>archive.length?h("button",{type:"button",class:"lnk",onclick:()=>openSearch()},`全部 ${dates.length} 期`):null):null)
   ));
 }
 
 document.getElementById("prev").onclick=()=>{const i=dates.indexOf(selDate);if(i>0)go(dates[i-1])};
 document.getElementById("next").onclick=()=>{const i=dates.indexOf(selDate);if(i<dates.length-1)go(dates[i+1])};
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
+document.addEventListener("keydown",e=>{
+  if(S.on){if(e.key==="Escape"&&!e.isComposing)closeSearch();return}
+  if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="/"){e.preventDefault();openSearch();return}
+  if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
+document.getElementById("find").onclick=()=>openSearch();
 
 // 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值
 function applyCats(cats){
@@ -488,6 +542,217 @@ function applyCats(cats){
   el.textContent=`:root{${v(0)};${v(0,"p")}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${v(1)}}}:root[data-theme="dark"]{${v(1)}}`;
   for(const [k,c] of Object.entries(cats))if(CATS[k])CATS[k][0]=c[2];
 }
+/* ---------- 搜索 ----------
+   数据是 scripts/search_index.py 按月生成的 data/search/YYYY-MM.json，打开搜索时才下载，从最近的月份开始。
+   匹配规则：
+   1. 忽略大小写、全半角、空格和连字符，「gpt6.3」能找到「GPT-6.3」
+   2. 空格隔开的几个词都要出现；英文词从词头开始对，「arm」不会找到「Charm」
+   3. 常见公司名中英文互通，「留学」也找「国际生」（ALIAS）
+   4. 长词连在一起找不到时，用浏览器自带的分词拆开再找 */
+const ALIAS=[["谷歌","google"],["英伟达","nvidia"],["苹果","apple"],["微软","microsoft"],["特斯拉","tesla"],["亚马逊","amazon"],["阿里","alibaba"],["智谱","zhipu"],["星舰","starship"],["波士顿动力","bostondynamics"],["哈佛","harvard"],["斯坦福","stanford"],["雅思","ielts"],["托福","toefl"],["多邻国","duolingo"],["纽约时报","nyt"],["黄仁勋","jensen"],["学签","学生签证"],["留学","留学生","国际生","国际学生","国际新生"]];
+const FILTERS=[["","全部"],["model","模型"],["policy","政策"],["product","产品"],["biz","商业"],["china","中国"],["research","研究"],["up","功能更新"]];
+const PAGE=40;
+const S={on:false,q:"",cat:"",months:{},failed:false,loose:false,limit:PAGE,y:0,el:null,pushed:false};
+const SKIP=/[\s\-‐‑–·・]/;
+const kind=c=>/[a-z]/i.test(c||"")?1:/\d/.test(c||"")?2:0;
+// 归一化：返回比对用的字符串，以及每个字符在原文里的位置（标黄时要用）
+function norm(s){
+  let out="";const at=[];
+  for(let i=0;i<s.length;i++){if(SKIP.test(s[i]))continue;for(const c of s[i].normalize("NFKC").toLowerCase()){out+=c;at.push(i)}}
+  return {s:out,at,raw:s};
+}
+// 一个词在一段文字里的所有位置 [起, 止)。英文和数字要从词头开始
+function hits(n,term){
+  const r=[],k=kind(term[0]);
+  for(let i=n.s.indexOf(term);i>=0;i=n.s.indexOf(term,i+1)){
+    const a=n.at[i];
+    if(k&&a>0&&kind(n.raw[a-1])===k)continue;
+    r.push([a,n.at[i+term.length-1]+1]);
+  }
+  return r;
+}
+const expand=t=>(ALIAS.find(g=>g.includes(t))||[t]);
+const termsOf=q=>q.trim().split(/\s+/).map(t=>norm(t).s).filter(Boolean);
+// 把连写的长词拆成词，如「英国留学」拆成「英国」「留学」；「的」「和」这类虚词去掉。
+// 浏览器词典不认识的词会拆出单字（芯/片/出口、英伟/达），单字和前面的合起来若在往期里出现过，就并回去
+function split(q,all){
+  if(!window.Intl||!Intl.Segmenter)return null;
+  const seen=t=>{const x=norm(t).s;return all.some(e=>{const n=prep(e);return n.t.s.includes(x)||n.b.s.includes(x)})},out=[];
+  for(const w of q.trim().split(/\s+/)){
+    if(!/[\u4e00-\u9fff]/.test(w)){out.push(w);continue}
+    let last=null;
+    for(const {segment:x,isWordLike} of new Intl.Segmenter("zh",{granularity:"word"}).segment(w)){
+      if(!isWordLike||/^[的了和与及在对把被是]$/.test(x)){last=null;continue}
+      if(last&&(x.length===1||last.length===1)&&seen(last+x))out[out.length-1]=last=last+x;
+      else out.push(last=x);
+    }
+  }
+  const terms=out.map(x=>norm(x).s).filter(Boolean);
+  return terms.length>termsOf(q).length?{words:out,terms}:null;
+}
+const prep=e=>e.n||(e.n={t:norm((e.p?e.p+" ":"")+e.t),b:norm(e.b||""),i:norm(e.i||"")});
+function match(e,terms){
+  const n=prep(e);
+  return terms.every(t=>expand(t).some(a=>hits(n.t,a).length||hits(n.b,a).length||hits(n.i,a).length));
+}
+function marks(text,terms){
+  const n=norm(text),r=terms.flatMap(t=>expand(t).flatMap(a=>hits(n,a))).sort((a,b)=>a[0]-b[0]),out=[];
+  let p=0;
+  for(const [a,b] of r){if(b<=p)continue;const s=Math.max(a,p);if(s>p)out.push(text.slice(p,s));out.push(h("mark",{},text.slice(s,b)));p=b}
+  out.push(text.slice(p));
+  return out;
+}
+// 标题里没命中时，在标题下面带一行正文，让人看到为什么搜到它
+function snippet(e,terms){
+  if(terms.every(t=>expand(t).some(a=>hits(e.n.t,a).length)))return null;
+  const inTitle=t=>expand(t).some(a=>hits(e.n.t,a).length);
+  for(const k of ["b","i"]){
+    const pos=terms.filter(t=>!inTitle(t)).flatMap(t=>expand(t).flatMap(a=>hits(e.n[k],a))).map(x=>x[0]);
+    if(!pos.length)continue;
+    const raw=e.n[k].raw,at=Math.min(...pos);
+    let from=Math.max(0,at-10);
+    const cut=raw.slice(from,at).search(/[。；，、\n][^。；，、\n]*$/);
+    if(from&&cut>=0)from+=cut+1;
+    return h("span",{class:"x"},from?"…":"",marks(raw.slice(from,from+90).replace(/\n/g," "),terms));
+  }
+  return null;
+}
+const md=d=>{const [,m,x]=d.split("-").map(Number);return `${m}月${x}日`};
+function monthName(m){const [y,x]=m.split("-").map(Number);return y===+dates[dates.length-1].slice(0,4)?`${x}月`:`${y}年${x}月`}
+function byMonth(list,get){const g=new Map();for(const x of list){const m=get(x).slice(0,7);if(!g.has(m))g.set(m,[]);g.get(m).push(x)}return [...g]}
+
+function resultRow(e,terms){
+  const cat=FILTERS.find(f=>f[0]===e.c),tag=e.k==="special"?"专题":e.k==="model"?"新模型卡":e.p;
+  const open={special:"看完整专题",model:"看模型卡"}[e.k]||`看 ${md(e.d)}这一期`;
+  return h("details",{style:e.c==="up"?"--k:var(--faint)":kv(e.c)},
+    h("summary",{},h("span",{class:"dot",role:"img","aria-label":cat?cat[1]:""}),
+      h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms)),
+      h("span",{class:"up-d"},md(e.d)),snippet(e,terms)),
+    h("div",{class:"more"},e.b?h("p",{},marks(e.b,terms)):null,
+      e.i?h("p",{class:"imp"},h("b",{},"影响"),marks(e.i,terms)):null,
+      src((e.s||[]).map(([name,url])=>({name,url}))),
+      h("button",{type:"button",class:"lnk",onclick:()=>jump(e)},open)));
+}
+function drawResults(){
+  if(!S.el)return;
+  const {chips,res}=S.el,months=[...new Set(dates.map(d=>d.slice(0,7)))].reverse();
+  const all=months.flatMap(m=>S.months[m]||[]),loading=months.some(m=>!S.months[m])&&!S.failed;
+  let terms=termsOf(S.q),found=terms.length?all.filter(e=>match(e,terms)):all,note=null,extra=null;
+  if(terms.length){
+    const sp=split(S.q,all);
+    if(sp&&!loading){
+      const words=sp.words.map(w=>`「${w}」`).join("");
+      const wide=all.filter(e=>match(e,sp.terms));
+      if(!found.length&&wide.length){note=`没有连着写的「${S.q.trim()}」，下面这些同时提到${words}。`;found=wide;terms=sp.terms}
+      else if(wide.length>found.length){
+        if(S.loose){found=wide;terms=sp.terms}
+        else extra=h("button",{type:"button",class:"lnk",onclick:()=>{S.loose=true;drawResults()}},`再看 ${wide.length-found.length} 条分开提到${words}的`);
+      }
+    }
+  }
+  const count=c=>c?found.filter(e=>e.c===c).length:found.length;
+  if(S.cat&&terms.length&&!count(S.cat)&&!loading&&found.length)S.cat="";
+  chips.replaceChildren(...FILTERS.filter(([c])=>!terms.length||!c||count(c)||c===S.cat).map(([c,name])=>
+    h("button",{type:"button","aria-pressed":String(S.cat===c),style:c&&c!=="up"?kv(c):"--k:var(--faint)",onclick:()=>{S.cat=c;S.limit=PAGE;saveUrl();drawResults()}},
+      c&&S.cat!==c?h("span",{class:"dot"}):null,c==="up"||!c?name:(CATS[c]||[name])[0],terms.length&&!loading?h("small",{},count(c)):null)));
+  const list=S.cat?found.filter(e=>e.c===S.cat):found;
+  if(!terms.length&&!S.cat){ // 还没输入：按月列出全部往期
+    res.replaceChildren(...byMonth([...dates].reverse(),d=>d).map(([m,ds])=>h("section",{class:"sec"},h("h3",{},monthName(m),h("small",{},`${ds.length} 期`)),
+      h("div",{class:"arch"},ds.map(d=>h("button",{type:"button",onclick:()=>jump({d,k:"day"})},h("span",{class:"d"},dateCN(d)),h("span",{class:"h"},(dateInfo[d]||{}).headline||"")))))));
+    return;
+  }
+  const shown=list.slice(0,S.limit),total=new Map(byMonth(list,e=>e.d).map(([m,x])=>[m,x.length]));
+  res.replaceChildren(...[
+    note&&list.length?h("p",{class:"note",role:"status"},note):null,
+    ...byMonth(shown,e=>e.d).map(([m,es])=>h("section",{class:"sec"},h("h3",{},monthName(m),h("small",{},`${total.get(m)} 条`)),h("div",{class:"list"},es.map(e=>resultRow(e,terms))))),
+    list.length>shown.length?h("button",{type:"button",class:"lnk",onclick:()=>{S.limit+=PAGE;drawResults()}},`再显示 ${Math.min(PAGE,list.length-shown.length)} 条`):extra,
+    S.failed?h("p",{class:"note",role:"status"},"有些月份没加载出来，结果可能不全。",h("button",{type:"button",class:"lnk",onclick:()=>{S.failed=false;loadMonths()}},"重试")):
+      loading?h("p",{class:"note",role:"status"},"正在加载往期…"):
+      !list.length?h("div",{class:"empty",role:"status"},h("strong",{},`没有找到「${S.q.trim()}」`),"换个短一点的词，或者只写公司名、产品名试试。"):null
+  ].filter(Boolean));
+}
+async function loadMonths(){
+  for(const m of [...new Set(dates.map(d=>d.slice(0,7)))].reverse()){ // 从最近的月份开始，先到先显示
+    if(S.months[m])continue;
+    try{const r=await fetch(`data/search/${m}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);S.months[m]=await r.json()}
+    catch(e){S.failed=true}
+    if(S.on)drawResults();
+  }
+}
+const url=()=>"?q="+encodeURIComponent(S.q.trim())+(S.cat?"&c="+S.cat:"");
+function hist(fn,state,u){try{history[fn](state,"",u);return true}catch(e){return false}}
+let urlTimer=0;
+function saveUrl(){clearTimeout(urlTimer);urlTimer=setTimeout(()=>{if(S.on)hist("replaceState",history.state,url())},400)} // 停下来再改网址，Safari 限制改写次数
+function buildSearch(){
+  let composing=false;
+  const input=h("input",{type:"search",id:"q",placeholder:"搜索往期",enterkeyhint:"search",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"搜索往期"});
+  const run=()=>{clr.hidden=!input.value;if(input.value===S.q)return;S.q=input.value;S.limit=PAGE;S.loose=false;saveUrl();drawResults()};
+  const clr=h("button",{type:"button",class:"clr",onclick:()=>{input.value="";run();input.focus()}},"清除");
+  input.addEventListener("compositionstart",()=>{composing=true});           // 拼音还没选字时不搜
+  input.addEventListener("compositionend",()=>{composing=false;run()});
+  input.addEventListener("input",()=>{if(!composing)run()});
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)input.blur()}); // 收起手机键盘
+  const chips=h("div",{class:"chips",role:"group","aria-label":"按类别筛选"}),res=h("div",{class:"res"});
+  S.el={input,clr,chips,res};
+  document.getElementById("search").replaceChildren(h("div",{class:"q"},h("label",{},input,clr),h("button",{type:"button",onclick:closeSearch},"取消")),chips,res);
+}
+function toggle(on){
+  S.on=on;
+  document.getElementById("search").hidden=!on;
+  document.getElementById("main").hidden=on;
+  document.querySelector(".bar").classList.toggle("off",on); // 只隐藏不收起，标题栏高度不跳
+}
+// keep：回到刚才的结果，不清空；direct：网址里直接带着搜索词打开，不多加一条历史记录
+function openSearch(q="",cat="",keep,direct){
+  if(!S.el)buildSearch();
+  if(!keep){
+    S.q=q||"";S.cat=FILTERS.some(f=>f[0]===cat)?cat:"";S.limit=PAGE;S.loose=false;S.y=0;S.dayY=scrollY;
+    S.el.input.value=S.q;S.el.clr.hidden=!S.q;
+    S.pushed=!direct&&hist("pushState",{search:1},url());
+  }
+  toggle(true);
+  if(!keep){drawResults();if(!S.q)S.el.input.focus({preventScroll:true})}
+  window.scrollTo({top:S.y});
+  loadMonths();
+}
+function closeSearch(){
+  clearTimeout(urlTimer);
+  toggle(false);
+  window.scrollTo({top:S.dayY||0});
+  if(S.pushed&&history.state&&history.state.search)history.back(); // 回到打开搜索前的那一天，不多留一条记录
+  else hist("replaceState",null,"?d="+selDate);
+}
+// 从结果跳到那一天，并滚到对应的那条
+async function jump(e){
+  clearTimeout(urlTimer);hist("replaceState",history.state,url());
+  S.y=scrollY;
+  selDate=e.d;selSpecial=e.k==="special"?e.g:null;selModel=e.k==="model"?e.g:null;backTo=true;
+  hist("pushState",{hit:1},"?d="+e.d+(selSpecial?"&s="+e.g:selModel?"&m="+e.g:""));
+  toggle(false);window.scrollTo({top:0});
+  await show();
+  if(e.k!=="item"&&e.k!=="up"||S.on||selDate!==e.d)return;
+  const el=[...document.querySelectorAll("#main .card h4,#main .list .t,#main .up-t")].find(x=>x.textContent.endsWith(e.t));
+  if(!el)return;
+  const box=el.closest(".card,details,.up-row");
+  if(box.tagName==="DETAILS")box.open=true;
+  box.scrollIntoView({block:"center"});box.classList.add("spot");
+}
+function backToSearch(){backTo=null;if(history.state&&history.state.hit)history.back();else openSearch("","",true)}
+window.addEventListener("popstate",()=>{ // 浏览器后退、iPhone 侧滑返回
+  const p=new URLSearchParams(location.search);
+  if(p.has("q")){
+    const same=S.el&&S.q.trim()===p.get("q")&&S.cat===(p.get("c")||"");
+    if(!same){if(!S.el)buildSearch();S.q=p.get("q");S.cat=p.get("c")||"";S.el.input.value=S.q;S.el.clr.hidden=!S.q;drawResults()}
+    backTo=null;openSearch("","",true);
+    return;
+  }
+  const d=p.get("d")||dates[dates.length-1],changed=d!==selDate||p.get("s")!==selSpecial||backTo;
+  backTo=history.state&&history.state.hit?true:null;
+  selDate=d;selSpecial=p.get("s");selModel=p.get("m");
+  if(S.on)toggle(false);
+  if(changed||backTo)show();
+});
+let firstLoad=true;
 async function load(){
   try{
     const r=await fetch("data/index.json?t="+Date.now(),{cache:"no-store"});
@@ -496,6 +761,9 @@ async function load(){
     applyCats(j.cats);
     dates=(j.dates||[]).map(x=>x.date).sort();
     dateInfo=Object.fromEntries((j.dates||[]).map(x=>[x.date,x]));
+    if(S.on)drawResults();
+    else if(firstLoad&&Q.has("q"))openSearch(Q.get("q"),Q.get("c"),false,true);
+    firstLoad=false;
     await show(true);
   }catch(e){
     if(!dates.length)document.getElementById("main").replaceChildren(h("div",{class:"empty"},h("strong",{},"没加载出来"),"检查网络后下拉刷新，或稍后再打开。"));
