@@ -5,7 +5,7 @@
   python3 scripts/add_issue.py path/to/issue.json          # 校验并写入一期，然后重建索引
   python3 scripts/add_issue.py path/to/issue.json --force  # 覆盖同名一期
   python3 scripts/add_issue.py --exists 2026-09-30-1morning  # 已存在则退出码 0，否则 1
-  python3 scripts/add_issue.py --recent 3                  # 打印最近 N 期（定时任务去重用）
+  python3 scripts/add_issue.py --recent 3                  # 列出最近 N 期写过的内容（去重和跟进用，不含链接）
   python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/ 和 data/latest.json
   python3 scripts/add_issue.py --special path/to/special.json [--force]  # 写入一份发布会专题（格式见 specials.md）
   python3 scripts/add_issue.py --special-exists devday-2026  # 该专题已存在则退出码 0，否则 1
@@ -99,6 +99,15 @@ def check_repeated_updates(d):
             for o in old.get("updates") or []:
                 if SequenceMatcher(None, u["text"], o["text"]).ratio() >= 0.8:
                     fail(f"功能更新「{u['text']}」在 {old['date']} 已经写过，删掉这条；有新进展就只写新进展")
+
+
+def brief_text(d):
+    """一期的纯文字：条目、功能更新和「接下来」。来源链接和检查过的信源名单对去重没用，不列。"""
+    rows = ["# %s %s" % (d["date"], d["headline"])]
+    rows += ["[%s·%s] %s｜%s" % (i["tier"], i["cat"], i["title"], i["body"]) for i in d["items"]]
+    rows += ["[功能更新] %s %s：%s" % (u.get("date", ""), u["product"], u["text"]) for u in d.get("updates") or []]
+    rows += ["[接下来] %s" % w for w in d.get("watch") or []]
+    return "\n".join(rows)
 
 
 def normalize_created_at(value):
@@ -449,7 +458,7 @@ def main(argv):
         return rebuild()
     if argv[0] == "--recent":
         n = int(argv[1]) if len(argv) > 1 else 3
-        print(json.dumps(load_all()[:n], ensure_ascii=False, indent=1))
+        print("\n\n".join(brief_text(d) for d in load_all()[:n]))
         return
     raw = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     d = normalize(raw)
