@@ -698,6 +698,7 @@ function buildSearch(){
 }
 function toggle(on){
   S.on=on;
+  if(on)document.querySelector(".back")?.remove(); // 回到搜索后再取消，那天的页面上不该还留着「返回搜索结果」
   document.getElementById("search").hidden=!on;
   document.getElementById("main").hidden=on;
   document.querySelector(".bar").classList.toggle("off",on); // 只隐藏不收起，标题栏高度不跳
