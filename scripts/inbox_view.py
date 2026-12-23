@@ -1,160 +1,97 @@
 #!/usr/bin/env python3
-"""输出收件箱候选，默认覆盖最近 30 小时。
+"""把收件箱里最近 30 小时的候选全部列出来，每条一行，由发刊的模型自己判断取舍和共识。
 
 收件箱不进仓库：第一次运行时现抓一份放在 /tmp/signal-inbox（约 1 分钟），30 分钟内复用，--fresh 强制重抓。
-共识事件按独立来源合并，圈外候选列出关注清单外的高共识事件。
-产品日志独立列入功能更新候选。标为「线索」的条目需查原文核实。
+程序只做三件事：去掉重复标题（合并时列出各家来源）、按关注清单分组、标明能不能当出处。不截断、不打分。
+每条前面有编号，`python3 scripts/read.py 编号 …` 直接读原文。
 --checked 输出抓取成功的来源名称，供 scan.checked 使用。
 """
-import subprocess
-import time
 import argparse
 import json
+import re
+import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import consensus as K  # noqa: E402
 
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
 INBOX = Path("/tmp/signal-inbox")
+LISTING = "listing.json"       # 编号 → 网址，给 read.py 用
 REUSE_MIN = 30
 
-LAYER1_ORDER = ["Anthropic/Claude", "OpenAI/ChatGPT", "Google/Gemini", "Meta/Muse", "英伟达", "苹果", "SpaceX",
-                "AI与教育", "留学与签证政策", "英语教学与语言培训行业"]
-RADAR_ORDER = ["AI全行业", "人形机器人", "芯片", "自动驾驶", "脑机接口"]
+GROUPS = ["Anthropic/Claude", "OpenAI/ChatGPT", "Google/Gemini", "Meta/Muse", "英伟达", "苹果", "SpaceX",
+          "AI与教育", "留学与签证政策", "英语教学与语言培训行业",
+          "芯片", "人形机器人", "自动驾驶", "脑机接口", "AI全行业", "日程", "中国区", "清单外"]
+FLAGS = {"rumor": "传闻类来源", "money_people": "融资/人事/股价", "domestic": "中国区"}
 
 
-pdt = K.parse_timestamp
+def pdt(value):
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=UTC)
 
 
 def when(it):
-    t = pdt(it.get("publishedAt"))
-    approx = ""
-    if not t:
-        t, approx = pdt(it.get("firstSeen")), "~"
-    return t, approx
+    return pdt(it.get("publishedAt")) or pdt(it.get("firstSeen"))
 
 
-def fmt_time(t, approx="", date_only=False):
+def fmt_time(it):
+    t = when(it)
     if not t:
         return "时间不明"
-    if date_only:
-        return "%s（仅日期）" % t.astimezone(UTC).strftime("%m-%d")      # 来源只给了日期，不显示时刻
-    return "%s%s" % (approx, t.astimezone(JST).strftime("%m-%d %H:%M"))
+    if it.get("dateOnly"):
+        return t.astimezone(UTC).strftime("%m-%d")      # 来源只给了日期，不显示时刻
+    return ("" if pdt(it.get("publishedAt")) else "~") + t.astimezone(JST).strftime("%m-%d %H:%M")
 
 
-def flags_text(it):
-    out = []
-    if "rumor" in it.get("flags", []):
-        out.append("传闻类来源")
-    if "money_people" in it.get("flags", []):
-        out.append("融资/人事/股价")
-    if "domestic" in it.get("flags", []):
-        out.append("中国区")
-    return "【%s】" % "、".join(out) if out else ""
+def outlet(it):
+    """这条是谁发的。聚合站的条目写原发布方。"""
+    return re.sub(r"^https?://(?:www\.)?|/$", "", it.get("origin") or "") or it["sourceName"]
 
 
-def line(it, urls):
-    PRINTED[0] += 1
-    t, approx = when(it)
-    kind = "一手" if it.get("role") == "primary" else "线索"
-    src = it["sourceName"]
-    if it.get("origin") and it["source"].startswith(("gn-", "hn", "ai-news-radar", "follow", "techmeme", "hf-papers")):
-        src = "%s（经 %s）" % (it["origin"], it["sourceName"].split("：")[0])
-    s = "[%s] %s · T%s · %s%s · %s" % (kind, fmt_time(t, approx, it.get("dateOnly", False)), it.get("tier", "?"),
-                                      flags_text(it), src, it["title"])
+def group_of(it):
+    """每条只进一组：先看重点对象，再看雷达领域。"""
     if it.get("eventAt"):
-        ev = pdt(it["eventAt"])
-        s += "（事件时间 %s）" % fmt_time(ev)
-    if it.get("meta", {}).get("points"):
-        s += "（HN %s 分）" % it["meta"]["points"]
-    if urls or it.get("role") == "primary":
-        s += "\n    " + it["url"]
-    if it.get("kind") == "changelog" and it.get("snippet"):
-        s += "\n    摘要：" + it["snippet"]
-    return s
+        return "日程"
+    if "domestic" in it.get("flags", []) and it["layer"] != 1:
+        return "中国区"
+    tags = it.get("watch", []) + it.get("topics", [])
+    return next((g for g in GROUPS if g in tags), "AI全行业" if it["layer"] == 2 else "清单外")
 
 
-_SEEN_LEADS = set()
-PRINTED = [0]          # 实际打印出来的候选条数，scan.candidates 从这里起算
+def title_key(title):
+    """去掉末尾的「 - 媒体名」「 | 媒体名」和标点后比较。"""
+    core = re.sub(r"\s+[|–—-]\s+[^|–—-]{2,30}$", "", title)
+    return re.sub(r"[\W_]+", "", core.lower()) or title
 
 
-def show_group(title, items, args, lead_cap=10, rumor_cap=4, prim_cap=None):
-    prim = [i for i in items if i.get("role") == "primary" and "rumor" not in i.get("flags", [])]
-    rumor = [i for i in items if i.get("role") == "primary" and "rumor" in i.get("flags", [])]
-    lead = []
-    for i in items:
-        if i.get("role") == "primary":
-            continue
-        key = " ".join(i["title"].lower().split())[:80]
-        if key in _SEEN_LEADS:
-            continue                      # 同一标题被多个关键词搜索重复搜到
-        _SEEN_LEADS.add(key)
-        lead.append(i)
-    print("### %s（一手 %d 条 · 传闻类 %d 条 · 线索 %d 条）" % (title, len(prim), len(rumor), len(lead)))
-    p_shown = prim if (args.all or prim_cap is None) else prim[:prim_cap]
-    for i in p_shown:
-        print(line(i, args.urls))
-    if len(prim) > len(p_shown):
-        print("  …另有 %d 条一手（--all 查看全部）" % (len(prim) - len(p_shown)))
-    r_shown = rumor if args.all else rumor[:rumor_cap]
-    for i in r_shown:
-        print(line(i, args.urls))
-    if len(rumor) > len(r_shown):
-        print("  …另有 %d 条传闻类（--all 查看全部）" % (len(rumor) - len(r_shown)))
-    shown = lead if args.all else lead[:lead_cap]
-    for i in shown:
-        print(line(i, args.urls))
-    if len(lead) > len(shown):
-        print("  …另有 %d 条线索（--all 查看全部）" % (len(lead) - len(shown)))
-    print()
+def merge(items):
+    """同一标题只列一行：优先留能当出处的那条，其他来源记在 also 里。"""
+    rows = {}
+    for it in items:
+        rows.setdefault(title_key(it["title"]), []).append(it)
+    out = []
+    for same in rows.values():
+        best = min(same, key=lambda i: (i.get("role") != "primary", i.get("tier", 9)))
+        names = dict.fromkeys(outlet(i) for i in same)
+        names.pop(outlet(best), None)
+        out.append(dict(best, also=list(names), group=min((group_of(i) for i in same), key=GROUPS.index)))
+    return out
 
 
-def event_line(e, urls):
-    tags = "、".join(e["watch"] + e["topics"]) or "清单外"
-    flags = []
-    if e["official"]:
-        flags.append("官方已发")
-    if "money_people" in e["flags"]:
-        flags.append("融资/人事/股价")
-    if "domestic" in e["flags"]:
-        flags.append("中国区")
-    if "rumor" in e["flags"]:
-        flags.append("传闻类")
-    head = "[%s] %d 家在报%s%s · %s · %s" % (
-        K.level(e), e["real_outlets"], ("+%d 张编辑票" % e["editors"]) if e["editors"] else "",
-        ("（" + "、".join(flags) + "）") if flags else "", tags, e["title"])
-    rows = [head]
-    names = e["outlet_names"][:6]
-    if names:
-        rows.append("    在报：" + "、".join(names) + (" 等" if len(e["outlet_names"]) > 6 else ""))
-    if e["editor_names"]:
-        rows.append("    编辑挑了：" + "、".join(e["editor_names"]))
-    for nm, u in e["primary_links"][:2]:
-        rows.append("    一手：%s %s" % (nm, u))
-    return "\n".join(rows)
-
-
-def print_events(items, args):
-    events = K.cluster(items, threshold=0.5)
-    top = [e for e in events if K.level(e) in ("高", "中") and e["real_outlets"] >= 3]
-    top = top[:25] if not args.all else top
-    print("## 共识事件（几家独立来源在报；共 %d 个事件，下面是共识高、中档的前 %d 个）\n" % (len(events), len(top)))
-    for e in top:
-        print(event_line(e, args.urls))
-    if not top:
-        print("（这段时间没有共识中档以上的事件）")
-    print()
-    out = [e for e in events if K.is_outside(e)][:4]
-    print("## 圈外候选（不在关注清单里；全科技圈都在报才收，每天最多 1 条，标「圈外」；没有就不收）\n")
-    for e in out:
-        print(event_line(e, args.urls))
-    if not out:
-        print("（今天没有够格的圈外候选）")
-    print()
+def line(it, no):
+    flags = [FLAGS[f] for f in it.get("flags", []) if f in FLAGS and not (f == "domestic" and it["group"] == "中国区")]
+    ev = pdt(it.get("eventAt"))
+    return "%d %s%s · %s%s · %s%s%s" % (
+        no, "✓" if it.get("role") == "primary" else "", fmt_time(it), outlet(it),
+        "、" + "、".join(it["also"]) if it["also"] else "",
+        "【%s】" % "、".join(flags) if flags else "", it["title"],
+        "（事件时间 %s）" % ev.astimezone(JST).strftime("%m-%d %H:%M") if ev else
+        "（HN %s 分）" % it["meta"]["points"] if it.get("meta", {}).get("points") else "")
 
 
 def ensure_inbox(d, force):
@@ -172,14 +109,30 @@ def ensure_inbox(d, force):
     return None
 
 
+def in_window(it, now, hours):
+    lo, ev = now - timedelta(hours=hours), pdt(it.get("eventAt"))
+    if ev:
+        return lo <= ev <= now + timedelta(days=7)
+    t = when(it)
+    return bool(t and t >= lo)
+
+
+def print_warnings(sources):
+    gn = [s for s in sources if s["id"].startswith("gn-")]
+    gn_bad = [s for s in gn if not s["ok"]]
+    if gn and len(gn_bad) * 2 >= len(gn):
+        print("⚠ 谷歌新闻 %d 组里有 %d 组这次没抓到（%s）：关注对象的媒体报道会明显变少，第一层对象要用搜索逐个补查。" % (
+            len(gn), len(gn_bad), gn_bad[0].get("error") or "未知"))
+    bad = [s for s in sources if (not s["ok"] or s.get("warn")) and not s["id"].startswith("gn-")]
+    if bad:
+        print("⚠ 这次没抓到的源（需要时用搜索补查）：" +
+              "；".join("%s（%s）" % (s["name"], s.get("error") or s.get("warn") or "未知") for s in bad))
+
+
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="列出收件箱候选")
     ap.add_argument("--hours", type=float, default=30)
-    ap.add_argument("--all", action="store_true")
-    ap.add_argument("--urls", action="store_true")
-    ap.add_argument("--checked", action="store_true")
-    ap.add_argument("--json", action="store_true")
-    ap.add_argument("--no-events", action="store_true")
+    ap.add_argument("--checked", action="store_true", help="只输出抓取成功的来源名")
     ap.add_argument("--dir", help="直接读这个目录里的收件箱，不现抓（测试用）")
     ap.add_argument("--fresh", action="store_true", help="不复用 30 分钟内的结果，强制重抓")
     args = ap.parse_args()
@@ -187,111 +140,53 @@ def main():
     err = None if args.dir else ensure_inbox(d, args.fresh)
     try:
         doc = json.loads((d / "items.json").read_text(encoding="utf-8"))
-        status = json.loads((d / "source-status.json").read_text(encoding="utf-8"))
+        sources = json.loads((d / "source-status.json").read_text(encoding="utf-8")).get("sources", [])
     except (OSError, json.JSONDecodeError) as e:
         print("⚠ 收件箱现抓失败（%s）。请按信源规则用搜索补全，并在最终回复里说明收件箱不可用。" % (err or e))
         return 1
     if args.checked:
-        ok = [s for s in status.get("sources", []) if s["ok"]]
+        ok = [s for s in sources if s["ok"]]
         names = [s["name"] for s in ok if not s["id"].startswith("gn-")]
-        gn = [s for s in ok if s["id"].startswith("gn-")]
-        if gn:
-            names.append("Google 新闻关键词搜索（%d 组）" % len(gn))
-        print(json.dumps(names, ensure_ascii=False))
+        gn = len(ok) - len(names)
+        print(json.dumps(names + (["Google 新闻关键词搜索（%d 组）" % gn] if gn else []), ensure_ascii=False))
         return 0
 
     now = datetime.now(UTC)
+    items = [it for it in doc.get("items", []) if in_window(it, now, args.hours)]
+    items.sort(key=lambda i: when(i) or now, reverse=True)
+    logs = [dict(i, also=[], group="") for i in items if i.get("kind") == "changelog"]
+    news = merge([i for i in items if i.get("kind") != "changelog"])
     gen = pdt(doc.get("generatedAt"))
-    lo = now - timedelta(hours=args.hours)
-    items = []
-    for it in doc.get("items", []):
-        if it.get("eventAt"):
-            ev = pdt(it["eventAt"])
-            if ev and lo <= ev <= now + timedelta(days=7):
-                items.append(it)
-            continue
-        t, _ = when(it)
-        if t and t >= lo:
-            items.append(it)
-    items.sort(key=lambda i: (when(i)[0] or lo), reverse=True)
-    if args.json:
-        print(json.dumps(items, ensure_ascii=False, indent=1))
-        return 0
+    stamp = gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?"
 
-    print("# 收件箱（东京时间 %s（JST）生成；最近 %g 小时内共 %d 条，下面按关注清单挑出相关的部分列出，实际列出的条数见末尾）" % (
-        gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?", args.hours, len(items)))
+    print("# 收件箱（东京时间 %s 生成，最近 %g 小时，共 %d 条候选，已全部列出）" % (stamp, args.hours, len(news) + len(logs)))
+    print("格式：编号、时间、来源、标题。✓ 可以当出处；没有 ✓ 的只是线索，要回到原文。同一标题的多家来源合并在一行；"
+          "同一件事常有不同标题、分在不同组，判断几家在报时请跨组合并。读原文：python3 scripts/read.py 编号 …")
     if err:
-        print("⚠ 这次现抓失败（%s），下面是 %s 的旧结果。" % (err, gen.astimezone(JST).strftime("%m-%d %H:%M") if gen else "?"))
-    gn_all = [s for s in status.get("sources", []) if s["id"].startswith("gn-")]
-    gn_bad = [s for s in gn_all if not s["ok"]]
-    if gn_all and len(gn_bad) * 2 >= len(gn_all):
-        print("⚠ 谷歌新闻 %d 组里有 %d 组这次没抓到（%s）：关注对象的媒体报道会明显变少，第一层对象要用搜索逐个补查。" % (
-            len(gn_all), len(gn_bad), gn_bad[0].get("error") or "未知"))
-    bad = [s for s in status.get("sources", []) if (not s["ok"] or s.get("warn")) and not s["id"].startswith("gn-")]
-    if bad:
-        print("⚠ 这次没抓到的源（需要时用搜索补查）：" +
-              "；".join("%s（%s）" % (s["name"], s.get("error") or s.get("warn") or "未知") for s in bad))
-    print()
+        print("⚠ 这次现抓失败（%s），下面是 %s 的旧结果。" % (err, stamp))
+    print_warnings(sources)
 
-    if not args.no_events:
-        try:
-            print_events([i for i in items if i.get("kind") != "changelog"], args)
-        except Exception as e:      # 共识打分出错不能挡住后面的清单
-            print("（共识打分失败：%s %s，请直接看下面的清单）\n" % (type(e).__name__, e))
+    urls = {}
 
-    cl = [i for i in items if i.get("kind") == "changelog"]
-    items = [i for i in items if i.get("kind") != "changelog"]      # 更新日志只在「功能更新候选」里出现一次
-    l1 = [i for i in items if i["layer"] == 1 and "domestic" not in i.get("flags", [])]
-    l2 = [i for i in items if i["layer"] == 2 and "domestic" not in i.get("flags", [])]
-    l3 = [i for i in items if i["layer"] == 3]
-    l0 = [i for i in items if i["layer"] == 0 and "domestic" not in i.get("flags", [])]
-    cn = [i for i in items if "domestic" in i.get("flags", [])]
+    def show(rows):
+        for it in rows:
+            urls[len(urls) + 1] = dict(url=it["url"], title=it["title"], primary=it.get("role") == "primary")
+            print(line(it, len(urls)))
+            if it.get("kind") == "changelog" and it.get("snippet"):
+                print("    " + it["snippet"])
 
-    print("## 功能更新候选（产品更新日志，共 %d 条。只挑用户能直接感受到的变化写进 updates）\n" % len(cl))
-    for i in cl:
-        print(line(i, args.urls))
-    if not cl:
-        print("（这段时间更新日志类来源没有新条目）")
-    print()
-
-    print("## 第一层 · 盯死的对象\n")
-    for w in LAYER1_ORDER:
-        grp = [i for i in l1 if w in i["watch"]]
-        if grp:
-            show_group(w, grp, args)
-
-    # 第二层只收多家在报的大事，这些已在「共识事件」里列出；这里只留每组最新几条，--all 看全部
-    print("## 第二层 · 雷达领域（门槛高，只收多家独立来源都在报的，先看上面的共识事件）\n")
-    used = set()
-    for w in RADAR_ORDER[1:]:
-        grp = [i for i in l2 if w in i["topics"]]
-        used.update(i["id"] for i in grp)
-        if grp:
-            show_group(w, grp, args, lead_cap=3, prim_cap=5)
-    rest = [i for i in l2 if i["id"] not in used]
-    if rest:
-        show_group("AI 全行业（全球）", rest, args, lead_cap=3, prim_cap=8)
-
-    if l3:
-        print("## 第三层 · 日程\n")
-        show_group("发射与日程", l3, args)
-
-    print("## 中国区线索（只有「质的突破」才收；教育/留学/语培三项不在此列）\n")
-    cn_show = cn if args.all else cn[:8]
-    for i in cn_show:
-        print(line(i, args.urls))
-    if len(cn) > len(cn_show):
-        print("  …另有 %d 条" % (len(cn) - len(cn_show)))
-    print()
-
-    if args.all:
-        print("## 清单外（圈外位门槛极高：全科技圈都在报才收，每天最多 1 条）\n")
-        for i in l0:
-            print(line(i, args.urls))
-    else:
-        print("（清单外另有 %d 条，--all 查看）" % len(l0))
-    print("\n---\n上面一共列出 %d 条候选（scan.candidates 从这个数起算，再加上你用搜索额外看过的条数）。"
-          "成功读取的来源名用 --checked 取。" % PRINTED[0])
+    print("\n## 功能更新候选（%d）" % len(logs))
+    show(logs)
+    for g in GROUPS:
+        rows = [i for i in news if i["group"] == g]
+        if rows:
+            print("\n## %s（%d）" % (g, len(rows)))
+            show(rows)
+    try:
+        (d / LISTING).write_text(json.dumps(urls, ensure_ascii=False), encoding="utf-8")
+    except OSError as e:
+        print("⚠ 编号没存下来（%s），read.py 只能用网址" % e)
+    print("\n---\nscan.candidates 从 %d 起算，再加上搜索额外看过的条数。" % len(urls))
     return 0
 
 

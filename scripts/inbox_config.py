@@ -274,7 +274,7 @@ SOURCES = [
 
     # ===== Google 新闻关键词搜索（共识判断 + 清单外线索；链接是跳转地址，只当线索）=====
     # 圈外位的来源：谷歌新闻科技、科学两个头条栏目。关键词搜索都是清单内的，清单外的大事只能靠这种「编辑挑的头条」发现；
-    # 它们在共识打分里只算一张编辑票（consensus.EDITOR_SOURCES），不当出处。layer=0：没命中清单就是清单外。
+    # 编辑挑选的热门条目，只当线索，不当出处。layer=0：没命中清单就是清单外。
     _gn("gn-top-tech", "Google 新闻头条：科技", "", layer=0, limit=40, topic="TECHNOLOGY"),
     _gn("gn-top-science", "Google 新闻头条：科学", "", layer=0, limit=30, topic="SCIENCE"),
     # 关键词搜索：几个对象合成一组，条目归到哪个对象由标题关键词（WATCH_RULES / TOPIC_RULES）决定

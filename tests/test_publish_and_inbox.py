@@ -211,6 +211,9 @@ class InboxViewTests(unittest.TestCase):
         (inbox / "items.json").write_text(json.dumps({"generatedAt": now, "items": [
             {**base, "id": "news", "title": "xAI updates Grok"},
             {**base, "id": "cl", "title": "Changelog entry", "kind": "changelog"},
+            {**base, "id": "gn", "title": "xAI updates Grok - Example Times", "source": "gn-x", "sourceName": "Google 新闻",
+             "origin": "Example Times", "role": "lead", "url": "https://news.google.com/x"},
+            {**base, "id": "out", "title": "Clean room finds a new particle", "layer": 0, "watch": []},
         ]}), encoding="utf-8")
         (inbox / "source-status.json").write_text(json.dumps({"sources": [
             {"id": "lab", "name": "实验室", "ok": True},
@@ -225,7 +228,11 @@ class InboxViewTests(unittest.TestCase):
         with patch.object(sys, "argv", args), redirect_stdout(out):
             self.assertEqual(inbox_view.main(), 0)
         text = out.getvalue()
-        self.assertIn("xAI updates Grok", text)
+        self.assertEqual(text.count("xAI updates Grok"), 1)          # 同一标题合并，保留能当出处的那条
+        self.assertIn("实验室、Example Times · xAI updates Grok", text)
+        self.assertIn("## 清单外（1）", text)
+        listing = json.loads((inbox / inbox_view.LISTING).read_text(encoding="utf-8"))
+        self.assertEqual([r["url"] for r in listing.values()], ["https://example.org/a"] * 3)
         self.assertIn("功能更新候选", text)
         self.assertIn("示例失败来源（HTTP 503）", text)
 
