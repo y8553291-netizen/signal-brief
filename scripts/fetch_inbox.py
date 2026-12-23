@@ -479,6 +479,24 @@ def fetch_page_links(src, ctx):
     return dict(entries=entries, fetched=len(links), http=status)
 
 
+def fetch_list_blocks(src, ctx):
+    """标题、日期和「read more」链接分开写的新闻列表页：用 item_re 逐条取，不用打开文章页。"""
+    status, data, ctype, final = http_get(src["url"], accept="text/html,*/*")
+    found = list(re.finditer(src["item_re"], decode_html(data, ctype), re.S))
+    if not found:
+        raise FetchError("没有解析到新闻条目，页面格式可能变了")
+    entries = []
+    for m in found:
+        d, _ = find_date(strip_html(m.group("date")))
+        title = strip_html(m.group("title"))
+        if not d or not title:
+            continue
+        url = urllib.parse.urljoin(final, htmlmod.unescape(m.group("url")))
+        entries.append(dict(title=title, url=url, published=day_end(d, ctx["now"]), snippet="", origin="", guid=url,
+                            dateOnly=True))
+    return dict(entries=entries, fetched=len(found), http=status)
+
+
 def fetch_release_notes(src, ctx):
     status, data, ctype, final = http_get(src["url"], accept="text/html,*/*")
     entries = []
@@ -730,7 +748,8 @@ def fetch_follow_builders(src, ctx):
 
 
 FETCHERS = {
-    "rss": fetch_rss, "gnews": fetch_gnews, "page_links": fetch_page_links, "release_notes": fetch_release_notes,
+    "rss": fetch_rss, "gnews": fetch_gnews, "page_links": fetch_page_links,
+    "list_blocks": fetch_list_blocks, "release_notes": fetch_release_notes,
     "changelog_update": fetch_changelog_update, "changelog_chatgpt": fetch_changelog_chatgpt,
     "changelog_codex": fetch_changelog_codex, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "launch_library": fetch_launch_library,
     "spacex_updates": fetch_spacex_updates, "ai_news_radar": fetch_ai_news_radar, "follow_builders": fetch_follow_builders,
