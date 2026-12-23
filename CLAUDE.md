@@ -13,7 +13,7 @@ Signal 是中文 AI 与前沿科技简报。维护前阅读 [README](README.md)�
 - `updates` 使用主栏「今日必看」下方的无强调色白卡。按 Claude（含 Claude Code）和 ChatGPT（含 Codex）分组，组和组内条目都按最新日期优先。子产品名用灰色小字，同组连续同一天只显示一次日期，比刊期早三天及以上的条目置灰。每行点开第一个官方来源。空列表隐藏整卡。收什么见 watchlist.md「功能更新」。
 - 新模型卡放在东京时间（JST）发布日的顶部，排在专题之前；专题挂在活动日顶部。出卡和写专题的门槛见 models.md、specials.md。
 
-分类与色值只在 `scripts/add_issue.py` 的 `CAT_STYLE` 里改。重建时写进 `data/index.json` 和 `data/latest.json`，网页和两端小组件读取后覆盖各自内置的默认值（内置值只作离线兜底）。
+分类与色值只在 `scripts/add_issue.py` 的 `CAT_STYLE` 里改。重建时写进 `data/index.json` 和 `data/latest.json`，网页和两端小组件读取后覆盖各自内置的默认值（内置值只作离线兜底）。放白字的色块在深浅色模式都用「浅色」那列，「深色」那列只给深色模式的圆点和文字。
 
 | 分类 | 标签 | 浅色 | 深色 |
 |---|---|---|---|

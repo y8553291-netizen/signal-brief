@@ -20,6 +20,8 @@
 :root{
   --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --link:#0066cc; --faint:#aeaeb2;
   --k-model:#0071e3; --k-policy:#8944ab; --k-product:#1a8a4a; --k-biz:#d45a00; --k-china:#d70015; --k-research:#00809a;
+  /* 上面放白字的底色：深浅色模式都用这组深色，亮色只给小圆点和文字 */
+  --p-model:#0071e3; --p-policy:#8944ab; --p-product:#1a8a4a; --p-biz:#d45a00; --p-china:#d70015; --p-research:#00809a;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --t-cap:12px; --t-foot:14px; --t-body:16px; --t-h3:18px; --t-h2:22px; --t-h1:28px; --t-xl:40px;
@@ -84,7 +86,7 @@ p,li,.t,.up-t,.arch .h{text-wrap:pretty}
 
 .grid{display:grid;grid-template-columns:1fr;gap:var(--s3)}
 .card{background:var(--card);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.panel{position:relative;aspect-ratio:16/5;background:var(--k);color:#fff;display:flex;align-items:flex-end;padding:var(--s4) var(--s5);overflow:hidden}
+.panel{position:relative;aspect-ratio:16/5;background:var(--p);color:#fff;display:flex;align-items:flex-end;padding:var(--s4) var(--s5);overflow:hidden}
 .panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,transparent 40%,rgba(0,0,0,.18))}
 .panel span{position:relative;font:700 var(--t-xl)/1 var(--display);letter-spacing:.02em}
 .card .body{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
@@ -177,7 +179,7 @@ a.up-row:hover .up-t{color:var(--link)}
   .cols .scan,.cols .arch{order:0}
 }
 /* 发布会专题：当天页面最上方一张横幅，点开是完整总结 */
-.sp-card{position:relative;display:flex;flex-direction:column;gap:var(--s3);width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--r-l);padding:var(--s6);color:#fff;background:var(--k);overflow:hidden;font:inherit}
+.sp-card{position:relative;display:flex;flex-direction:column;gap:var(--s3);width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--r-l);padding:var(--s6);color:#fff;background:var(--p);overflow:hidden;font:inherit}
 .sp-card::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.3),transparent 55%),linear-gradient(160deg,transparent 30%,rgba(0,0,0,.28))}
 .sp-card > *{position:relative}
 .sp-eyebrow{display:flex;align-items:center;gap:var(--s2);font:600 var(--t-cap)/1 var(--sans);opacity:.9}
@@ -189,12 +191,12 @@ a.up-row:hover .up-t{color:var(--link)}
 .sp-back{align-self:flex-start;border:0;background:none;cursor:pointer;color:var(--link);font:400 var(--t-foot)/1 var(--sans);padding:0}
 .sp-head{display:flex;flex-direction:column;gap:var(--s3)}
 .sp-head .sp-eyebrow{color:var(--k);opacity:1}
-.sp-head .sp-eyebrow b{background:var(--k);color:#fff}
+.sp-head .sp-eyebrow b{background:var(--p);color:#fff}
 .sp-head h2{margin:0;font:700 var(--t-xl)/var(--lh-tight) var(--display);text-wrap:balance}
 .sp-head .lede{margin:0;font-size:var(--t-h3);line-height:var(--lh-body);max-width:40em}
 .sp-list{display:flex;flex-direction:column;gap:var(--s3);margin:0;padding:0;list-style:none;counter-reset:hl}
 .sp-list li{background:var(--card);border-radius:var(--r-m);padding:var(--s5) var(--s5) var(--s5) 60px;position:relative;counter-increment:hl}
-.sp-list li::before{content:counter(hl);position:absolute;left:var(--s5);top:var(--s5);width:24px;height:24px;border-radius:50%;corner-shape:round;background:var(--k);color:#fff;display:grid;place-items:center;font:700 var(--t-cap)/1 var(--sans);font-variant-numeric:tabular-nums}
+.sp-list li::before{content:counter(hl);position:absolute;left:var(--s5);top:var(--s5);width:24px;height:24px;border-radius:50%;corner-shape:round;background:var(--p);color:#fff;display:grid;place-items:center;font:700 var(--t-cap)/1 var(--sans);font-variant-numeric:tabular-nums}
 .sp-list h4{margin:0 0 var(--s2);font:600 var(--t-h3)/var(--lh-title) var(--display)}
 .sp-list p{margin:0;color:var(--sub)}
 .sp-box{background:var(--card);border-radius:var(--r-m);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
@@ -208,7 +210,7 @@ a.up-row:hover .up-t{color:var(--link)}
 :root{--md-bg:#1d1d1f;--md-sub:#a1a1a6;--md-rule:rgba(255,255,255,.18);--md-old:#d2d2d7}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--md-bg:#2c2c2e;--md-old:#48484a}}
 :root[data-theme="dark"]{--md-bg:#2c2c2e;--md-old:#48484a}
-.md{display:flex;flex-direction:column;gap:var(--s3);--md-acc:var(--k-model);--md-card:var(--md-bg);--md-ink:#fff;--md-sub2:var(--md-sub);--md-rule2:var(--md-rule);--md-badge:var(--k-model)}
+.md{display:flex;flex-direction:column;gap:var(--s3);--md-acc:var(--k-model);--md-card:var(--md-bg);--md-ink:#fff;--md-sub2:var(--md-sub);--md-rule2:var(--md-rule);--md-badge:var(--p-model)}
 /* 有品牌色时：主卡用这家的主题色，新一代的柱子和点也用它（深色模式下太暗或太亮的颜色自动换成能看清的） */
 .md.brand{--md-acc:var(--md-acc-l);--md-card:var(--md-card-l)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .md.brand{--md-acc:var(--md-acc-d);--md-card:var(--md-card-d)}}
@@ -282,7 +284,7 @@ let dates=[],dateInfo={},selDate=Q.get("d"),selSpecial=Q.get("s"),selModel=Q.get
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-const kv=c=>`--k:var(${(CATS[c]||CATS.model)[2]})`;
+const kv=c=>{const k=(CATS[c]||CATS.model)[2];return `--k:var(${k});--p:var(${k.replace("--k-","--p-")})`};
 function dateCN(d){
   const [,month,day]=d.split("-").map(Number);
   const weekday=weekdayFormatter.format(new Date(d+"T00:00:00+09:00"));
@@ -480,10 +482,10 @@ document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))re
 // 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值
 function applyCats(cats){
   if(!cats)return;
-  const v=i=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[i]}`).join(";");
+  const v=(i,p="k")=>Object.entries(cats).map(([k,c])=>`--${p}-${k}:${c[i]}`).join(";");
   let el=document.getElementById("cat-colors");
   if(!el){el=document.createElement("style");el.id="cat-colors";document.head.appendChild(el)}
-  el.textContent=`:root{${v(0)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${v(1)}}}:root[data-theme="dark"]{${v(1)}}`;
+  el.textContent=`:root{${v(0)};${v(0,"p")}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${v(1)}}}:root[data-theme="dark"]{${v(1)}}`;
   for(const [k,c] of Object.entries(cats))if(CATS[k])CATS[k][0]=c[2];
 }
 async function load(){

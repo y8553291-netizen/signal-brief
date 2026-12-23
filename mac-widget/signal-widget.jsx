@@ -209,7 +209,7 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[浅色, 深色, 色块大字]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色（色块在深浅色模式都用它）, 深色模式的圆点颜色, 色块大字]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
   model: ["#0071e3", "#2997ff", "模型"],
   policy: ["#8944ab", "#bf5af2", "政策"],
@@ -258,9 +258,8 @@ const CSS = `
 @media (prefers-color-scheme: dark) {
   .dan { --bg:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --shadow:rgba(0,0,0,.35); }
   .dan .k-light { display: none; }
-  .dan .dan-pan.k-dark { display: flex; }
   .dan .dan-dot.k-dark { display: block; } }
-.dan-pan { position: relative; height: 100px; padding: 12px 16px; display: flex; flex-direction: column;
+.dan-pan { flex: none; position: relative; height: 100px; padding: 12px 16px; display: flex; flex-direction: column;
   justify-content: space-between; color: #fff; overflow: hidden; }
 .dan-pan::before { content: ""; position: absolute; inset: 0;
   background: radial-gradient(120% 90% at 90% 0%, rgba(255,255,255,.3), transparent 60%),
@@ -282,7 +281,7 @@ const CSS = `
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 分类色随深浅色切换：两份颜色都画出来，用 CSS 显示其中一份
+// 圆点颜色随深浅色切换：两份都画出来，用 CSS 显示其中一份。色块上是白字，深浅色都用较深的那份
 const Dot = ({ c }) => (
   <span style={{ position: "relative", width: 6, height: 6, flex: "none" }}>
     <span className="dan-dot k-light" style={{ position: "absolute", inset: 0, background: cat(c)[0] }} />
@@ -290,16 +289,8 @@ const Dot = ({ c }) => (
   </span>
 );
 const Panel = ({ c, children }) => (
-  <div style={{ position: "relative", flex: "none" }}>
-    {[0, 1].map((i) => (
-      <div
-        key={i}
-        className={"dan-pan " + (i === 0 ? "k-light" : "k-dark")}
-        style={{ background: cat(c)[i] }}
-      >
-        {children}
-      </div>
-    ))}
+  <div className="dan-pan" style={{ background: cat(c)[0] }}>
+    {children}
   </div>
 );
 
