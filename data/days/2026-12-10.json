@@ -35,7 +35,7 @@
      "tier": "must",
      "score": 8,
      "title": "新进展：英伟达补交季报，披露多部门调查",
-     "body": "英伟达12月9日补交延期的10-Q季报，称财报无需重述，但披露SEC、司法部、商务部和多个州正就Megaspeed、出口管制及黄仁勋私人关系等事项调查。同日文件显示，复职的黄仁勋底薪降至1美元直至2028财年，并放弃约1.89亿美元未归属股票。",
+     "body": "英伟达12月9日补交延期的10-Q季报，称内控缺陷没有造成此前财报出错，但披露SEC、司法部、商务部和多个州正就Megaspeed、出口管制及黄仁勋私人关系等事项调查。同日文件显示，复职的黄仁勋底薪降至1美元直至2028财年，并放弃约1.89亿美元未归属股票。",
      "sources": [
       {
        "name": "CNBC",
@@ -52,6 +52,10 @@
       {
        "name": "Wired",
        "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal"
+      },
+      {
+       "name": "Reuters（Zawya转载）",
+       "url": "https://www.zawya.com/en/special-coverage/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes-2900937"
       }
      ]
     },
@@ -162,8 +166,19 @@
    ],
    "updates": [
     {
+     "product": "ChatGPT",
+     "text": "可连接Labcorp和Quest的化验结果看变化，并帮找可预约的门诊和化验，美国免费、Go、Plus、Pro可用。",
+     "date": "2026-12-09",
+     "sources": [
+      {
+       "name": "ChatGPT 发布说明",
+       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      }
+     ]
+    },
+    {
      "product": "Claude",
-     "text": "网页与桌面端上线 Explore 测试版，可浏览和复用同事公开的作品，欧盟和英国暂不可用。",
+     "text": "网页与桌面端上线Explore测试版，可找到同事分享的作品并在此基础上改，限符合条件的Team和Enterprise。",
      "date": "2026-12-09",
      "sources": [
       {
@@ -174,7 +189,7 @@
     },
     {
      "product": "Claude",
-     "text": "11月9日前添加的Microsoft 365连接器，写入功能12月9日起逐步默认开启，每次执行前询问。",
+     "text": "Team和Enterprise在11月9日前添加的Microsoft 365连接器，写入功能逐步默认开启，每次先询问。",
      "date": "2026-12-09",
      "sources": [
       {

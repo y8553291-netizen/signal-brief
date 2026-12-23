@@ -70,7 +70,7 @@
    "tier": "must",
    "score": 7,
    "title": "英国高校国际新生降12%，授课型硕士跌17.5%",
-   "body": "英国国际招生协会BUILA 12月10日调查显示，87所大学2026/27学年国际新生平均减少12%，罗素集团降4.5%、其他高校降22%；授课型硕士跌17.5%，中国生源降9%、印度降18%。主因是签证拒签率考核收紧，高校收缩招生，降幅已超政府预估。",
+   "body": "英国国际招生协会BUILA 12月初公布的调查显示，87所大学2026/27学年国际新生平均减少12%，罗素集团降4.5%、其他高校降22%；授课型硕士跌17.5%，中国生源降9%、印度降18%。主因是签证拒签率考核收紧，高校收缩招生，降幅已超政府预估。",
    "sources": [
     {
      "name": "ICEF Monitor",
@@ -126,11 +126,15 @@
    "tier": "brief",
    "score": 6,
    "title": "英中签署五年教育合作框架",
-   "body": "英国教育大臣鲍威尔与中国教育部长怀进鹏在北京签署教育合作框架，覆盖中小学、职业教育、高等教育与跨国办学、语言学习和数字及AI教育，由联合委员会跟进。目前约15万中国学生在英国大学就读。",
+   "body": "英国教育大臣鲍威尔11月底与中国教育部长怀进鹏在北京签署教育合作框架，覆盖中小学、职业教育、高等教育与跨国办学、语言学习和数字及AI教育，由联合委员会跟进。目前约15万中国学生在英国大学就读。",
    "sources": [
     {
      "name": "The PIE News",
      "url": "https://thepienews.com/uk-and-china-sign-five-year-education-pact-as-powell-heads-to-beijing"
+    },
+    {
+     "name": "英国政府（GOV.UK）",
+     "url": "https://www.gov.uk/government/news/uk-and-china-agree-new-5-year-education-partnership"
     }
    ]
   },
@@ -179,6 +183,17 @@
   "参议员华纳要求黄仁勋 1 月再赴国会作证；Nscale 计划明年一季度完成 Monarch 园区新融资"
  ],
  "updates": [
+  {
+   "product": "ChatGPT",
+   "text": "可把ChatGPT生成的图片做成实物礼品下单，由Fourthwall印制配送，仅限美国。",
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+   ]
+  },
   {
    "product": "Claude Code",
    "text": "被安全机制判为密码分析的消息会自动换用上一代模型：Fable 5.2 换 5.1，Opus 5.5 换 Opus 5。",

@@ -86,7 +86,7 @@
    "cat": "policy",
    "tier": "brief",
    "score": 6,
-   "title": "英国国际学生降4%，授课型硕士新生跌一成",
+   "title": "英国国际学生降4%，研究生新生跌一成",
    "body": "英国高等教育统计局数据显示，2025/26学年国际学生共65.9万、同比降4%，研究生新生降10%，授课型硕士连续三年下滑，来自中国、印度的人数减少。议会教育委员会主席同日致信内政大臣，批评签证以「牵强理由」拒签，要求1月4日前答复。",
    "sources": [
     {
@@ -170,6 +170,28 @@
   }
  ],
  "updates": [
+  {
+   "product": "ChatGPT",
+   "text": "dot专属邮箱扩展到Plus；Plus、Pro和Business还可让dot代你给别人发邮件。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+   ]
+  },
+  {
+   "product": "ChatGPT",
+   "text": "朗读功能换用改进后的新声音，1月5日前可在网页端设置里切回旧版。",
+   "date": "2026-12-15",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+   ]
+  },
   {
    "product": "Claude Code",
    "text": "网页和桌面端可与Claude语音对话，Pro、Max、Ultra和Team方案测试中。",

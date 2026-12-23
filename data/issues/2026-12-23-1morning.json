@@ -168,6 +168,17 @@
    ]
   },
   {
+   "product": "ChatGPT",
+   "text": "经在场者同意，dot可跟听并转写会议，会后给出纪要和待办，macOS桌面端的Business和Enterprise可用。",
+   "date": "2026-12-22",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+   ]
+  },
+  {
    "product": "Claude",
    "text": "一个项目可以给你的其他项目发消息，首次会先征求同意，Pro、Max、Ultra测试中。",
    "date": "2026-12-22",
