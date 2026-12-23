@@ -466,6 +466,8 @@ def fetch_page_links(src, ctx):
                     title = meta["title"]
                 if meta["published"]:
                     pub = meta["published"]
+                    if (pub.hour, pub.minute, pub.second) == (0, 0, 0):
+                        pub = day_end(pub.date(), now)      # 只写了日期：按当天结束算，否则会被窗口提前切掉
             except FetchError:
                 pass
         if not (pub and pub >= lo):
@@ -572,45 +574,29 @@ def fetch_changelog_update(src, ctx):
     return dict(entries=entries, fetched=len(blocks), http=status)
 
 
-def fetch_changelog_api(src, ctx):
-    """OpenAI API 更新日志的 Markdown 版：「## October, 2026」→「### Oct 16」→ 标签行 + 正文。"""
-    status, data, ctype, final = http_get(src["url"], accept="text/markdown,text/plain,*/*", timeout=60)
-    year, cur, entries, seen = None, None, [], {}
-    blocks = []
-    for ln in data.decode("utf-8", errors="replace").splitlines():
-        m = re.match(r"^## ([A-Z][a-z]+),? (\d{4})\s*$", ln)
-        if m:
-            year = int(m.group(2))
-            continue
-        m = re.match(r"^### ([A-Z][a-z]{2,8})\.? (\d{1,2})\s*$", ln)
-        if m and year:
-            mon = MONTHS.get(m.group(1)[:3].lower())
-            try:
-                cur = dict(date=date(year, mon, int(m.group(2))), lines=[])
-            except (ValueError, TypeError):
-                cur = None
-            if cur:
-                blocks.append(cur)
-            continue
-        if cur is not None and ln.strip():
-            cur["lines"].append(ln.strip())
-    for b in blocks[:src.get("take", 15)]:
-        lines = b["lines"]
-        # 第一行是标签行，如「Feature · API: v1/...」，也可能只有一个词「Update」
-        tags = lines[0] if lines and re.match(r"^(?:Feature|Update|Deprecation|Fix|Launch|Release)(?:\s*·.*)?$", lines[0]) else ""
-        paras = [md_plain(x) for x in (lines[1:] if tags else lines) if not x.startswith("```")]
-        if not paras:
-            continue
-        first = re.split(r"(?<=[.!?])\s", paras[0], maxsplit=1)[0]
-        title = clip(first.rstrip("."), 110)
-        n = seen.get((b["date"], title), 0)
-        seen[(b["date"], title)] = n + 1
-        entries.append(dict(title="OpenAI API：" + title, url=src["link"], published=day_end(b["date"], ctx["now"]),
-                            snippet=" ｜ ".join([md_plain(tags)] * bool(tags) + [clip(x, 110) for x in paras[1:3]]),
-                            origin="", guid="%s|%s|%s|%d" % (src["id"], b["date"], title, n), dateOnly=True))
-    if not blocks:
+def fetch_changelog_chatgpt(src, ctx):
+    """ChatGPT 发布说明（help.openai.com）：<h1>日期</h1> 下面每个 <h2> 是一条更新，后面几段 <p> 是说明。
+    适用的订阅和地区通常写在最后一段，所以摘要取首段和末段。"""
+    status, data, ctype, final = http_get(src["url"], accept="text/html,*/*", timeout=60)
+    entries, day, cur = [], None, None
+    for tag, body in re.findall(r"(?is)<(h1|h2|p|li)\b[^>]*>(.*?)</\1>", decode_html(data, ctype)):
+        text = strip_html(body)
+        if tag.lower() == "h1":
+            day, cur = find_date(text)[0], None
+        elif tag.lower() == "h2" and day and text:
+            cur = dict(day=day, title=text, paras=[])
+            entries.append(cur)
+        elif cur and text:
+            cur["paras"].append(text)
+    if not entries:
         raise FetchError("没有解析到更新条目，页面格式可能变了")
-    return dict(entries=entries, fetched=len(blocks), http=status)
+    out = []
+    for e in entries[: src.get("limit", 20)]:
+        ps = e["paras"]
+        snippet = " … ".join([clip(ps[0], 170)] + ([clip(ps[-1], 180)] if len(ps) > 1 else [])) if ps else ""
+        out.append(dict(title="ChatGPT：" + e["title"], url=src["url"], published=day_end(e["day"], ctx["now"]),
+                        snippet=snippet, origin="", guid="%s|%s" % (e["day"], e["title"]), dateOnly=True))
+    return dict(entries=out, fetched=len(entries), http=status)
 
 
 def fetch_changelog_codex(src, ctx):
@@ -745,7 +731,7 @@ def fetch_follow_builders(src, ctx):
 
 FETCHERS = {
     "rss": fetch_rss, "gnews": fetch_gnews, "page_links": fetch_page_links, "release_notes": fetch_release_notes,
-    "changelog_update": fetch_changelog_update, "changelog_api": fetch_changelog_api,
+    "changelog_update": fetch_changelog_update, "changelog_chatgpt": fetch_changelog_chatgpt,
     "changelog_codex": fetch_changelog_codex, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "launch_library": fetch_launch_library,
     "spacex_updates": fetch_spacex_updates, "ai_news_radar": fetch_ai_news_radar, "follow_builders": fetch_follow_builders,
 }
@@ -815,7 +801,7 @@ def build_item(src, e, now):
     url = norm_url(e["url"], keep_fragment=src["type"] in ("spacex_updates", "changelog_codex"))
     title = " ".join(e["title"].split())
     key = e.get("guid") if src["type"] in ("launch_library", "release_notes", "hn", "hf_papers",
-                                           "changelog_update", "changelog_api", "changelog_codex") else url
+                                           "changelog_update", "changelog_chatgpt", "changelog_codex") else url
     iid = item_id(src["id"], key or url)
     snippet = clip(e.get("snippet", ""), 360 if src.get("kind") == "changelog" else 160)
     watch, topics, layer, flags = tag_item(src, title, snippet, e.get("region"))

@@ -15,23 +15,23 @@
    "sources": [
     {
      "name": "OpenAI 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsp6VBO7jblpUON29mmtWZX1Ql5Bp_ogi_bn8935xpeoE4qbUjcpHr1R40duS2GaD1_OHPDd459Urq4cCydAenZydDRjxnVS3y5WcNUXJZGglnDcmtjFGgj_H1ZN8QQe4zEBiWbpNh53wgHemU9IiWoX9FHfbbmW5Uuhyy"
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
     },
     {
      "name": "Anthropic 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE87VnXqLGvsUAfrBLuoHi5SpcFGHIyjrCrYCJtPqC7D27yAmxBpRiN5V2lhn24_5EjK1QPeC0zHQwPJ3q_vdy5IZKOe3UnRiSHyIIRawaZ_YH1AcEVpARlATZjK29X6teyTM2AMAjnJVVhmJEgJjcQ"
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
     },
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzO5S-pefgFyRWXcI_EWA8qwMyjeCSZgCEsMoVtQy1F4AWtF1s0rGMiWMTySXe4M3ZEPmV4V2as7spUGA7w79yMGiZvjRgzckn2Oq6PyhLeJx84IxdhD3ABe2DyBLrSLWjAt19QJnEeAktzJaNXh8YOzAW6V00oj3TA-kqR9w5_BtdmOJw4dYRlwxAKDC6-YIQioyMo4MBFuk6GNHShVveISEHc5917c494xHNrdOaGQ=="
+     "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
     },
     {
      "name": "AP News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaR7nJz8C41o4OU_DOGkR1UQrbXSR1qbS97Efy6QTrEc9-1Pm_2zyu5bW19EUVlksXG4JRaxmwHguxwRw0arHZvVSvwIrdsUdxpai01vsqSF9MxqG96_nSj8uv8w0ns6Yef74tOtZYjLOhdkGlQZvzCthiCIXjbVyVSNhXRTJRhQ1lQcnWsrLugaEPbVzY2IdiVtK34CmWKHOC7_GvPPvZNpVrE3UatFapofowRCGi4Qo="
+     "url": "https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592"
     },
     {
      "name": "The Block",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHY6TQvonFQzbhP1bneAnkNh3MyEl0EQvCWeBj0ToHQtjCPL-zGrFEy3CWloivzFNUH-WI4WJlLvAfvqk3jNFVWY90KhffCqD9Me-n5fYZ0P-zJc5iEjYBO7cWdd-7_k3w3-aMajTHdEHRilD5DV__ZqM0rPg4yIvEIvrtGWo63-oKxIeuxrv40Rnt_bYV34-wKneH3Sm3NPUtvPbLLQI98i_4ZNT6q1-YKdX6TMK8poHGfJWLcQ3BKWCt0C6kIykg6P0lPjhHTLWEuMRK2jn2lOqMbjrSaPkbONLs="
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786"
     }
    ]
   },
@@ -44,15 +44,15 @@
    "sources": [
     {
      "name": "英国下议院商业、创新、科学与贸易委员会",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoi9sG951yDy-hFY9c2At-vl3tTVP2Om2rHe3-o6L2WrN4F2jNdmyPdNsAgcUjY26qQ1iTTQxHtJyI0npWoAMfGarc_cnUVFlrxraieLgpjwgABdnyIzA82WL5YYSHwzr3e8s3PsICLo-IlIwI27HRKoA6FhaV"
+     "url": "https://committees.parliament.uk/publications/56191/standard/pdf/"
     },
     {
      "name": "英国议会官网（Anthropic 复函）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGM20oxtKfuTPoETMD4invhuj-BlNVwFRgBuycXQ-EsppYybOdLp1u5XxF6VmCmVISgdrIWog5czudR0C0nJxVauqcbg6qoRrUIF5iA39NXlbO1hDYJcmgHYV7Y9VBvkLOXWLYFBQWeBU6TwDVpMHgHQzBvIock"
+     "url": "https://committees.parliament.uk/publications/56190/standard/pdf/"
     },
     {
      "name": "The Decoder",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJE2mxe91sGE9RdAEnXSyGlj8a__Biti1Rn-Lr213_FwIEgpT9-nD-Hs8Tcj9LDZp_e499LNfT845IbSsB4ieZ5BGgEZnAS3AQP8hA_1GmsWWO_UXWevE-Fozi5HW_97d6UszR6uXDXo8_O0IUG0fCzxinjV730dPLGGSnA6c74XS2zWNVlqQQ7sVBfzRmrYq12xknKXZGKSTlmw=="
+     "url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"
     }
    ]
   },
@@ -65,19 +65,19 @@
    "sources": [
     {
      "name": "Reuters（Investing.com 转载）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGlTnHZpRlF40Cawffqg4gy9Mh06OX-IFWFbJAN8RSt8RNpJEV0D-5RpUfQwrd-kglBOuRLRezQpRSz3cINdSWZNp1ZfchnPR7_PCu1_K-4t7vTVchyrMU0KbjT2a5MODSKiYqgGwf7FbZbJeWmNZRLhKdRQ0ZFXj8EIRMjsHv37P6ansU2sh8AW-qWeBzv4HVauBnDrqgaziclRVCwhj9D9Gx_yMbp50mUME9CgU8UNo8b7R3x"
+     "url": "https://www.investing.com/news/stock-market-news/us-lawmakers-release-transcript-of-nvidia-ceo-huangs-tuesday-testimony-5068359"
     },
     {
      "name": "Business Insider",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxSlj13jKMxEOD7R-9z-ok4VbNGKdOxUPshhEfkf95G8FxVyG8lFyy2LLjZUDZnKX6KitC-g7RAVMZq0GJ33zTOH0qFAiRh0Lq-5SqOXQamr1KK0XvDcwphVB8Xxow1gUQ4Vsixn2E_3bDAM9UpOQ0OcThBpLO694GOISohho8LHDn6OztDze0eYz7CFA="
+     "url": "https://www.businessinsider.com/jensen-huang-full-transcript-congress-testimony-2026-12"
     },
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbyt32YTZV1td1FlizClUUd0zEssok7CJj802lEdo5K3Z6x2rZhNJGWdP_TPCtAmBEnZ17jXOLcPXydnQCOSBWT15CCfvn3-6R5DaJaqixHAU7m3m-vzPJcR7Aq3-EaB_04-7iqINmrhMBdi19s0zdmzFOECPzVbcogD25DFV_QpjxaSP56zRiOKDw0LpkP3jdLvQWuA=="
+     "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall?utm_medium=App&utm_source=Newswav"
     },
     {
      "name": "TNW（引述 CNBC）",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHw4WB4cs_cjhSK_PBoAUuCa7xboRzr_nJomZHMNi2sFiGfBWTWlzxCDohL7A3mMXsPX8ae-LxQfB5UlAzMngS3sus16RgSkZALieRqUnw5qaBTGtfdVnaYGchFrqCA3mSbayrYqJQsZHRuyupGQrpzJfkn-DRDbTDLZLZXGOHvqaiA7ouujl4="
+     "url": "https://thenextweb.com/news/jensen-huang-transcript-house-138-times-do-not-recall"
     }
    ]
   },
@@ -90,19 +90,19 @@
    "sources": [
     {
      "name": "YouTube 官方博客",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0-5MoipK0H2WceBobjYTXRQVzGaVCg6Oa72c_xknmjDuo_xhGjE2LNAwGKhWlaZKmtBxb--ueo0AxDEwa2F63rYcdyvCtOClLUzGvl37upPl64CFAK0BJdVCexA1u7a9YEBdjb4WBOwD5gR9cAb4zw1Dzytma2LCk6m13bITf"
+     "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
     },
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvCG-hhNFfqk2lVd72gtJzfBsrWVfBTDFs9GKmWdT7mu6NQ127TbtfU_JFWw6wr5zhvPAntZ0uVOGyYWTU1phWUEU3FlupGpd4NaAqSS9a953cUs5IcxrQzc_CAKMRoWCksI8eJZJfGGMO-6H7bt53JNnHFAMc8e-10BtmF6iQw2oe65hR2VhOCRzO5zyNtpND6J6_t7EdCQZ-86Fx2w=="
+     "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
     },
     {
      "name": "Axios",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-R_KZ3t0AOP8bzWhrdnAskwrIIaDbSZRXn8zfX1Ae-a0HFcPsnv3xUd2uDbvEqSZ10yNLC9S2bq-klLEiF1iBIfNhGBlZgHXREVSudC2tho5OW1DkTCA9IWf4e2lFNvZ2c_-MxnR8WS2_OTE03roGN2Gtr9NFrJTYcA=="
+     "url": "https://www.axios.com/2026/12/04/youtube-ai-music-artist-protections"
     },
     {
      "name": "Music Business Worldwide",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFruM17t-9aDxIZ-NRggm5Qoq3kibZrJJPQrq00ml9v2s_tropEdqdJWIKyNC3DXmxXRRyoDnkUqC8yNIWAflZ-SVB74y6ia_TS5_a2LclwQI4ehKvfpEAzsZ6b4n8TblHDMtWNpeT49XTbxZcPcjaL4r6npe4i3D7VwsAJnemRIzUUVeAHkW0rJKqaY_uxD5_pp0oY7XG0rYBF6ESmvgg4aYOVz7inUgQFDNYnNGsR0kFTkBlqozjBWYGYuuleLIRUdjWitxOMmqthp--u3MyxDTos4SvUg6BBezBYChUY9SG8Btig6E5iOOuXDDzv"
+     "url": "https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/"
     }
    ]
   },
@@ -115,15 +115,15 @@
    "sources": [
     {
      "name": "alphaXiv",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqPo0dvKgbLGIVV0FbU67QQQkVOzgPsuJUAqCOX35R6zTM79MG1Q1OJ7Eigz_PUJbbiNWI44r_FGZl0b61Cletll-GhqjxT8hp-IICFOs9Kefic196SnovN4pgWYm6RWfdQ1lagdzCJTO42hvViQtRRtwvwBQlzNMjMFblRg=="
+     "url": "https://www.alphaxiv.org/abs/2612.exotic-four-spheres-khovanov-homology"
     },
     {
      "name": "Unite.AI",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdoDI1b3DmrfIIGgrRRVDpkdKxxM_5UoMfN-8fugc-HJf-ZRxJSzw9Lvu4ttqL_YDQkzFvOiqgQC4zxjih95HJyJGZfYNYfETo0x2y6BaoV2o203I-7tBwhdy4vNQ7sPxsIIAuu0TQSS6mWcyzCXDoG7WCO9Ry97F7vxxowOfY6a3QVCzmW9g9TQej3_plu1zN"
+     "url": "https://www.unite.ai/openai-reports-six-manuscripts-disprove-4d-smooth-poincare-conjecture/"
     },
     {
      "name": "Zeniteq",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLYYo8q-gU13ti7DMp7ibCWna6RxWmL2iVJHQczyvVi12_S5C-HSVSkkE0OpRqOW9T74fgSEAzXfF1qLjgZ-1GQgsj8HDLSmx-QZWdRFBd2cxNT6PX-ekwFYl7CDYQICxFXQVFxdmffjkHHUc7SKwI91bd0LTe_177c0ibVKpUK3xaa4Ngt-hlwJaKcg=="
+     "url": "https://www.zeniteq.com/news/openai-claims-a-breakthrough-in-smooth-4d-poincare-4fku0w"
     }
    ]
   },
@@ -136,15 +136,15 @@
    "sources": [
     {
      "name": "Pipedream 官方状态页",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMx2K4XG1l1qVAz7yObTC9aBg3oIqUOBbgOzATUrmd16QOX4TlceO4VeH2b-j_BESnvIMBJezcVzCqhvNqLGbefrvJ3iqg5K_PBjXUu6l2kWLoCA=="
+     "url": "https://status.pipedream.com/"
     },
     {
      "name": "Perplexity 官方状态页",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzMtkWsdBOxWKdun_HRNsD124tCDoxRQvLR8zX_kyM7Qhz4rurhIyxAtW6KzEu5fwhsAtHp5ijAPcdypf_OMeptfCDzjy2c3N1amUHSo7pgH05Lio7SGF2gb4qCFQjknqkvj-3Vt2LXEyVGPpPXM4hw5ZIYZ95Jxs="
+     "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE"
     },
     {
      "name": "CyberCenter",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSGEM70QqjDpUD3ZQ5wZPngCx_awf3J03ZWoJMZxLS_uvKEy2yWLdivY5Y1q5VMJYan8DnYKfA14owwcc8my5JtlzMz1BOWwWyJDz5GbY-z6cB5E0AbLkpQbZEPQTza6TvSKY4j9URD5dBT3z6oOVVDGzgJ5IvzwFVHeBQD01MzBJYOpM9MJbmLK7fDjlFRhmsVSa51Yls8gfbfUM="
+     "url": "https://cybercenter.space/insights/pipedream-api-keys-compromised-perplexity-connectors-december-2026/"
     }
    ]
   },
@@ -157,7 +157,7 @@
    "sources": [
     {
      "name": "The PIE News",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGC3kbOy-oqt_B82Zgus2Osljv50UqVBGp9lpVZhk_DrA5PxyLwojrKxVdADfIgYWtd9I_2oglkHDNxZTb3BEdoPwFlXDZLX0x4XTyFYmL_YuZsVsfnM7XkaEESTpHGFQi8-PZ-SUWXIVZumQ-53EBQpt79NiWYsmmaAxQhpy-wQf0mtJX9G6UjwZ43QQNeTJBoslbDtK1WwUReAA=="
+     "url": "https://thepienews.com/indian-education-agents-push-back-on-australias-proposed-student-visa-deposits/"
     }
    ]
   },
@@ -170,7 +170,7 @@
    "sources": [
     {
      "name": "TechCrunch",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmYvMaUFF9B8sRrgq5aYlKB6NwAZ7E1QRfxcpMuvAU1R6pqM3WFYemm4Eh1-AhUAcXPx1z25VLJrcYz0qXkxxIpFfLR_v5IGrIGcUwjZPLYLX7cjA-WzOYGcZoVcQ6FEZSejb9dPY5QPTsRitfFF8mkdIMEOp4HDPYwOZaK4BF-FRfUCm9k0TctU35GGA4kSjIYfR3GdDeEw1IMHENdNVWUSQ=="
+     "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/"
     }
    ]
   },
@@ -183,15 +183,15 @@
    "sources": [
     {
      "name": "SpaceX 官网",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQlyCs2I-OlfPHAAxibxpz8UwurFUkt7LEXpKIo4abC-PJrm9JbK4J0W9uvo9lu2w08dZWVZmAjfZm2r4uV-KRpDRaJm8Sh3dHgOkecQrT8F7BiP0ljPf8oqn631g="
+     "url": "https://www.spacex.com/launches/nrol132"
     },
     {
      "name": "Spaceflight Now",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNX7mw6XDWzknribyPCLOz3de2STw7TRdgsvnc34ADrm4YyTxDSxCyW9XYjWTvlnHW5J6Hie42ulTKDfm4CoLwLm47AKJ78gHgx7AseE2x_2xMFsiE5gamD8pTWyEWcXnNUV201R0cz41J50s_IbKghqb0B61rG6lvnFkBwkJNTj8PzkDd0wtVAUgoysBGuScYGJzT8QpbjGmdnzqlQRsRABHsC0jvf3e7"
+     "url": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/"
     },
     {
      "name": "Space.com",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbaofpeFU6ETli5tKQKm-uY9iepslykItf-lJQNpf673AUcFynyqvCdmljg1Zbmgi38jXqgn4YlE4edNQl_7XnpLtZ8Oqd8Z2GpV9Zm2QgR_ksylUEORnU7ZUkDWW3KnBpsvp8qvgmcRvZVRnZvdO7mYyFDkY8n6VNMF-NSsrOprDzXJJ3ayKEXyeBM_KI5E1zi4OcTEpXIrvzN7Qo1JX12T05vPt_vX7rliRsDJN5sVZLtzRE5jEDfVM8BJ3K4EvYT9aLSM6XxB049N4YceeS862_A1INbKvt"
+     "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-classified-spy-satellites-from-california-for-us-national-reconnaissance-office-photos"
     }
    ]
   }
@@ -260,11 +260,11 @@
    "sources": [
     {
      "name": "OpenAI Help Center",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6l_EMexUtWnk1M9kmsdYijX5kZt22UZlmF8kwZ7JIdN2nwfzFdcuS0yL_rkafugdXqKJaQvLqlQf2EbT3zuPBa1TdUvludOvkjpVSrIHp0bfxC314tjHz7ID9k1DG-9kVy7aMPKpReDYFt0rbfGWIEZLXrMvoxg=="
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     },
     {
      "name": "OpenAI Help Center",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFE8n2-Hf_0lz21itqQN-iHuQGyCGAbKyWKqTca1_F9anc3xOVXHcaOLG6AnFiV-KlFHINJG1f2_jbizWgPipu0vzsL3z30uoS8gM2rcHaXoRkSoVj9Dv5zQzaaaOptTywi5xt-0Ho9qa2lNCSnGDMjPu9hGRomLpZUOSHnafyrp1w="
+     "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
     }
    ]
   },
@@ -275,11 +275,11 @@
    "sources": [
     {
      "name": "Claude Code 官方更新日志",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzweMVTSp7ddO07ZTedn_Wxyswto32Ahlm_e4vRmjf7gAKHlBTAV6twWFyrAi8qveNoDYOpvYey-3K8rksYnvWq27nz56GdVUiO06jSeXbQ7yQ_8Zt8Du6ur-K-VcSLw=="
+     "url": "https://code.claude.com/docs/en/changelog"
     },
     {
      "name": "Claude Hub",
-     "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELVOmTb4_u1pg4XiVzCXDk44SOmjKPMn_BP3RGWs9yfFZlZsAQyRPbXCryYIVVwt4cDENBBLjRdSuCFjjY2rVnUvS18PHhMbvLVqotbl4nmrfD3Lz6hoS2MlD2nmR88QRlB14v3ECoReluhJNnA2F4cyGAK4Unq7uFK79wQUJrk0cbZoFX4nxTw1lAjKMS-F2T1JbSbG6BgZAxmw7G"
+     "url": "https://www.claudehub.fr/en/blog/claude-code-2-1-337-plugin-git-address-background-skills-sdk-tightens/"
     }
    ]
   }

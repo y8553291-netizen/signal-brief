@@ -14,6 +14,7 @@ Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻�
 | `scripts/add_issue.py` | 校验、写入及重建索引 |
 | `scripts/fetch_inbox.py`、`scripts/inbox_config.py` | 抓取逻辑与信源名单（`--list` 查看全部源） |
 | `scripts/inbox_view.py` | 现抓收件箱，按关注清单展示共识事件、各层候选和功能更新候选 |
+| `scripts/read.py` | 并行读取网页原文，核实新闻时用 |
 | `scripts/consensus.py` | 把多家来源报道的同一件事合并成事件，数独立来源 |
 | `tasks/morning.md`、`tasks/special.md` | 早间定时任务和手动专题任务的提示词 |
 | `tests/` | 离线测试：`python3 -m unittest discover -s tests` |

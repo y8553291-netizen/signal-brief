@@ -8,7 +8,7 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
   name      给人看的名字
   type      rss | gnews | page_links | release_notes | hn | hf_papers | launch_library
             | spacex_updates | ai_news_radar | follow_builders
-            | changelog_update | changelog_api | changelog_codex   （产品更新日志，三种页面格式）
+            | changelog_update | changelog_chatgpt | changelog_codex   （产品更新日志，三种页面格式）
   url       地址（gnews 用 q 代替）
   tier      来源层级，沿用 sources.md 的五层：1 官方一手，3 主流媒体，4 AI 与教育，5 查漏
   role      primary = 条目链接就是原文，可以当出处；lead = 只是线索（聚合、中转、个人账号），出处要回到原文
@@ -128,16 +128,18 @@ SOURCES = [
     # ===== 第一层 · 官方一手 =====
     dict(id="openai", name="OpenAI 官网", type="rss", url="https://openai.com/news/rss.xml",
          tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], limit=40),
-    # OpenAI 的另外两份更新日志。ChatGPT 桌面端 / Codex 的页面原先在 developers.openai.com/codex/changelog，
+    # ChatGPT 桌面端 / Codex 的页面原先在 developers.openai.com/codex/changelog，
     # 现在跳转到 learn.chatgpt.com；GitHub 发版镜像（Codex CLI 0.xxx 这类）不收，只收官方写的条目。
     dict(id="openai-chatgpt-codex-changelog", name="ChatGPT 与 Codex 更新日志（OpenAI）", type="changelog_codex",
          url="https://learn.chatgpt.com/docs/changelog", link="https://learn.chatgpt.com/docs/changelog", take=40,
          tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], kind="changelog", limit=30),
-    dict(id="openai-api-changelog", name="OpenAI API 更新日志", type="changelog_api",
-         url="https://developers.openai.com/api/docs/changelog.md", link="https://developers.openai.com/api/docs/changelog",
-         take=15, tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], kind="changelog", limit=15),
+    # ChatGPT 发布说明：WebFetch 打不开这个域名，脚本直接抓可以
+    dict(id="chatgpt-release-notes", name="ChatGPT 发布说明", type="changelog_chatgpt",
+         url="https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+         tier=1, role="primary", region="intl", watch=["OpenAI/ChatGPT"], kind="changelog", limit=20),
+    # 重大模型发布不在 /news/ 下，而是单独的页面（如 /claude-opus-5-6-and-sonnet-5-6）
     dict(id="anthropic-news", name="Anthropic 新闻页", type="page_links", url="https://www.anthropic.com/news",
-         link_re=r"^https://www\.anthropic\.com/news/(?!(?:announcements|features|partnerships|policy|product|safeguards|security)$)[a-z0-9\-]+$",  # 跳过分类页
+         link_re=r"^https://www\.anthropic\.com/(?:claude-[a-z0-9\-]+|news/(?!(?:announcements|features|partnerships|policy|product|safeguards|security)$)[a-z0-9\-]+)$",  # 跳过分类页
          tier=1, role="primary", region="intl", watch=["Anthropic/Claude"]),
     dict(id="claude-notes", name="Claude 发布说明", type="release_notes",
          url="https://claude.com/changelog",   # 原 support.claude.com 发布说明页已 302 跳到这里
@@ -235,8 +237,6 @@ SOURCES = [
     # ===== 雷达领域专业源=====
     # 这些源题材比雷达领域宽，所以用 keep_only_tagged：标题没命中 TOPIC_RULES 的丢掉；
     # 题材完全对口的（Waymo 官方博客、IEEE 半导体）用 default_topics 直接贴标签。
-    dict(id="robot-report", name="The Robot Report", type="rss", url="https://www.therobotreport.com/feed/",
-         tier=3, role="primary", region="intl", watch=[], layer=2, limit=30, keep_only_tagged=True),
     dict(id="ieee-robotics", name="IEEE Spectrum 机器人", type="rss", url="https://spectrum.ieee.org/feeds/topic/robotics.rss",
          tier=3, role="primary", region="intl", watch=[], layer=2, limit=30, keep_only_tagged=True),
     dict(id="tc-robotics", name="TechCrunch 机器人", type="rss", url="https://techcrunch.com/category/robotics/feed/",
