@@ -37,7 +37,9 @@ GN_DROP_ORIGINS = {
     "tech-insider.org", "https://tech-insider.org/", "simply wall st", "simply wall street", "zacks investment research",
     "stocktwits", "gurufocus", "tipranks", "investorplace", "barchart.com", "insider monkey", "finbold",
     "moomoo", "tradingkey", "kalkine media", "kalkine.ca", "stocks down under", "marketscreener.com",
-    "indexbox", "economies.com", "fxleaders", "thestreet",
+    "indexbox", "economies.com", "fxleaders", "thestreet", "tradingview", "briefs finance", "bleap",
+    # 自动生成的汇总站、模型对比站
+    "emergent", "fello ai", "meteora web", "remio", "shattered.io", "fourweekmba", "kingy ai", "pasquale pillitteri",
 }
 GN_KEEP_ORIGINS = {
     "reuters", "bloomberg.com", "bloomberg", "cnbc", "the wall street journal", "financial times", "the verge",
@@ -47,6 +49,8 @@ GN_KEEP_ORIGINS = {
 GN_STOCK_RE = re.compile(
     r"\b(stock|stocks|share price|price target|buy rating|dividend|etfs?|should you buy|buy now|market cap)\b"
     r"|\b(nasdaq|nyse)\s?:", re.I)
+# 关键词撞名的无关内容：星座（Gemini）、布加迪（Mistral）、讣告（Claude）、币价
+GN_JUNK_RE = re.compile(r"horoscope|astrolog|zodiac|obituary|bugatti|exchange rate|price prediction", re.I)
 USER_AGENT = ("Mozilla/5.0 (compatible; SignalInbox/1.0; "
               "+https://github.com/y8553291-netizen/signal-brief)")
 
@@ -116,7 +120,7 @@ EDU_EXEMPT = {"AI与教育", "留学与签证政策", "英语教学与语言培�
 RADAR = {"人形机器人", "芯片", "自动驾驶", "脑机接口", "AI全行业"}
 
 # ---- 信源清单 ------------------------------------------------------------
-def _gn(sid, name, q, watch=(), layer=2, region="intl", limit=15, requires=None, keep=False, topic=None):
+def _gn(sid, name, q, watch=(), layer=2, region="intl", limit=100, requires=None, keep=False, topic=None):
     d = dict(id=sid, name=name, type="gnews", q=q, tier=5, role="lead", region=region,
              watch=list(watch), layer=layer, limit=limit, watch_requires=requires, keep_only_tagged=keep)
     if topic:
@@ -273,28 +277,31 @@ SOURCES = [
          tier=5, role="lead", region="intl", watch=[], layer=0, limit=60),
 
     # ===== Google 新闻关键词搜索（共识判断 + 清单外线索；链接是跳转地址，只当线索）=====
+    # 每组最多返回 100 条，全部保留：条数上限是按时间留最新的，热门组会只剩最近两三个小时，把前一天白天的大新闻挤掉。
     # 圈外位的来源：谷歌新闻科技、科学两个头条栏目。关键词搜索都是清单内的，清单外的大事只能靠这种「编辑挑的头条」发现；
     # 编辑挑选的热门条目，只当线索，不当出处。layer=0：没命中清单就是清单外。
-    _gn("gn-top-tech", "Google 新闻头条：科技", "", layer=0, limit=40, topic="TECHNOLOGY"),
-    _gn("gn-top-science", "Google 新闻头条：科学", "", layer=0, limit=30, topic="SCIENCE"),
+    _gn("gn-top-tech", "Google 新闻头条：科技", "", layer=0, topic="TECHNOLOGY"),
+    _gn("gn-top-science", "Google 新闻头条：科学", "", layer=0, topic="SCIENCE"),
     # 关键词搜索：几个对象合成一组，条目归到哪个对象由标题关键词（WATCH_RULES / TOPIC_RULES）决定
-    _gn("gn-ai-labs", "Google 新闻：Anthropic / OpenAI", "Anthropic OR Claude OR OpenAI OR ChatGPT when:2d", limit=30),
+    _gn("gn-ai-labs", "Google 新闻：Anthropic / OpenAI", "Anthropic OR Claude OR OpenAI OR ChatGPT when:2d"),
     _gn("gn-google-meta", "Google 新闻：Gemini / Meta AI",
-        'Gemini OR DeepMind OR "Meta AI" OR "Muse Spark" OR "Meta Superintelligence" when:2d', limit=30),
+        'Gemini OR DeepMind OR "Meta AI" OR "Muse Spark" OR "Meta Superintelligence" when:2d'),
     _gn("gn-nvidia-apple-spacex", "Google 新闻：英伟达 / 苹果 / SpaceX",
-        'Nvidia OR SpaceX OR Starship OR iPhone OR macOS OR "Apple Intelligence" when:2d', limit=40),
+        'Nvidia OR SpaceX OR Starship OR iPhone OR macOS OR "Apple Intelligence" when:2d'),
     _gn("gn-ai-industry", "Google 新闻：xAI / Mistral 等海外 AI 公司", "xAI OR Grok OR Mistral OR Perplexity when:2d"),
+    # 美欧的 AI 法规、白宫文件和诉讼：标题里常常没有公司名，上面几组搜不到
+    _gn("gn-ai-policy", "Google 新闻：AI 政策与诉讼", '"AI" ("White House" OR Congress OR regulation OR "AI Act" OR lawsuit) when:2d'),
     _gn("gn-frontier", "Google 新闻：机器人 / 芯片 / 自动驾驶 / 脑机接口",
-        '"humanoid robot" OR "AI chip" OR TSMC OR robotaxi OR Waymo OR Neuralink OR "brain-computer interface" when:2d', limit=40),
+        '"humanoid robot" OR "AI chip" OR TSMC OR robotaxi OR Waymo OR Neuralink OR "brain-computer interface" when:2d'),
     _gn("gn-edu-ai", "Google 新闻：AI 与教育", '"AI" education OR "ChatGPT Edu" OR "Claude for Education" OR "Gemini for Education" when:2d',
         ["AI与教育"], layer=1, requires="ai", keep=True),
     _gn("gn-abroad", "Google 新闻：留学、签证、雅思", '"international students" visa OR "study abroad" OR "graduate route" OR IELTS OR "QS World University Rankings" when:2d',
-        ["留学与签证政策"], layer=1, limit=25),
+        ["留学与签证政策"], layer=1),
     _gn("gn-english", "Google 新闻：语言学习与英语培训", 'Duolingo OR "language learning" OR "English language teaching" when:2d',
         ["英语教学与语言培训行业"], layer=1),
     _gn("gn-zh-edu", "Google 新闻（中文）：教育部与 AI 教育", "教育部 人工智能 教育 when:2d", ["AI与教育"], layer=1, region="cn", requires="ai", keep=True),
     _gn("gn-zh-abroad-english", "Google 新闻（中文）：留学与英语培训", "留学 签证 OR 雅思 OR 新东方 OR 英语培训 OR 多邻国 when:2d",
-        region="cn", limit=25, keep=True),
+        region="cn", keep=True),
 ]
 
 GNEWS_LOCALES = {

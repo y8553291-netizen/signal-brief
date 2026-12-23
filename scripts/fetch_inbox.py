@@ -414,9 +414,9 @@ def fetch_gnews(src, ctx):
 
 
 def _gn_noise(e):
-    """谷歌新闻里的股价、财经转载：发布方整体是投资内容，或标题是股价话题且发布方不是大媒体。"""
+    """谷歌新闻里的噪音：投资内容和自动汇总站、关键词撞名的标题，以及不是大媒体发的股价话题。"""
     org = (e.get("origin") or "").strip().lower()
-    if org in C.GN_DROP_ORIGINS:
+    if org in C.GN_DROP_ORIGINS or C.GN_JUNK_RE.search(e["title"]):
         return True
     return org not in C.GN_KEEP_ORIGINS and bool(C.GN_STOCK_RE.search(e["title"]))
 
