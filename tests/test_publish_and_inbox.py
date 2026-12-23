@@ -322,6 +322,30 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([(e["title"], e["url"]) for e in r["entries"]],
                          [("Introducing Grok 9", "https://spacexsi.com/news/grok-9")])
 
+    def test_list_blocks_read_title_date_and_link(self):
+        src = source("english-uk")
+        html = ('<div class="title">About us</div><div class="menu">Who we are</div>'      # 菜单里的同名标题不能混进来
+                '<ul><li><div class="title">UK ELT demand &amp; volumes </div> <div class="date">3 December 2026</div>'
+                '<p>Intro</p><a href="/en/about-us/news-press/english-uk-news?newsId=3604"> read more +</a></li>'
+                '<li><div class="title">Student protection review</div><div class="date">26 November 2026</div>'
+                '<a href="/en/about-us/news-press/english-uk-news?newsId=3601"> read more +</a></li></ul>')
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: html})):
+            r = fetch_inbox.fetch_list_blocks(src, self.ctx)
+        self.assertEqual([(e["title"], e["published"].date().isoformat(), e["url"][-11:]) for e in r["entries"]],
+                         [("UK ELT demand & volumes", "2026-12-03", "newsId=3604"),
+                          ("Student protection review", "2026-11-26", "newsId=3601")])
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: "<p>redesigned</p>"})):
+            with self.assertRaises(fetch_inbox.FetchError):
+                fetch_inbox.fetch_list_blocks(src, self.ctx)
+
+    def test_training_policy_from_ministry_is_kept(self):
+        # 教育部的源只留 AI 相关条目，但校外培训监管属于语培行业，不能一起丢掉
+        def build(title):
+            return fetch_inbox.build_item(source("moe"), dict(title=title, url="http://www.moe.gov.cn/a", published=self.now), self.now)
+        it = build("教育部召开全国深化“双减”推进会暨校外培训规范管理体制改革试点推进会")
+        self.assertEqual((it["watch"], it["layer"], it["flags"]), (["英语教学与语言培训行业"], 1, []))
+        self.assertIsNone(build("2026高校科技成果交易会在重庆开幕"))
+
     def test_anthropic_category_pages_are_not_articles(self):
         import re
         rx = re.compile(source("anthropic-news")["link_re"])

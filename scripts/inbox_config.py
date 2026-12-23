@@ -6,7 +6,7 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
 字段说明（SOURCES 里每一项）：
   id        唯一英文名，用在条目 id 和 source-status 里
   name      给人看的名字
-  type      rss | gnews | page_links | release_notes | hn | hf_papers | launch_library
+  type      rss | gnews | page_links | list_blocks | release_notes | hn | hf_papers | launch_library
             | spacex_updates | ai_news_radar | follow_builders
             | changelog_update | changelog_chatgpt | changelog_codex   （产品更新日志，三种页面格式）
   url       地址（gnews 用 q 代替）
@@ -21,6 +21,8 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
   rumor_prone  True：爆料类来源，按传闻规则处理
   limit     每次最多取多少条（取最新的）
   kind      "changelog"：产品更新日志，条目会带 kind 标记，inbox_view 单独列成「功能更新候选」，供「功能更新」板块挑选
+  link_re   （page_links 专用）文章链接的正则
+  item_re   （list_blocks 专用）列表页里一条新闻的正则，要有 title、date、url 三个命名分组
   label / link   （changelog_* 专用）条目标题前缀 / 条目指向的网页（url 是拿来抓的 Markdown 版，链接要给人看的页面）
   take      （changelog_* 专用）只看页面最前面多少条（页面很长，窗口只有 48 小时）
 """
@@ -87,8 +89,9 @@ STUDY_ABROAD_RE = re.compile(
     r"QS World University Rankings|visa (?:rules|policy|changes|requirements)|studying overseas|"
     r"留学|雅思|托福|学签|留学生|签证")
 LANG_RE = re.compile(
-    r"(?i)" + W(r"Duolingo|New Oriental|EF Education First|(?:English|language) (?:teaching|learning|training|tutoring)|ELT|TESOL") +
-    r"|多邻国|新东方|英语培训|英语教学|语言培训|雅思口语")
+    r"(?i)" + W(r"Duolingo|New Oriental|EF Education First|(?:English|language) (?:teaching|learning|training|tutoring|schools?|courses?|tests?|cent(?:er|re)s?)|"
+                r"ELT|TESOL|TOEIC|ELICOS|Linguaskill") +
+    r"|多邻国|新东方|英语培训|英语教学|语言培训|雅思口语|校外培训|培训机构|双减|大学英语|四、?六级|英语(?:考试|口语|学习)")
 
 # 第二层：雷达领域
 TOPIC_RULES = [
@@ -212,9 +215,36 @@ SOURCES = [
     dict(id="moe", name="教育部（工作动态）", type="page_links", url="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
          link_re=r"^https?://www\.moe\.gov\.cn/.*/t\d{8}_\d+\.html$",
          tier=1, role="primary", region="cn", watch=["AI与教育"], watch_requires="ai", keep_only_tagged=True),
+    # 政策出台当天的官方解读，不进上面的「工作动态」（如 2026-11-30《中小学生人工智能素养框架》答记者问）
+    dict(id="moe-qa", name="教育部（政策答记者问）", type="page_links", url="http://www.moe.gov.cn/jyb_xwfb/s271/",
+         link_re=r"^https?://www\.moe\.gov\.cn/jyb_xwfb/s271/.*/t\d{8}_\d+\.html$",
+         tier=1, role="primary", region="cn", watch=["AI与教育"], watch_requires="ai", keep_only_tagged=True),
     dict(id="jyb", name="中国教育报", type="page_links", url="http://www.jyb.cn/",
          link_re=r"^https?://www\.jyb\.cn/.*/t\d{8}_\d+\.html$", watch=["AI与教育"], watch_requires="ai",
          keep_only_tagged=True, tier=4, role="primary", region="cn"),
+
+    # 英语教学与语言培训行业。2026-12 逐个试过、没有收的：
+    # 新东方、好未来、有道、多邻国的投资者关系页（403，美通社镜像上基本只有财报）；新东方企业网首页（能抓，但多是考研、信息学活动稿）；
+    # British Council 各站和雅思中国报名站（403）；ETS 新闻中心（列表靠脚本加载，拿不到日期）；培生 PTE、英孚新闻页（一年只有几条）。
+    # 多邻国博客总订阅源大多是词汇文章，只订「公告」栏目
+    dict(id="duolingo", name="多邻国公告（Duolingo）", type="rss", url="https://blog.duolingo.com/hub/announcements/rss/",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=15),
+    dict(id="speak", name="Speak 官方博客（AI 口语）", type="page_links", url="https://www.speak.com/blog",
+         link_re=r"^https://www\.speak\.com/blog/[a-z0-9\-]+/?$",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="cambridge-english", name="剑桥英语考评部（Cambridge English）", type="page_links",
+         url="https://www.cambridgeenglish.org/news/",
+         link_re=r"^https://www\.cambridgeenglish\.org/news/view/[a-z0-9\-]+/?$",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="english-uk", name="英国英语培训行业协会（English UK）", type="list_blocks",
+         url="https://www.englishuk.com/en/about-us/news-press/english-uk-news",
+         item_re=r'<div class="title">(?P<title>(?:(?!<div).)*?)</div>\s*<div class="date">(?P<date>[^<]*)</div>.*?<a href="(?P<url>[^"]*newsId=\d+)"',
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="english-australia", name="澳大利亚英语培训行业协会（English Australia）", type="rss",
+         url="https://www.englishaustralia.com.au/associationnews/rss",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=10),
+    dict(id="el-gazette", name="EL Gazette（英语教学行业媒体）", type="rss", url="https://www.elgazette.com/feed/",
+         tier=4, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=10),
 
     # ===== 第三层 · 主流媒体 =====
     dict(id="techcrunch-ai", name="TechCrunch AI", type="rss",
