@@ -129,17 +129,6 @@
  ],
  "updates": [
   {
-   "product": "ChatGPT",
-   "text": "2027年1月15日起不再支持Intel Mac上的桌面应用、Codex CLI和IDE扩展，已安装的不会被停用。",
-   "date": "2026-12-18",
-   "sources": [
-    {
-     "name": "ChatGPT 发布说明",
-     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
-    }
-   ]
-  },
-  {
    "product": "Claude",
    "text": "手机端可开实时翻译，两人共用一部手机，Claude把双方的话说出来，Pro及以上测试中。",
    "date": "2026-12-17",
