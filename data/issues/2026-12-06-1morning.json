@@ -84,7 +84,7 @@
   {
    "cat": "product",
    "title": "YouTube取消纯AI歌曲订阅分成，上线歌声克隆检测",
-   "body": "谷歌旗下 YouTube 宣布推出三项音乐版权保护新政，即日起陆续将“完全由 AI 生成”的曲目移出 YouTube Premium 与 YouTube Music 订阅收入分成池，使逾 1.5 亿付费订户的资金更集中流向人类音乐人。平台未直接下架纯 AI 歌曲，符合原创规范者仍可参与广告分成，仅将 AI 用作辅助工具的作品则继续享有订阅收益；同时平台已为含显著 AI 成分的歌曲添加标注并优化推荐以抑制低质 AI 刷量。YouTube 还联合索尼、环球与华纳三大唱片公司推出业界首个歌声肖像检测工具，自动扫描模拟歌手唱腔的 AI 视频并交由艺人决定是否要求下架。",
+   "body": "谷歌旗下 YouTube 宣布推出三项音乐版权保护新政，即日起陆续将“完全由 AI 生成”的曲目移出 YouTube Premium 与 YouTube Music 订阅收入分成池，使逾 1.5 亿付费订户的资金更集中流向人类音乐人。平台未直接下架纯 AI 歌曲，符合原创规范者仍可参与广告分成，仅将 AI 用作辅助工具的作品则继续享有订阅收益；同时平台已为含显著 AI 成分的歌曲添加标注并优化推荐以抑制低质 AI 刷量。YouTube 还推出业界首个歌声肖像检测工具（据《综艺》报道，索尼、环球与华纳三大唱片公司均支持），自动扫描模拟歌手唱腔的 AI 视频并交由艺人决定是否要求下架。",
    "score": 7,
    "tier": "must",
    "sources": [
@@ -103,6 +103,10 @@
     {
      "name": "Music Business Worldwide",
      "url": "https://www.musicbusinessworldwide.com/youtube-is-cutting-fully-ai-generated-tracks-out-of-its-subscription-payouts-and-launching-a-tool-to-detect-ai-clones-of-artists-singing-voices/"
+    },
+    {
+     "name": "The Next Web（引述《综艺》）",
+     "url": "https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection"
     }
    ]
   },

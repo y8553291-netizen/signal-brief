@@ -10,7 +10,7 @@
    "tier": "lead",
    "score": 8,
    "title": "美商务部拟强制芯片内置定位，流入中国即锁死",
-   "summary": "卢特尼克听证会称新规一个月内出台，参议院要传唤英伟达董事会。",
+   "summary": "卢特尼克听证会称新规一个月内出台，参议院要求英伟达董事长公开作证。",
    "body": "美国商务部长卢特尼克在参议院银行委员会听证会上承认走私确实存在，称商务部正起草规则，要求芯片厂商在芯片中内置定位软件，一旦进入中国就自动停用，最快一个月内出台，适用于所有芯片公司。委员会同时要求英伟达董事长等人1月公开作证，拒绝则发传票。",
    "sources": [
     {
@@ -92,7 +92,7 @@
    "tier": "brief",
    "score": 5,
    "title": "Anthropic与Arm把模型硬件标准扩展到机器人",
-   "body": "Anthropic、Arm和霍华德·休斯医学研究所Janelia园区把模型硬件标准MHS扩展到机器人和工业自动化，让AI智能体用自然语言描述发现并控制不同厂商的设备。AWS、英飞凌和优傲机器人已在使用或测试，计划2027年上半年开源。",
+   "body": "Anthropic、Arm和霍华德·休斯医学研究所Janelia园区把模型硬件标准MHS扩展到机器人和工业自动化，让AI智能体用自然语言描述发现并控制不同厂商的设备。AWS、英飞凌和优傲机器人已在使用或测试，标准计划开源，Arm将在2027年上半年公布更多细节。",
    "sources": [
     {
      "name": "Anthropic",
@@ -146,6 +146,32 @@
  ],
  "updates": [
   {
+   "product": "ChatGPT",
+   "text": "dot上线Apple Watch，可看消息、口述回复和语音通话；Plus、Pro、Business成年用户可用。",
+   "date": "2026-12-17",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/"
+    }
+   ]
+  },
+  {
+   "product": "ChatGPT",
+   "text": "iPhone上可让ChatGPT查通讯录、建提醒、设闹钟和控制家居设备，Plus和Pro可用。",
+   "date": "2026-12-17",
+   "sources": [
+    {
+     "name": "ChatGPT 发布说明",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+   ]
+  },
+  {
    "product": "Claude",
    "text": "可同时连接多个Gmail、谷歌日历和谷歌云端硬盘账号，一次对话里搜所有收件箱、跨日历找时间。",
    "date": "2026-12-16",
@@ -186,50 +212,6 @@
     {
      "name": "Claude 发布说明",
      "url": "https://claude.com/changelog/claude-for-word-redlining"
-    }
-   ]
-  },
-  {
-   "product": "Claude Code",
-   "text": "网页和桌面端可与Claude语音对话，Pro、Max、Ultra和Team方案测试中。",
-   "date": "2026-12-15",
-   "sources": [
-    {
-     "name": "Claude 发布说明",
-     "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
-    }
-   ]
-  },
-  {
-   "product": "Claude Desktop",
-   "text": "Code标签页的SSH会话正式可用，可在自己管理的远程机器上跑Claude Code。",
-   "date": "2026-12-15",
-   "sources": [
-    {
-     "name": "Claude 发布说明",
-     "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
-    }
-   ]
-  },
-  {
-   "product": "Claude",
-   "text": "个人主页和用户名扩展到Max方案，测试中。",
-   "date": "2026-12-15",
-   "sources": [
-    {
-     "name": "Claude 发布说明",
-     "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
-    }
-   ]
-  },
-  {
-   "product": "Claude Code",
-   "text": "/buddy 回归，Pro、Max、Ultra账号可用至1月3日。",
-   "date": "2026-12-15",
-   "sources": [
-    {
-     "name": "Claude 发布说明",
-     "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code"
     }
    ]
   }

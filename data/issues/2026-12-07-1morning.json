@@ -14,6 +14,10 @@
    "summary": "美NSA拟要求AI密码研究持安全许可并先交审核，谷歌等三巨头已暂停。",
    "sources": [
     {
+     "name": "Reuters（韩国中央日报转载）",
+     "url": "https://www.koreajoongangdaily.com/business/nsa-weighs-curbs-on-ai-codebreaking/13009515"
+    },
+    {
      "name": "Axios",
      "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models"
     },
@@ -45,6 +49,10 @@
     {
      "name": "The Washington Times",
      "url": "https://www.washingtontimes.com/news/2026/dec/6/cia-director-reported-alice-huangs-chinese-intelligence-ties-congress/"
+    },
+    {
+     "name": "Fox Business",
+     "url": "https://www.foxbusiness.com/politics/cia-director-pressed-nvidia-ceo-jensen-huangs-security-clearance-china-concerns"
     }
    ]
   },
