@@ -6,7 +6,7 @@
   python3 scripts/add_issue.py path/to/issue.json --force  # 覆盖同名一期
   python3 scripts/add_issue.py --exists 2026-09-30-1morning  # 已存在则退出码 0，否则 1
   python3 scripts/add_issue.py --recent 3                  # 列出最近 N 期写过的内容（去重和跟进用，不含链接）
-  python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/ 和 data/latest.json
+  python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/、data/search/ 和 data/latest.json
   python3 scripts/add_issue.py --special path/to/special.json [--force]  # 写入一份发布会专题（格式见 specials.md）
   python3 scripts/add_issue.py --special-exists devday-2026  # 该专题已存在则退出码 0，否则 1
   python3 scripts/add_issue.py --specials                  # 列出已有专题（slug、日期、标题）
@@ -34,6 +34,7 @@
   data/issues/<key>.json   单期原始数据
   data/index.json          网页读取的日期目录：每天有哪几期、当天标题（很小）
   data/days/<date>.json    网页按需加载的某一天全部内容（期刊、专题、新模型卡）
+  data/search/<YYYY-MM>.json 网页搜索用，每月一个（由 search_index.py 生成）
   data/specials/<slug>.json 发布会专题，挂在所属日期的页面最上方
   data/models/<slug>.json   新模型卡（排第几、怎么用上），挂在模型发布那天的页面最上方
   data/latest.json         小组件读取：最新一期的摘要（当天新出了模型卡或专题时，头条换成它）
@@ -43,6 +44,8 @@ from difflib import SequenceMatcher
 from urllib.parse import urlsplit
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import search_index
 
 JST = timezone(timedelta(hours=9))
 
@@ -345,12 +348,13 @@ def rebuild():
     # 网页先读一份很小的日期目录，翻到哪天再加载那一天的文件，所有历史都能翻到
     days_dir = ROOT / "data" / "days"
     days_dir.mkdir(parents=True, exist_ok=True)
-    index = []
+    index, pages = [], []
     for date in sorted(set(issues) | set(sp_by_date) | set(md_by_date)):
         x, sps, mds = issues.get(date), sp_by_date.get(date, []), md_by_date.get(date, [])
         day = [x] if x else []
-        (days_dir / f"{date}.json").write_text(
-            json.dumps({"date": date, "issues": day, "specials": sps, "models": mds}, ensure_ascii=False, indent=1), encoding="utf-8")
+        page = {"date": date, "issues": day, "specials": sps, "models": mds}
+        pages.append(page)
+        (days_dir / f"{date}.json").write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
         stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
                       "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
@@ -361,6 +365,8 @@ def rebuild():
     (ROOT / "data" / "index.json").write_text(
         json.dumps({"generatedAt": datetime.now(JST).isoformat(timespec="seconds"),
                     "cats": CAT_STYLE, "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    search_index.build(pages, ROOT / "data" / "search")
 
     # 小组件数据：最新一天的头条和其余要闻。当天新写了模型卡或专题时，头条换成它。
     latest = {"date": None, "headline": "", "updatedAt": None, "count": 0, "lead": None, "items": []}
