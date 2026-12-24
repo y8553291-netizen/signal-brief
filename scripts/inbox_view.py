@@ -119,16 +119,21 @@ def in_window(it, now, hours):
     return bool(t and t >= lo)
 
 
+def problem(s):
+    """这个源这次的问题；没问题返回 None。抓到 0 条、读不出日期也算，否则会悄悄漏掉新闻。"""
+    return s.get("warn") if s["ok"] else s.get("error") or "未知"
+
+
 def print_warnings(sources):
-    gn = [s for s in sources if s["id"].startswith("gn-")]
-    gn_bad = [s for s in gn if not s["ok"]]
-    if gn and len(gn_bad) * 2 >= len(gn):
-        print("⚠ 谷歌新闻 %d 组里有 %d 组这次没抓到（%s）：关注对象的媒体报道会明显变少，第一层对象要用搜索逐个补查。" % (
-            len(gn), len(gn_bad), gn_bad[0].get("error") or "未知"))
-    bad = [s for s in sources if (not s["ok"] or s.get("warn")) and not s["id"].startswith("gn-")]
-    if bad:
-        print("⚠ 这次没抓到的源（需要时用搜索补查）：" +
-              "；".join("%s（%s）" % (s["name"], s.get("error") or s.get("warn") or "未知") for s in bad))
+    bad = [s for s in sources if problem(s)]
+    gn_bad = [s for s in bad if s["id"].startswith("gn-")]
+    if gn_bad:
+        print("⚠ 谷歌新闻 %d 组里有 %d 组这次没抓到（%s）：%s。这些对象的媒体报道会明显变少，要用搜索逐个补查。" % (
+            sum(s["id"].startswith("gn-") for s in sources), len(gn_bad), problem(gn_bad[0]),
+            "；".join(re.sub(r"^Google 新闻：?", "", s["name"]) for s in gn_bad)))
+    rest = [s for s in bad if s not in gn_bad]
+    if rest:
+        print("⚠ 这次没抓到的源（需要时用搜索补查）：" + "；".join("%s（%s）" % (s["name"], problem(s)) for s in rest))
 
 
 def main():
@@ -147,7 +152,7 @@ def main():
         print("⚠ 收件箱现抓失败（%s）。请按信源规则用搜索补全，并在最终回复里说明收件箱不可用。" % (err or e))
         return 1
     if args.checked:
-        ok = [s for s in sources if s["ok"]]
+        ok = [s for s in sources if not problem(s)]
         names = [s["name"] for s in ok if not s["id"].startswith("gn-")]
         gn = len(ok) - len(names)
         print(json.dumps(names + (["Google 新闻关键词搜索（%d 组）" % gn] if gn else []), ensure_ascii=False))

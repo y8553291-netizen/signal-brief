@@ -116,7 +116,7 @@ def read(url, chars, title=""):
         return failed(url, "X 帖子读不到正文", title)
     if "www.msn.com/" in url:
         got = msn_article(url)
-        return show(url, *got, chars) if got else failed(url, "MSN 没给出正文", title)
+        return show(url, *got, chars) if got and got[2] else failed(url, "MSN 没给出正文", title)
     try:
         _, data, ctype, final = F.http_get(url, accept="text/html,*/*", timeout=25, retries=0)
     except F.FetchError as e:
