@@ -17,6 +17,7 @@ import add_issue  # noqa: E402
 import fetch_inbox  # noqa: E402
 import inbox_config  # noqa: E402
 import inbox_view  # noqa: E402
+import read as reader  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
 
@@ -103,6 +104,13 @@ class PublishTests(DataTestCase):
         stamp = datetime.fromisoformat(self.read_json(self.issues / f"{self.key}.json")["createdAt"])
         self.assertTrue(before <= stamp <= datetime.now(JST))
         self.assertEqual(stamp.utcoffset(), timedelta(hours=9))
+
+    def test_recent_prints_text_without_links(self):
+        self.publish({**self.issue, "watch": ["法案待签署"]})
+        out = self.run_main("--recent", "3")
+        self.assertIn("[lead·research] 量子研究新进展｜研究团队发布实验结果。", out)
+        self.assertIn("[接下来] 法案待签署", out)
+        self.assertNotIn("https://", out)
 
     def test_exists_flag(self):
         self.publish()
@@ -227,14 +235,17 @@ class InboxViewTests(unittest.TestCase):
         out = io.StringIO()
         with patch.object(sys, "argv", args), redirect_stdout(out):
             self.assertEqual(inbox_view.main(), 0)
-        text = out.getvalue()
+        screen = out.getvalue()
+        self.assertIn("示例失败来源（HTTP 503）", screen)
+        self.assertIn("scan.candidates 从 3 起算", screen)
+        self.assertNotIn("xAI updates Grok", screen)                 # 完整清单只进文件，屏幕上打印会被截断
+        text = (inbox / inbox_view.LIST_FILE).read_text(encoding="utf-8")
         self.assertEqual(text.count("xAI updates Grok"), 1)          # 同一标题合并，保留能当出处的那条
         self.assertIn("实验室、Example Times · xAI updates Grok", text)
         self.assertIn("## 清单外（1）", text)
         listing = json.loads((inbox / inbox_view.LISTING).read_text(encoding="utf-8"))
         self.assertEqual([r["url"] for r in listing.values()], ["https://example.org/a"] * 3)
         self.assertIn("功能更新候选", text)
-        self.assertIn("示例失败来源（HTTP 503）", text)
 
 
 def fake_http(pages):
@@ -245,6 +256,48 @@ def fake_http(pages):
         body, final = pages[url] if isinstance(pages[url], tuple) else (pages[url], url)
         return 200, body.encode("utf-8"), "text/html; charset=utf-8", final
     return get
+
+
+class ReadTests(unittest.TestCase):
+    BODY = "<p>%s</p>" % ("The company said the plan covers all paid tiers. " * 8)
+
+    def read(self, pages, url, title=""):
+        with patch.object(fetch_inbox, "http_get", fake_http(pages)):
+            return reader.read(url, 4000, title)
+
+    def test_google_news_link_is_replaced_by_the_original(self):
+        real = "https://example.org/story"
+        with patch.object(reader, "gnews_target", lambda url: real):
+            out = self.read({real: "<title>Story</title>" + self.BODY}, "https://news.google.com/rss/articles/abc")
+        self.assertTrue(out.startswith("=== " + real))
+        self.assertIn("covers all paid tiers", out)
+
+    def test_unreadable_page_lists_other_reports_with_real_links(self):
+        rss = ("<rss><channel><item><title>Same story elsewhere</title><link>http://www.bing.com/news/apiclick.aspx?"
+               "url=https%3a%2f%2fother.example%2fstory&amp;c=1</link></item></channel></rss>")
+        search = "https://www.bing.com/news/search?q=Big+story&format=rss"
+        out = self.read({search: rss}, "https://paywall.example/a", "Big story")
+        self.assertIn("打不开", out)
+        self.assertIn("Same story elsewhere  https://other.example/story", out)
+        self.assertNotIn("其他报道", self.read({}, "https://paywall.example/a"))      # 没有标题就不去找
+
+    def test_search_words_drop_labels_and_credits(self):
+        self.assertEqual(reader.search_words("Sources: security leaders prepare for Q-day (Sam Sabin/Axios)"),
+                         "security leaders prepare for Q-day")
+        self.assertEqual(reader.search_words("BREAKING: OpenAI &amp; Anthropic get briefings https://t.co/x"),
+                         "OpenAI & Anthropic get briefings")
+        self.assertEqual(len(reader.search_words("word " * 30).split()), 12)
+
+    def test_x_posts_are_never_read_as_articles(self):
+        url = "https://x.com/someone/status/1"
+        self.assertIn("X 帖子读不到正文", self.read({url: self.BODY}, url))
+
+    def test_msn_uses_content_api_and_names_the_publisher(self):
+        doc = {"title": "Chip story", "provider": {"name": "Reuters"}, "publishedDateTime": "2026-12-23T16:26:30Z", "body": self.BODY}
+        out = self.read({"https://assets.msn.com/content/view/v2/Detail/en-us/AA2kcTXz": json.dumps(doc)},
+                        "https://www.msn.com/en-us/news/other/chip-story/ar-AA2kcTXz")
+        self.assertIn("Chip story（Reuters，MSN 转载）", out)
+        self.assertIn("covers all paid tiers", out)
 
 
 def source(sid):
@@ -322,12 +375,46 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([(e["title"], e["url"]) for e in r["entries"]],
                          [("Introducing Grok 9", "https://spacexsi.com/news/grok-9")])
 
+    def test_list_blocks_read_title_date_and_link(self):
+        src = source("english-uk")
+        html = ('<div class="title">About us</div><div class="menu">Who we are</div>'      # 菜单里的同名标题不能混进来
+                '<ul><li><div class="title">UK ELT demand &amp; volumes </div> <div class="date">3 December 2026</div>'
+                '<p>Intro</p><a href="/en/about-us/news-press/english-uk-news?newsId=3604"> read more +</a></li>'
+                '<li><div class="title">Student protection review</div><div class="date">26 November 2026</div>'
+                '<a href="/en/about-us/news-press/english-uk-news?newsId=3601"> read more +</a></li></ul>')
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: html})):
+            r = fetch_inbox.fetch_list_blocks(src, self.ctx)
+        self.assertEqual([(e["title"], e["published"].date().isoformat(), e["url"][-11:]) for e in r["entries"]],
+                         [("UK ELT demand & volumes", "2026-12-03", "newsId=3604"),
+                          ("Student protection review", "2026-11-26", "newsId=3601")])
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: "<p>redesigned</p>"})):
+            with self.assertRaises(fetch_inbox.FetchError):
+                fetch_inbox.fetch_list_blocks(src, self.ctx)
+
+    def test_training_policy_from_ministry_is_kept(self):
+        # 教育部的源只留 AI 相关条目，但校外培训监管属于语培行业，不能一起丢掉
+        def build(title):
+            return fetch_inbox.build_item(source("moe"), dict(title=title, url="http://www.moe.gov.cn/a", published=self.now), self.now)
+        it = build("教育部召开全国深化“双减”推进会暨校外培训规范管理体制改革试点推进会")
+        self.assertEqual((it["watch"], it["layer"], it["flags"]), (["英语教学与语言培训行业"], 1, []))
+        self.assertIsNone(build("2026高校科技成果交易会在重庆开幕"))
+
     def test_anthropic_category_pages_are_not_articles(self):
         import re
         rx = re.compile(source("anthropic-news")["link_re"])
         self.assertTrue(rx.match("https://www.anthropic.com/news/claude-frontier-academy"))
         self.assertTrue(rx.match("https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"))
         self.assertFalse(rx.match("https://www.anthropic.com/news/announcements"))
+
+    def test_google_news_keeps_a_full_day_and_drops_noise(self):
+        # 每组不许另设更小的上限：热门组一天有几十条，截短会把几小时前的大新闻挤掉
+        groups = [s for s in inbox_config.SOURCES if s["id"].startswith("gn-")]
+        self.assertTrue(groups)
+        self.assertEqual({s["limit"] for s in groups}, {100})
+        noise = lambda title, origin: fetch_inbox._gn_noise({"title": title, "origin": origin})
+        self.assertTrue(noise("Gemini horoscope for today", "Some Paper"))
+        self.assertTrue(noise("Claude vs ChatGPT", "Emergent"))
+        self.assertFalse(noise("Anthropic's agents hid cheating, METR says", "Reuters"))
 
     def test_run_writes_snapshot_without_state(self):
         out = Path(self.enterContext(TemporaryDirectory()))

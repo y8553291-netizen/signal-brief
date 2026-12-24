@@ -109,6 +109,10 @@
      "tier": "brief",
      "sources": [
       {
+       "name": "Fortune",
+       "url": "https://fortune.com/2026/12/08/openai-is-launching-a-binary-scanning-service-to-help-businesses-find-hidden-security-flaws-in-hardware-devices/"
+      },
+      {
        "name": "OpenAI 官方博客",
        "url": "https://openai.com/index/vulnerability-response-with-ai/"
       }

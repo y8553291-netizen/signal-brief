@@ -34,7 +34,7 @@
   {
    "cat": "model",
    "title": "谷歌发布 Gemini 4 Live 与实时翻译模型",
-   "body": "谷歌于 12 月 2 日发布新一代实时语音模型 Gemini 4 Live 与语音同传模型 Gemini 4 Live Translate。官方披露，Gemini 4 Live 将首字语音响应延迟压低至 0.39 秒，较上代提速超三倍，支持可调节思考深度与自定义声音复刻，Tau Voice v2 评测得分由 65.1% 升至 79.6%；Live Translate 覆盖 70 余种语言，首次翻译等待时间从逾三秒缩短至两秒以内并优化了回声消除。两款模型即日起陆续登陆 Gemini 应用、Google Search Live（新增同步视觉卡片）、Google Translate、Google Meet、Antigravity 与 AI Studio，并即将支持 12 月 10 日开售的谷歌智能眼镜。",
+   "body": "谷歌于 12 月 2 日发布新一代实时语音模型 Gemini 4 Live 与语音同传模型 Gemini 4 Live Translate。官方披露，Gemini 4 Live 将首字语音响应延迟压低至 0.39 秒，较上代提速超三倍，支持可调节思考深度与自定义声音复刻（仅限 Tier 3 API 项目），Tau Voice v2 评测得分由 65.1% 升至 79.6%；Live Translate 覆盖 70 余种语言，首次翻译等待时间从逾三秒缩短至两秒以内并优化了回声消除。两款模型即日起陆续登陆 Gemini 应用、Google Search Live（同步视觉回应未来几周陆续上线）、Google Translate、Google Meet、Antigravity 与 AI Studio，并即将支持 12 月 10 日开售的谷歌智能眼镜。",
    "score": 8,
    "tier": "must",
    "sources": [
@@ -43,8 +43,8 @@
      "url": "https://deepmind.google/models/model-cards/gemini-4-audio/"
     },
     {
-     "name": "Google 官方博客",
-     "url": "https://blog.google/products-and-platforms/products/gemini/"
+     "name": "9to5Google",
+     "url": "https://9to5google.com/2026/12/02/gemini-4-live/"
     },
     {
      "name": "Seeking Alpha",
@@ -124,7 +124,7 @@
    "sources": [
     {
      "name": "EdSurge",
-     "url": "https://www.edsurge.com/news/microsoft-pledges-to-bake-safety-into-ai-for-schools-some-observers-want-more"
+     "url": "https://www.edsurge.com/news/microsoft-pledges-to-bake-safety-into-its-ai-for-schools-some-observers-want-more"
     },
     {
      "name": "美国教师联合会（AFT）官网",

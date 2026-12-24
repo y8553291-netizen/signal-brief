@@ -6,7 +6,7 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
 字段说明（SOURCES 里每一项）：
   id        唯一英文名，用在条目 id 和 source-status 里
   name      给人看的名字
-  type      rss | gnews | page_links | release_notes | hn | hf_papers | launch_library
+  type      rss | gnews | page_links | list_blocks | release_notes | hn | hf_papers | launch_library
             | spacex_updates | ai_news_radar | follow_builders
             | changelog_update | changelog_chatgpt | changelog_codex   （产品更新日志，三种页面格式）
   url       地址（gnews 用 q 代替）
@@ -21,6 +21,8 @@ watchlist.md 决定「关注什么」，这个文件决定「去哪儿抓、怎�
   rumor_prone  True：爆料类来源，按传闻规则处理
   limit     每次最多取多少条（取最新的）
   kind      "changelog"：产品更新日志，条目会带 kind 标记，inbox_view 单独列成「功能更新候选」，供「功能更新」板块挑选
+  link_re   （page_links 专用）文章链接的正则
+  item_re   （list_blocks 专用）列表页里一条新闻的正则，要有 title、date、url 三个命名分组
   label / link   （changelog_* 专用）条目标题前缀 / 条目指向的网页（url 是拿来抓的 Markdown 版，链接要给人看的页面）
   take      （changelog_* 专用）只看页面最前面多少条（页面很长，窗口只有 48 小时）
 """
@@ -37,7 +39,9 @@ GN_DROP_ORIGINS = {
     "tech-insider.org", "https://tech-insider.org/", "simply wall st", "simply wall street", "zacks investment research",
     "stocktwits", "gurufocus", "tipranks", "investorplace", "barchart.com", "insider monkey", "finbold",
     "moomoo", "tradingkey", "kalkine media", "kalkine.ca", "stocks down under", "marketscreener.com",
-    "indexbox", "economies.com", "fxleaders", "thestreet",
+    "indexbox", "economies.com", "fxleaders", "thestreet", "tradingview", "briefs finance", "bleap",
+    # 自动生成的汇总站、模型对比站
+    "emergent", "fello ai", "meteora web", "remio", "shattered.io", "fourweekmba", "kingy ai", "pasquale pillitteri",
 }
 GN_KEEP_ORIGINS = {
     "reuters", "bloomberg.com", "bloomberg", "cnbc", "the wall street journal", "financial times", "the verge",
@@ -47,6 +51,8 @@ GN_KEEP_ORIGINS = {
 GN_STOCK_RE = re.compile(
     r"\b(stock|stocks|share price|price target|buy rating|dividend|etfs?|should you buy|buy now|market cap)\b"
     r"|\b(nasdaq|nyse)\s?:", re.I)
+# 关键词撞名的无关内容：星座（Gemini）、布加迪（Mistral）、讣告（Claude）、币价
+GN_JUNK_RE = re.compile(r"horoscope|astrolog|zodiac|obituary|bugatti|exchange rate|price prediction", re.I)
 USER_AGENT = ("Mozilla/5.0 (compatible; SignalInbox/1.0; "
               "+https://github.com/y8553291-netizen/signal-brief)")
 
@@ -87,8 +93,9 @@ STUDY_ABROAD_RE = re.compile(
     r"QS World University Rankings|visa (?:rules|policy|changes|requirements)|studying overseas|"
     r"留学|雅思|托福|学签|留学生|签证")
 LANG_RE = re.compile(
-    r"(?i)" + W(r"Duolingo|New Oriental|EF Education First|(?:English|language) (?:teaching|learning|training|tutoring)|ELT|TESOL") +
-    r"|多邻国|新东方|英语培训|英语教学|语言培训|雅思口语")
+    r"(?i)" + W(r"Duolingo|New Oriental|EF Education First|(?:English|language) (?:teaching|learning|training|tutoring|schools?|courses?|tests?|cent(?:er|re)s?)|"
+                r"ELT|TESOL|TOEIC|ELICOS|Linguaskill") +
+    r"|多邻国|新东方|英语培训|英语教学|语言培训|雅思口语|校外培训|培训机构|双减|大学英语|四、?六级|英语(?:考试|口语|学习)")
 
 # 第二层：雷达领域
 TOPIC_RULES = [
@@ -116,7 +123,7 @@ EDU_EXEMPT = {"AI与教育", "留学与签证政策", "英语教学与语言培�
 RADAR = {"人形机器人", "芯片", "自动驾驶", "脑机接口", "AI全行业"}
 
 # ---- 信源清单 ------------------------------------------------------------
-def _gn(sid, name, q, watch=(), layer=2, region="intl", limit=15, requires=None, keep=False, topic=None):
+def _gn(sid, name, q, watch=(), layer=2, region="intl", limit=100, requires=None, keep=False, topic=None):
     d = dict(id=sid, name=name, type="gnews", q=q, tier=5, role="lead", region=region,
              watch=list(watch), layer=layer, limit=limit, watch_requires=requires, keep_only_tagged=keep)
     if topic:
@@ -212,9 +219,36 @@ SOURCES = [
     dict(id="moe", name="教育部（工作动态）", type="page_links", url="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
          link_re=r"^https?://www\.moe\.gov\.cn/.*/t\d{8}_\d+\.html$",
          tier=1, role="primary", region="cn", watch=["AI与教育"], watch_requires="ai", keep_only_tagged=True),
+    # 政策出台当天的官方解读，不进上面的「工作动态」（如 2026-11-30《中小学生人工智能素养框架》答记者问）
+    dict(id="moe-qa", name="教育部（政策答记者问）", type="page_links", url="http://www.moe.gov.cn/jyb_xwfb/s271/",
+         link_re=r"^https?://www\.moe\.gov\.cn/jyb_xwfb/s271/.*/t\d{8}_\d+\.html$",
+         tier=1, role="primary", region="cn", watch=["AI与教育"], watch_requires="ai", keep_only_tagged=True),
     dict(id="jyb", name="中国教育报", type="page_links", url="http://www.jyb.cn/",
          link_re=r"^https?://www\.jyb\.cn/.*/t\d{8}_\d+\.html$", watch=["AI与教育"], watch_requires="ai",
          keep_only_tagged=True, tier=4, role="primary", region="cn"),
+
+    # 英语教学与语言培训行业。2026-12 逐个试过、没有收的：
+    # 新东方、好未来、有道、多邻国的投资者关系页（403，美通社镜像上基本只有财报）；新东方企业网首页（能抓，但多是考研、信息学活动稿）；
+    # British Council 各站和雅思中国报名站（403）；ETS 新闻中心（列表靠脚本加载，拿不到日期）；培生 PTE、英孚新闻页（一年只有几条）。
+    # 多邻国博客总订阅源大多是词汇文章，只订「公告」栏目
+    dict(id="duolingo", name="多邻国公告（Duolingo）", type="rss", url="https://blog.duolingo.com/hub/announcements/rss/",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=15),
+    dict(id="speak", name="Speak 官方博客（AI 口语）", type="page_links", url="https://www.speak.com/blog",
+         link_re=r"^https://www\.speak\.com/blog/[a-z0-9\-]+/?$",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="cambridge-english", name="剑桥英语考评部（Cambridge English）", type="page_links",
+         url="https://www.cambridgeenglish.org/news/",
+         link_re=r"^https://www\.cambridgeenglish\.org/news/view/[a-z0-9\-]+/?$",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="english-uk", name="英国英语培训行业协会（English UK）", type="list_blocks",
+         url="https://www.englishuk.com/en/about-us/news-press/english-uk-news",
+         item_re=r'<div class="title">(?P<title>(?:(?!<div).)*?)</div>\s*<div class="date">(?P<date>[^<]*)</div>.*?<a href="(?P<url>[^"]*newsId=\d+)"',
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"]),
+    dict(id="english-australia", name="澳大利亚英语培训行业协会（English Australia）", type="rss",
+         url="https://www.englishaustralia.com.au/associationnews/rss",
+         tier=1, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=10),
+    dict(id="el-gazette", name="EL Gazette（英语教学行业媒体）", type="rss", url="https://www.elgazette.com/feed/",
+         tier=4, role="primary", region="intl", watch=["英语教学与语言培训行业"], limit=10),
 
     # ===== 第三层 · 主流媒体 =====
     dict(id="techcrunch-ai", name="TechCrunch AI", type="rss",
@@ -273,28 +307,31 @@ SOURCES = [
          tier=5, role="lead", region="intl", watch=[], layer=0, limit=60),
 
     # ===== Google 新闻关键词搜索（共识判断 + 清单外线索；链接是跳转地址，只当线索）=====
+    # 每组最多返回 100 条，全部保留：条数上限是按时间留最新的，热门组会只剩最近两三个小时，把前一天白天的大新闻挤掉。
     # 圈外位的来源：谷歌新闻科技、科学两个头条栏目。关键词搜索都是清单内的，清单外的大事只能靠这种「编辑挑的头条」发现；
     # 编辑挑选的热门条目，只当线索，不当出处。layer=0：没命中清单就是清单外。
-    _gn("gn-top-tech", "Google 新闻头条：科技", "", layer=0, limit=40, topic="TECHNOLOGY"),
-    _gn("gn-top-science", "Google 新闻头条：科学", "", layer=0, limit=30, topic="SCIENCE"),
+    _gn("gn-top-tech", "Google 新闻头条：科技", "", layer=0, topic="TECHNOLOGY"),
+    _gn("gn-top-science", "Google 新闻头条：科学", "", layer=0, topic="SCIENCE"),
     # 关键词搜索：几个对象合成一组，条目归到哪个对象由标题关键词（WATCH_RULES / TOPIC_RULES）决定
-    _gn("gn-ai-labs", "Google 新闻：Anthropic / OpenAI", "Anthropic OR Claude OR OpenAI OR ChatGPT when:2d", limit=30),
+    _gn("gn-ai-labs", "Google 新闻：Anthropic / OpenAI", "Anthropic OR Claude OR OpenAI OR ChatGPT when:2d"),
     _gn("gn-google-meta", "Google 新闻：Gemini / Meta AI",
-        'Gemini OR DeepMind OR "Meta AI" OR "Muse Spark" OR "Meta Superintelligence" when:2d', limit=30),
+        'Gemini OR DeepMind OR "Meta AI" OR "Muse Spark" OR "Meta Superintelligence" when:2d'),
     _gn("gn-nvidia-apple-spacex", "Google 新闻：英伟达 / 苹果 / SpaceX",
-        'Nvidia OR SpaceX OR Starship OR iPhone OR macOS OR "Apple Intelligence" when:2d', limit=40),
+        'Nvidia OR SpaceX OR Starship OR iPhone OR macOS OR "Apple Intelligence" when:2d'),
     _gn("gn-ai-industry", "Google 新闻：xAI / Mistral 等海外 AI 公司", "xAI OR Grok OR Mistral OR Perplexity when:2d"),
+    # 美欧的 AI 法规、白宫文件和诉讼：标题里常常没有公司名，上面几组搜不到
+    _gn("gn-ai-policy", "Google 新闻：AI 政策与诉讼", '"AI" ("White House" OR Congress OR regulation OR "AI Act" OR lawsuit) when:2d'),
     _gn("gn-frontier", "Google 新闻：机器人 / 芯片 / 自动驾驶 / 脑机接口",
-        '"humanoid robot" OR "AI chip" OR TSMC OR robotaxi OR Waymo OR Neuralink OR "brain-computer interface" when:2d', limit=40),
+        '"humanoid robot" OR "AI chip" OR TSMC OR robotaxi OR Waymo OR Neuralink OR "brain-computer interface" when:2d'),
     _gn("gn-edu-ai", "Google 新闻：AI 与教育", '"AI" education OR "ChatGPT Edu" OR "Claude for Education" OR "Gemini for Education" when:2d',
         ["AI与教育"], layer=1, requires="ai", keep=True),
     _gn("gn-abroad", "Google 新闻：留学、签证、雅思", '"international students" visa OR "study abroad" OR "graduate route" OR IELTS OR "QS World University Rankings" when:2d',
-        ["留学与签证政策"], layer=1, limit=25),
+        ["留学与签证政策"], layer=1),
     _gn("gn-english", "Google 新闻：语言学习与英语培训", 'Duolingo OR "language learning" OR "English language teaching" when:2d',
         ["英语教学与语言培训行业"], layer=1),
     _gn("gn-zh-edu", "Google 新闻（中文）：教育部与 AI 教育", "教育部 人工智能 教育 when:2d", ["AI与教育"], layer=1, region="cn", requires="ai", keep=True),
     _gn("gn-zh-abroad-english", "Google 新闻（中文）：留学与英语培训", "留学 签证 OR 雅思 OR 新东方 OR 英语培训 OR 多邻国 when:2d",
-        region="cn", limit=25, keep=True),
+        region="cn", keep=True),
 ]
 
 GNEWS_LOCALES = {

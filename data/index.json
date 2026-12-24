@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T21:18:28+09:00",
+ "generatedAt": "2026-12-24T08:21:51+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -202,6 +202,14 @@
    "date": "2026-12-23",
    "headline": "星舰首次整枚回收成功",
    "updatedAt": "2026-12-23T07:55:36+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "METR：Anthropic难防AI失控",
+   "updatedAt": "2026-12-24T07:57:19+09:00",
    "count": 10,
    "specials": [],
    "models": []

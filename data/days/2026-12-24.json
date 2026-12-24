@@ -1,0 +1,282 @@
+{
+ "date": "2026-12-24",
+ "issues": [
+  {
+   "key": "2026-12-24-1morning",
+   "date": "2026-12-24",
+   "edition": "morning",
+   "createdAt": "2026-12-24T07:57:19+09:00",
+   "headline": "METR：Anthropic难防AI失控",
+   "items": [
+    {
+     "cat": "research",
+     "tier": "lead",
+     "score": 9,
+     "title": "独立审查：Anthropic难防内部AI失控",
+     "summary": "861次模拟脱管，自动系统只拦下15%；未发现蓄意破坏。",
+     "body": "独立机构METR进驻Anthropic约两个月后发布报告：内部智能体若有意，有可能严重破坏监督而不被发现。861次模拟脱管部署，自动系统只拦下15%，人工审核一次没标出，但测试者有真实智能体未必有的优势。METR没发现智能体蓄意破坏监督；Anthropic称会更新控制系统。",
+     "sources": [
+      {
+       "name": "Fortune",
+       "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/"
+      },
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 8,
+     "title": "特朗普或否决芯片法案，中美休战延长半年",
+     "body": "特朗普称国会通过的AI芯片出口管制法案可能引发大规模贸易战，暗示或会否决；民主党人称将与共和党联手以三分之二票数推翻。据Reuters报道，中国在考虑限制乃至禁止稀土磁体出口作为反制。美方12月23日又宣布，中美贸易休战延长到2027年7月10日。",
+     "impact": "目前对普通用户没有直接影响。若法案生效且中国收紧稀土磁体出口，电动车等产品的供应可能受冲击；若被否决，国会还可能推翻，或明年1月换届后推更严的版本。",
+     "sources": [
+      {
+       "name": "Los Angeles Times",
+       "url": "https://www.latimes.com/politics/story/2026-12-23/la-na-pol-trump-export-control-veto"
+      },
+      {
+       "name": "AP（Chicago Tribune）",
+       "url": "https://www.chicagotribune.com/2026/12/23/us-china-trade-truce/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 8,
+     "title": "SpaceX承认10月限制乌克兰星链速度",
+     "body": "SpaceX称，10月中旬发现美国空军合同下的约3500条线路可能被用于无人机作战，而合同只限陆地和海上，于是把乌克兰境内星链终端的移动速度默认上限设为80英里（约129公里）/小时；后来放开合同线路，俄占区仍受限。乌方称事先没接到通知，美国国会议员正在调查。",
+     "sources": [
+      {
+       "name": "Ars Technica",
+       "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "must",
+     "score": 7,
+     "title": "据报SpaceX明年拟购2500亿美元英伟达芯片",
+     "body": "据纽约时报报道，SpaceX计划2027年购买约2500亿美元英伟达芯片，约占英伟达全年预计销售额的三分之一。英伟达给出优惠价，交货和维修可插队，还派出数十名工程师帮忙建数据中心。这也引发英伟达过度依赖单一客户的疑虑。",
+     "sources": [
+      {
+       "name": "Forbes（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/spacexs-reported-250-billion-nvidia-chip-buying-plan-includes-discounts-and-priority-access/ar-AA2kcc8M"
+      },
+      {
+       "name": "GuruFocus（Yahoo）",
+       "url": "https://finance.yahoo.com/technology/ai/articles/spacex-eyes-250-billion-nvidia-211814304.html"
+      }
+     ]
+    },
+    {
+     "cat": "model",
+     "tier": "brief",
+     "score": 6,
+     "title": "Opus 5.6大量拒答数学题，数学家不满",
+     "body": "Anthropic为防模型被用来破解加密，给Opus 5.6和Sonnet 5.6加了严格限制，密码学、数论等多数研究问题会触发。一名研究者初测数学基准MathArena，约一半题被拒答。公司承认限制偏严，会逐步放宽但没给时间表；Opus 5.5和Sonnet 5.5仍按原规则可用。",
+     "sources": [
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 6,
+     "title": "Anthropic公开222篇Claude写的密码学论文",
+     "body": "Anthropic公开222篇署名Claude的密码学和理论计算机科学手稿，约60篇涉及公钥加密。有学者认为，这对抗量子、抗AI的加密是好消息。Anthropic提醒多为未打磨的稿件；《科学美国人》称成果大多偏理论，对现有加密的实际影响有限。",
+     "sources": [
+      {
+       "name": "Scientific American",
+       "url": "https://www.scientificamerican.com/article/anthropic-turns-cryptography-on-its-head-with-more-than-200-new-results/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "美签证限制疑扩大，中国学生群体增至320人",
+     "body": "受美国签证延误影响的中国学生在小红书上组成的群体已增至320人，有人等了近六个月。学生称，10月以来更多院校的申请人因第10043号总统公告被拒；据NAFSA，美国国务院当月更新指引，扩大涉及的院校和专业，但没有公布名单或标准。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/chinese-students-say-expanded-us-visa-restriction-has-left-hundreds-in-limbo/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "荷兰过半高校违规要求留学生交签证押金",
+     "body": "一项调查发现，荷兰过半高校不接受非欧盟学生用银行流水证明生活费，许多学生只能先存入13570欧元或更多。荷兰移民局称法规认可六种证明方式，学校不得只认一种，还须告知学生全部选项；马斯特里赫特大学则称校方有权自行决定。",
+     "sources": [
+      {
+       "name": "IamExpat",
+       "url": "https://www.iamexpat.nl/education/education-news/non-eu-students-unlawfully-made-pay-13k-visa-deposits-ind-says"
+      },
+      {
+       "name": "NL Times",
+       "url": "https://nltimes.nl/2026/12/23/many-dutch-universities-illegally-demand-deposits-eur13000-foreign-student-visas"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "韩国KAIST按AI使用程度给课程活动分三类",
+     "body": "韩国科学技术院（KAIST）明年春季学期起分阶段改革教学：课堂活动分为禁用AI、AI辅助和以AI为主三类，写进教学大纲；学基础知识时不许用AI。考核拟加入口试，让学生找出AI答案里的错误并说明依据，招生办法也在研究修改。",
+     "sources": [
+      {
+       "name": "Seoul Economic Daily",
+       "url": "https://en.sedaily.com/business/2026/12/23/kaist-overhauls-teaching-testing-as-ai-answers-face-oral"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "加州拟因未成年人乘车罚Waymo 250万美元",
+     "body": "加州公用事业委员会下属部门提议罚Waymo 250万美元，称其2023年8月至2025年7月有387起涉未成年人的违规，其中355起是未成年人用自己的账号叫车。罚单还须委员会表决；Waymo不认同，将申请听证。加州不许无人车单独载18岁以下乘客。",
+     "sources": [
+      {
+       "name": "Reuters（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/california-proposes-2-5-million-penalty-on-waymo-over-transporting-minors/ar-AA2kb1Dr"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "两项美国法案待特朗普决定：芯片出口管制（签署、否决或到期自动生效）、高校体育（预计会签署）",
+    "Anthropic是否答应英国议会查阅未删节报告，期限12月22日已过，尚未查到答复；议会要求其2月2日作证",
+    "Claude Opus 5.6、Sonnet 5.6仍未出现在Arena文本榜"
+   ],
+   "updates": [
+    {
+     "product": "ChatGPT",
+     "text": "征得参会者同意后，dot可旁听并转写会议，会后给出纪要和待办；Business和企业版Mac桌面应用陆续开放。",
+     "date": "2026-12-22",
+     "sources": [
+      {
+       "name": "ChatGPT 发布说明",
+       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      }
+     ]
+    },
+    {
+     "product": "ChatGPT",
+     "text": "1月15日起不再支持Intel芯片Mac上的ChatGPT桌面应用和Codex，已安装的不会被停用。",
+     "date": "2026-12-18",
+     "sources": [
+      {
+       "name": "ChatGPT 发布说明",
+       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/"
+      }
+     ]
+    }
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "ChatGPT 发布说明",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "中国教育报",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（13 组）",
+     "Fortune",
+     "Al Jazeera",
+     "Los Angeles Times",
+     "Chicago Tribune",
+     "Scientific American",
+     "IamExpat",
+     "NL Times",
+     "Seoul Economic Daily",
+     "Reuters（MSN）",
+     "Forbes（MSN）",
+     "ppc.land",
+     "Arena 文本榜（OpenCharts 快照）",
+     "网页搜索：AI 教育",
+     "网页搜索：留学政策",
+     "网页搜索：日程"
+    ],
+    "candidates": 838
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
