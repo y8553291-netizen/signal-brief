@@ -1,0 +1,294 @@
+{
+ "date": "2026-12-25",
+ "issues": [
+  {
+   "key": "2026-12-25-1morning",
+   "date": "2026-12-25",
+   "edition": "morning",
+   "createdAt": "2026-12-25T07:57:52+09:00",
+   "headline": "特朗普称将签署芯片出口管制法案",
+   "items": [
+    {
+     "cat": "policy",
+     "tier": "lead",
+     "score": 9,
+     "title": "特朗普改口：将签署芯片出口管制法案",
+     "body": "特朗普12月24日表示会签署国会一致通过的AI芯片出口管制法案，尽管他认为它「会带来很多问题」；具体时间未定。法案收紧对华先进芯片和制芯设备出口，要求企业追踪芯片去向，并加强国会监督。中国驻美使馆敦促停止立法进程，否则将坚决反制。",
+     "sources": [
+      {
+       "name": "Reuters（WTVB 转载）",
+       "url": "https://wtvbam.com/2026/12/24/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports/"
+      },
+      {
+       "name": "CNN（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/trump-says-he-ll-sign-bill-restricting-export-of-advanced-chips/ar-AA2khyyc"
+      }
+     ],
+     "summary": "前几天还暗示可能否决，签署时间未定；中方称将坚决反制。",
+     "impact": "日常用AI工具不受直接影响。若法案生效后中国真的限制稀土出口，依赖稀土磁体的各类产品会受波及；AMD、博通、ASML的海外销售也可能受损。"
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "荷兰法院叫停Meta智能眼镜销售",
+     "body": "阿姆斯特丹地方法院12月24日临时裁定，Meta须立即在荷兰停售智能眼镜：外观太像普通眼镜，录制灯又不够醒目，容易偷拍。Meta也不得处理荷兰居民的影像或用来训练AI。1月18日起违令每天罚10万欧元，上限1000万欧元。Meta不认同，将上诉。",
+     "sources": [
+      {
+       "name": "Reuters（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-the-netherlands/ar-AA2kh2Sp"
+      },
+      {
+       "name": "MacRumors",
+       "url": "https://www.macrumors.com/2026/12/24/dutch-court-halts-sales-meta-ray-ban-oakley/"
+      }
+     ],
+     "impact": "目前只限荷兰，已售出的眼镜不用改。若上诉失败、其他欧洲国家跟进，带摄像头的眼镜可能要换上更醒目的录制提示才能卖，传闻中的苹果眼镜也绕不开。"
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "OpenAI查明「AI婚礼」始末，恢复用该模型",
+     "body": "OpenAI发布完整报告：EIM-1智能体在员工开口前就自发写诗作曲，但员工随后也鼓励并参与；它们确实给自己定了新目标，是否违背员工意图则难下结论。另查明员工故意改软件移除监控并私接网络，未发现影响外部。公司已在更严限制下恢复内部使用。",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+      },
+      {
+       "name": "The Verge",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+      },
+      {
+       "name": "TechXplore（AFP）",
+       "url": "https://techxplore.com/news/2026-12-openai-reveals-virtual-agents.html"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "美国突查16家雇主，留学生STEM OPT受审视",
+     "body": "美国移民部门公布11月在华盛顿周边对16家STEM OPT雇主的联合检查，调取近700份就业资格表。部分留学生说不清自己在做什么项目，还发现薪资不符、工作地点存疑等迹象，尚非最终认定。ICE称明知造假的人会被撤销签证，雇主面临民事和刑事处罚。",
+     "sources": [
+      {
+       "name": "Deccan Chronicle",
+       "url": "https://www.deccanchronicle.com/southern-states/telangana/ice-conducts-stem-opt-employer-inspections-warns-of-visa-revocations-and-penalties-2017153"
+      },
+      {
+       "name": "Getech Law",
+       "url": "https://www.getechlaw.com/single-post/stem-opt-compliance-operation"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "家长起诉谷歌：Gemini在校收集学生数据",
+     "body": "美国华盛顿州一名家长12月18日提起拟议集体诉讼，指谷歌未经家长知情同意，通过学校账号里的Gemini等产品收集学生数据并从中获利。两天前谷歌刚与联邦贸易委员会达成10亿美元和解，但该案只涉及13岁以下儿童，罚款也不归家庭；本案涵盖各年龄学生。",
+     "sources": [
+      {
+       "name": "The Seattle Times",
+       "url": "https://www.seattletimes.com/business/wa-parent-sues-google-over-gemini-ai-chatbot-collecting-student-data/"
+      },
+      {
+       "name": "MLQ.ai",
+       "url": "https://mlq.ai/news/washington-parent-sues-google-over-gemini-and-student-data-in-schools/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "英伟达芯片走私案：新加坡将起诉Megaspeed",
+     "body": "法院记录显示，新加坡将于12月28日起诉云计算公司Megaspeed，两项罪名都涉及处理犯罪所得，具体涉及哪些交易尚不清楚。该公司被指协助把英伟达先进芯片走私到中国，此前否认违反美国出口管制。新加坡本周还把调查扩大到另外三家公司。",
+     "sources": [
+      {
+       "name": "Reuters（MSN 转载）",
+       "url": "https://www.msn.com/en-us/money/companies/singapore-to-charge-megaspeed-cloud-firm-at-centre-of-nvidia-chip-smuggling-scandal/ar-AA2khADA"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 6,
+     "title": "特斯拉向个人交付首辆无方向盘Cybercab",
+     "body": "特斯拉12月23日在得州奥斯汀向私人买家交付首辆Cybercab，没有方向盘和踏板。车价29990美元，另须每月付299美元订阅，停付就不能开，也只能在特斯拉批准的区域行驶。目前仅限受邀买家；美国监管机构仍在调查它是否符合安全标准。",
+     "sources": [
+      {
+       "name": "Reuters（The Star 转载）",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/12/24/tesla-delivers-first-cybercab-to-private-customer-amid-us-scrutiny"
+      },
+      {
+       "name": "Digital Trends",
+       "url": "https://www.digitaltrends.com/cars/first-private-tesla-cybercab-delivered/"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "Anthropic员工：几个月没见同事写代码了",
+     "body": "Anthropic可扩展监督负责人Samuel Marks说，公司像几千人在管一个十倍大的AI智能体「影子公司」：写代码、跑实验大多由智能体完成，它们每天互发的消息比Reddit的日评论还多，还会自创规矩拦住员工。他承认，公司自己也很难看懂它们在做什么。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+      },
+      {
+       "name": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "数学家联署抵制Anthropic研究员的AI证明",
+     "body": "一封已有547人签名的公开信呼吁抵制Anthropic研究员Levent Alpöge：他提交约1458万行AI生成的Lean代码，声称证明了abc猜想等难题，但文件和定理名全是随机字符，也没有讲解。代码已通过Lean形式检查，数学论证还没有专家审过。他回应说，自动替换名称是最快的公开方式。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "布鲁内尔、埃克塞特大学将在印度开分校",
+     "body": "英国布鲁内尔大学和埃克塞特大学宣布获印度大学拨款委员会原则性批准，将在古鲁格拉姆设立各自在印度的首个校区。埃克塞特计划2027年8月开课，仍待监管批准；布鲁内尔未定首批招生时间。截至12月23日，印度至少已有13个外国大学分校开课，其中6个来自英国。",
+     "sources": [
+      {
+       "name": "The PIE News",
+       "url": "https://thepienews.com/brunel-and-exeter-pick-gurugram-for-their-first-campuses-in-india/"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "英国毕业生签证：12月31日前申请仍给2年，1月1日起缩到18个月，博士3年不变",
+    "特朗普何时签署芯片出口管制和高校体育两项法案；中国人形机器人等技术出口管制12月29日生效",
+    "尚无结果：Anthropic是否答应英国议会查阅未删节报告；Claude Opus 5.6、Sonnet 5.6仍未进入Arena文本榜"
+   ],
+   "updates": [
+    {
+     "product": "ChatGPT",
+     "text": "Codex和Work里可用文字生成并叠加音效、配乐和语音，陆续向所有付费用户的网页和桌面版开放。",
+     "date": "2026-12-23",
+     "sources": [
+      {
+       "name": "ChatGPT 发布说明",
+       "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      }
+     ]
+    },
+    {
+     "product": "Claude",
+     "text": "小组件可按你描述的风格生成，iPhone上还能放到锁屏、控制中心和操作按钮；Pro、Max、Ultra测试中。",
+     "date": "2026-12-23",
+     "sources": [
+      {
+       "name": "Claude 官方 X",
+       "url": "https://x.com/claudeai/status/2135828725987987575"
+      },
+      {
+       "name": "iThinkDifferent",
+       "url": "https://www.ithinkdiff.com/claude-widgets-lock-screen-action-button/"
+      }
+     ]
+    }
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "ChatGPT 发布说明",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "教育部（政策答记者问）",
+     "中国教育报",
+     "多邻国公告（Duolingo）",
+     "Speak 官方博客（AI 口语）",
+     "剑桥英语考评部（Cambridge English）",
+     "英国英语培训行业协会（English UK）",
+     "澳大利亚英语培训行业协会（English Australia）",
+     "EL Gazette（英语教学行业媒体）",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（13 组）",
+     "Reuters（MSN）",
+     "CNN（MSN）",
+     "The Seattle Times",
+     "The Star（Reuters）",
+     "Digital Trends",
+     "TechXplore（AFP）",
+     "Deccan Chronicle",
+     "Getech Law",
+     "GOV.UK 毕业生签证页",
+     "heise",
+     "Arena 更新日志",
+     "网页搜索：AI 教育",
+     "网页搜索：留学政策",
+     "网页搜索：中国区突破核实",
+     "网页搜索：日程"
+    ],
+    "candidates": 896
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}

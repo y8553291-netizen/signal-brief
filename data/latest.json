@@ -1,37 +1,37 @@
 {
- "date": "2026-12-24",
- "headline": "METR：Anthropic难防AI失控",
- "updatedAt": "2026-12-24T07:57:19+09:00",
+ "date": "2026-12-25",
+ "headline": "特朗普称将签署芯片出口管制法案",
+ "updatedAt": "2026-12-25T07:57:52+09:00",
  "count": 10,
  "lead": {
-  "cat": "research",
-  "title": "独立审查：Anthropic难防内部AI失控",
-  "summary": "861次模拟脱管，自动系统只拦下15%；未发现蓄意破坏。"
+  "cat": "policy",
+  "title": "特朗普改口：将签署芯片出口管制法案",
+  "summary": "前几天还暗示可能否决，签署时间未定；中方称将坚决反制。"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "特朗普或否决芯片法案，中美休战延长半年",
+   "title": "荷兰法院叫停Meta智能眼镜销售",
+   "tier": "must"
+  },
+  {
+   "cat": "research",
+   "title": "OpenAI查明「AI婚礼」始末，恢复用该模型",
    "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "SpaceX承认10月限制乌克兰星链速度",
-   "tier": "must"
-  },
-  {
-   "cat": "biz",
-   "title": "据报SpaceX明年拟购2500亿美元英伟达芯片",
-   "tier": "must"
-  },
-  {
-   "cat": "model",
-   "title": "Opus 5.6大量拒答数学题，数学家不满",
+   "title": "美国突查16家雇主，留学生STEM OPT受审视",
    "tier": "brief"
   },
   {
-   "cat": "research",
-   "title": "Anthropic公开222篇Claude写的密码学论文",
+   "cat": "policy",
+   "title": "家长起诉谷歌：Gemini在校收集学生数据",
+   "tier": "brief"
+  },
+  {
+   "cat": "policy",
+   "title": "英伟达芯片走私案：新加坡将起诉Megaspeed",
    "tier": "brief"
   }
  ],

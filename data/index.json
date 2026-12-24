@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T11:13:57+09:00",
+ "generatedAt": "2026-12-25T07:57:52+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -210,6 +210,14 @@
    "date": "2026-12-24",
    "headline": "METR：Anthropic难防AI失控",
    "updatedAt": "2026-12-24T07:57:19+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "特朗普称将签署芯片出口管制法案",
+   "updatedAt": "2026-12-25T07:57:52+09:00",
    "count": 10,
    "specials": [],
    "models": []
