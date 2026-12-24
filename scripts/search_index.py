@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """生成网页搜索用的数据：data/search/YYYY-MM.json，每月一个文件，每天只改当月那个。
 
-用法：python3 scripts/search_index.py [输出目录]   # 默认 data/search
+平时由 add_issue.py 重建索引时一起生成，不用单独跑。
+单独生成：python3 scripts/search_index.py [输出目录]   # 默认 data/search
 
 每条的字段（字段名取短，减小下载量）：
   d 日期  k 类型（item 新闻 / up 功能更新 / special 专题 / model 模型卡）  c 分类  t 标题  b 正文

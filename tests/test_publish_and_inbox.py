@@ -93,6 +93,8 @@ class PublishTests(DataTestCase):
         self.assertEqual(index["dates"][0]["date"], self.day)
         self.assertEqual(index["cats"], add_issue.CAT_STYLE)
         self.assertEqual(self.read_json(self.data / "days" / f"{self.day}.json")["issues"], [issue])
+        found = self.read_json(self.data / "search" / f"{self.day[:7]}.json")  # 发刊时搜索数据一起更新
+        self.assertEqual([e["t"] for e in found if e["k"] == "item"], [it["title"] for it in issue["items"]])
         latest = self.read_json(self.data / "latest.json")
         self.assertEqual(latest["lead"]["title"], "量子研究新进展")
         self.assertEqual(latest["items"], [{"cat": "product", "title": "次要动态", "tier": "brief"}])
