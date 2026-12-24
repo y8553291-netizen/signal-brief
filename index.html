@@ -526,8 +526,10 @@ function render(dayObj){
 
 document.getElementById("prev").onclick=()=>{const i=dates.indexOf(selDate);if(i>0)go(dates[i-1])};
 document.getElementById("next").onclick=()=>{const i=dates.indexOf(selDate);if(i<dates.length-1)go(dates[i+1])};
+// 输入法正在用的按键。Safari 先结束选字再发按键，isComposing 已经是 false，只能靠 229 认出来
+const imeKey=e=>e.isComposing||e.keyCode===229;
 document.addEventListener("keydown",e=>{
-  if(S.on){if(e.key==="Escape"&&!e.isComposing)closeSearch();return}
+  if(S.on){if(e.key==="Escape"&&!imeKey(e))closeSearch();return}
   if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==="/"){e.preventDefault();openSearch();return}
   if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
@@ -691,7 +693,7 @@ function buildSearch(){
   input.addEventListener("compositionstart",()=>{composing=true});           // 拼音还没选字时不搜
   input.addEventListener("compositionend",()=>{composing=false;run()});
   input.addEventListener("input",()=>{if(!composing)run()});
-  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)input.blur()}); // 收起手机键盘
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!imeKey(e))input.blur()}); // 收起手机键盘
   const chips=h("div",{class:"chips",role:"group","aria-label":"按类别筛选"}),res=h("div",{class:"res"});
   S.el={input,clr,chips,res};
   document.getElementById("search").replaceChildren(h("div",{class:"q"},h("label",{},input,clr),h("button",{type:"button",onclick:closeSearch},"取消")),chips,res);
