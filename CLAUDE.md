@@ -32,5 +32,5 @@ Signal 是中文 AI 与前沿科技简报。维护前阅读 [README](README.md)�
 - 网站由 GitHub Pages 直接从 `main` 分支根目录发布，每次推送自动构建。仓库里没有任何 GitHub Actions 工作流。数据格式有变动时同时核对校验脚本、网页、任务提示词和两端小组件。
 - 改脚本后运行 `python3 -m unittest discover -s tests`（离线，不联网）。
 - 两端小组件共用 `data/latest.json`、分类颜色和跳转规则。模型卡使用 `?d=日期&m=slug`，专题使用 `?d=日期&s=slug`。功能更新在网页显示。
-- Scriptable 通过 `widget/loader.js` 获取已发布的 `widget/signal-widget.js`，加载器有改动时需重新安装。Übersicht 使用 `mac-widget/signal-widget.jsx`，按屏幕记住位置，按住 ⌥ 拖动后吸附到桌面小组件网格。
+- Scriptable 通过 `widget/loader.js` 获取已发布的 `widget/signal-widget.js`，加载器有改动时需重新安装。Übersicht 使用 `mac-widget/signal-widget.jsx`，按屏幕记住位置，按住 ⌥ 拖动后吸附到桌面小组件网格，并避开其他 Übersicht 小组件；最外层保留 `dan` 类名，最后一行保留 `signal-widget:end`。Mac 上用 `mac-widget/update.sh` 更新（命令见 README），脚本要兼容 macOS 自带的 bash 3.2 和 BSD 命令。
 - 任务提交使用 `git -c user.name="Signal Bot" -c user.email="noreply@github.com"`。发刊和专题只暂存 `data/`。
