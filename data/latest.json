@@ -1,37 +1,37 @@
 {
- "date": "2026-12-25",
- "headline": "特朗普称将签署芯片出口管制法案",
- "updatedAt": "2026-12-25T07:57:52+09:00",
+ "date": "2026-12-26",
+ "headline": "八大AI公司承诺引入外部安全评估",
+ "updatedAt": "2026-12-26T07:58:23+09:00",
  "count": 10,
  "lead": {
   "cat": "policy",
-  "title": "特朗普改口：将签署芯片出口管制法案",
-  "summary": "前几天还暗示可能否决，签署时间未定；中方称将坚决反制。"
+  "title": "八大AI公司承诺年底前引入外部安全评估",
+  "summary": "八家公司确认12月31日前找好外部机构评估安全控制，但没有写明逾期罚则"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "荷兰法院叫停Meta智能眼镜销售",
+   "title": "中国商务部：美芯片法案若生效必坚决反制",
+   "tier": "must"
+  },
+  {
+   "cat": "policy",
+   "title": "奥特曼：模型已在某些重要方面比人聪明",
    "tier": "must"
   },
   {
    "cat": "research",
-   "title": "OpenAI查明「AI婚礼」始末，恢复用该模型",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "美国突查16家雇主，留学生STEM OPT受审视",
+   "title": "Neuralink渐冻症关键试验植入首位患者",
    "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "家长起诉谷歌：Gemini在校收集学生数据",
+   "title": "美国学生告学区用AI全天监控，1月4日开庭",
    "tier": "brief"
   },
   {
-   "cat": "policy",
-   "title": "英伟达芯片走私案：新加坡将起诉Megaspeed",
+   "cat": "biz",
+   "title": "据报亚马逊洽谈让ChatGPT和Muse帮人购物",
    "tier": "brief"
   }
  ],
