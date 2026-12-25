@@ -3,8 +3,10 @@
 运行：python3 -m unittest discover -s tests
 """
 import io
+import http.client
 import json
 import sys
+import time
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timedelta, timezone
@@ -20,6 +22,7 @@ import inbox_view  # noqa: E402
 import read as reader  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
+SRC = [{"name": "实验室", "url": "https://example.org/a"}]
 
 
 class DataTestCase(unittest.TestCase):
@@ -38,7 +41,7 @@ class DataTestCase(unittest.TestCase):
             "key": self.key, "date": self.day, "edition": "morning",
             "createdAt": self.created.isoformat(), "headline": "量子研究新进展",
             "items": [
-                {"cat": "product", "title": "次要动态", "body": "一句话。", "score": 5, "tier": "brief"},
+                {"cat": "product", "title": "次要动态", "body": "一句话。", "score": 5, "tier": "brief", "sources": SRC},
                 {"cat": "research", "title": "量子研究新进展", "body": "研究团队发布实验结果。后续还要复现。",
                  "score": 9, "tier": "lead", "summary": "团队完成关键实验",
                  "sources": [{"name": "实验室", "url": "https://example.org/quantum/0"}]},
@@ -75,7 +78,7 @@ class DataTestCase(unittest.TestCase):
 
 class PublishTests(DataTestCase):
     def test_enough_items_need_no_short_reason(self):
-        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief"} for i in range(6)]
+        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief", "sources": SRC} for i in range(6)]
         self.publish({**self.issue, "items": self.issue["items"] + extra, "scan": {"checked": ["实验室"], "candidates": 20}})
         issue = self.read_json(self.issues / f"{self.key}.json")
         self.assertEqual(len(issue["items"]), 8)
@@ -127,7 +130,7 @@ class PublishTests(DataTestCase):
         self.assert_rejected({**self.issue, "short": "原" * 61})
         no_lead = {**self.issue, "items": [self.issue["items"][0]]}
         self.assert_rejected(no_lead)
-        musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must"} for i in range(4)]
+        musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must", "sources": SRC} for i in range(4)]
         self.assert_rejected({**self.issue, "items": self.issue["items"] + musts})
         bad_update = {**self.issue, "updates": [{"product": "Claude", "text": "新功能", "sources": []}]}
         self.assert_rejected(bad_update)
@@ -137,8 +140,13 @@ class PublishTests(DataTestCase):
         lead = self.issue["items"][1]
         self.assert_rejected({**self.issue, "items": [{**self.issue["items"][0], "impact": "brief 不写解读"}, lead]})
         self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "长" * 81}]})
-        imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。"} for i in range(2)]
+        imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。", "sources": SRC} for i in range(2)]
         self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "影响。"}] + imps})
+
+    def test_rejects_items_without_sources(self):
+        brief, lead = self.issue["items"]
+        self.assert_rejected({**self.issue, "items": [{**brief, "sources": []}, lead]})
+        self.assert_rejected({**self.issue, "items": [{k: v for k, v in brief.items() if k != "sources"}, lead]})
 
     def test_rejects_redirect_links(self):
         for url in ("https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc", "https://news.google.com/rss/x", "https://t.co/x"):
@@ -250,6 +258,18 @@ class InboxViewTests(unittest.TestCase):
         self.assertIn("功能更新候选", text)
 
 
+    def test_warnings_cover_partial_google_failure_and_empty_results(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            inbox_view.print_warnings([
+                {"id": "gn-a", "name": "Google 新闻：甲", "ok": False, "error": "HTTP 503"},
+                {"id": "gn-b", "name": "Google 新闻：乙", "ok": True, "warn": "解析到 0 条"},
+                {"id": "gn-c", "name": "Google 新闻：丙", "ok": True}, {"id": "gn-d", "name": "Google 新闻：丁", "ok": True},
+                {"id": "gn-e", "name": "Google 新闻：戊", "ok": True}, {"id": "lab", "name": "实验室", "ok": True}])
+        self.assertIn("5 组里有 2 组这次没抓到（HTTP 503）：甲；乙。", out.getvalue())
+        self.assertNotIn("实验室", out.getvalue())
+
+
 def fake_http(pages):
     """按网址返回事先准备好的页面，代替 fetch_inbox.http_get。"""
     def get(url, accept="*/*", timeout=30, retries=None):
@@ -282,6 +302,11 @@ class ReadTests(unittest.TestCase):
         self.assertIn("打不开", out)
         self.assertIn("Same story elsewhere  https://other.example/story", out)
         self.assertNotIn("其他报道", self.read({}, "https://paywall.example/a"))      # 没有标题就不去找
+
+    def test_broken_response_does_not_stop_the_other_articles(self):
+        with patch.object(fetch_inbox.urllib.request, "urlopen", side_effect=http.client.IncompleteRead(b"x", 9)), \
+                patch.object(fetch_inbox.time, "sleep"):
+            self.assertIn("打不开", reader.read("https://example.org/新闻", 4000))
 
     def test_search_words_drop_labels_and_credits(self):
         self.assertEqual(reader.search_words("Sources: security leaders prepare for Q-day (Sam Sabin/Axios)"),
@@ -377,6 +402,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([(e["title"], e["url"]) for e in r["entries"]],
                          [("Introducing Grok 9", "https://spacexsi.com/news/grok-9")])
 
+    def test_page_links_warn_when_dates_cannot_be_read(self):
+        src = source("xai-news")
+        listing = '<a href="/news/grok-9">Introducing Grok 9</a><a href="/news/grok-8">Introducing Grok 8</a>'
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: listing})):      # 文章页都打不开
+            r = fetch_inbox.fetch_page_links(src, self.ctx)
+        self.assertEqual((r["entries"], r["warn"]), ([], "2 条链接里有 2 条读不出发布日期，可能漏了新文章"))
+
     def test_list_blocks_read_title_date_and_link(self):
         src = source("english-uk")
         html = ('<div class="title">About us</div><div class="menu">Who we are</div>'      # 菜单里的同名标题不能混进来
@@ -429,6 +461,20 @@ class ParserTests(unittest.TestCase):
         self.assertEqual([i["watch"] for i in items], [["Anthropic/Claude"]])
         self.assertEqual(sorted(p.name for p in out.iterdir()), ["items.json", "source-status.json"])
         self.assertTrue(status["sources"][0]["ok"])
+
+    def test_run_keeps_finished_sources_when_one_hangs(self):
+        out = Path(self.enterContext(TemporaryDirectory()))
+        srcs = [dict(id=i, name=i, type="rss", url=i, tier=3, role="primary", watch=[]) for i in ("good", "stuck")]
+        entry = dict(title="Fresh story", url="https://example.org/1", published=self.now)
+
+        def fetch(src, ctx):
+            if src["id"] == "stuck":
+                time.sleep(0.5)
+            return dict(entries=[entry], fetched=1, http=200, error=None, ms=0)
+        with patch.object(fetch_inbox, "fetch_source", fetch), patch.object(fetch_inbox, "DEADLINE", 0.1):
+            items, status = fetch_inbox.run(srcs, out)
+        self.assertEqual([i["source"] for i in items], ["good"])
+        self.assertEqual([s["ok"] for s in status["sources"]], [True, False])
 
 
 if __name__ == "__main__":

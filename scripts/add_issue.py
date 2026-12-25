@@ -21,6 +21,7 @@
   score  重要度 1–10（打分标准见 README）
   tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
+  sources 至少 1 个原文直链 [{"name": "...", "url": "..."}]
   impact  可选，「影响」解读（80 字以内）：只给头条和必看，每期最多 2 条；何时写、写什么见 README「影响解读」
 每期通常 8–10 条。少于 8 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 8 条时 short 会被丢弃。
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
@@ -159,7 +160,9 @@ def normalize(d):
             fail(f'items[{i}].tier 只能是 lead / must / brief，实际是 {it["tier"]}')
         if not isinstance(it["score"], int) or not 1 <= it["score"] <= 10:
             fail(f"items[{i}].score 必须是 1–10 的整数")
-        check_sources(it.get("sources", []), f"items[{i}]")
+        if not it.get("sources"):
+            fail(f"items[{i}] 没有来源（sources）：每条至少要有 1 个能打开的原文链接，找不到就换一条")
+        check_sources(it["sources"], f"items[{i}]")
         it.pop("must", None)
         if "impact" in it:
             imp = str(it["impact"] or "").strip()

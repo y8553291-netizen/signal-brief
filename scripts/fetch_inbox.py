@@ -28,6 +28,7 @@ import gzip
 import hashlib
 import html as htmlmod
 import json
+import os
 import re
 import sys
 import threading
@@ -44,7 +45,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inbox_config as C  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
 OUT = Path("/tmp/signal-inbox")
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
@@ -144,13 +144,15 @@ def _polite_wait(host):
 
 
 BACKOFF = (4, 12, 30)      # 429/5xx 重试前等几秒，一次比一次久
+DEADLINE = 100             # 整次抓取最多几秒：到点就用已经抓到的，没抓完的源记为失败，不让几个卡住的源拖垮整期
 
 
 def http_get(url, accept="*/*", timeout=30, retries=None):
     """返回 (状态码, 字节, Content-Type, 最终地址)。失败抛 FetchError。
 
-    谷歌新闻对 GitHub 机房 IP 偶尔整批返回 503，所以 google.com 多重试两次、等得更久。
+    谷歌新闻偶尔整批返回 503，所以 google.com 多重试两次、等得更久。
     """
+    url = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")      # 网址里的中文和空格要先转义
     host = urllib.parse.urlparse(url).hostname or ""
     if retries is None:
         retries = 3 if host.endswith("google.com") else 1
@@ -174,7 +176,7 @@ def http_get(url, accept="*/*", timeout=30, retries=None):
                 time.sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
                 continue
             raise FetchError("HTTP %d" % e.code, e.code)
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except Exception as e:      # 断线、内容截断、压缩损坏等都算没抓到，由调用方按 FetchError 处理
             if attempt < retries:
                 time.sleep(3)
                 continue
@@ -446,17 +448,19 @@ def fetch_page_links(src, ctx):
     # 链接文字和网址里找不到日期时，打开文章页读发布时间（按页面顺序，每个源最多 ENRICH 篇）。
     now = ctx["now"]
     lo = now - timedelta(hours=C.WINDOW_HOURS)
-    entries, budget = [], ENRICH
+    entries, budget, checked, undated = [], ENRICH, 0, 0
     for href, atext in links:
         title = title_from_anchor(atext)
         d, _ = find_date(atext)
         if not d:
             d, _ = find_date(href)
         pub = day_end(d, now) if d else None
+        checked += 1
         if pub is not None and pub < lo:
             continue
         if pub is None or title.lower() in WEAK_TITLES or len(title) < 6:
             if budget <= 0:
+                checked -= 1
                 continue
             budget -= 1
             try:
@@ -470,13 +474,15 @@ def fetch_page_links(src, ctx):
                         pub = day_end(pub.date(), now)      # 只写了日期：按当天结束算，否则会被窗口提前切掉
             except FetchError:
                 pass
+        undated += pub is None
         if not (pub and pub >= lo):
             continue
         if not title or title.lower() in WEAK_TITLES:
             title = href.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
         entries.append(dict(title=title, url=href, published=pub, snippet="", origin="", guid=href,
                             dateOnly=bool(d) and pub == day_end(d, now)))
-    return dict(entries=entries, fetched=len(links), http=status)
+    warn = "%d 条链接里有 %d 条读不出发布日期，可能漏了新文章" % (checked, undated) if undated * 2 > checked else None
+    return dict(entries=entries, fetched=len(links), http=status, warn=warn)
 
 
 def fetch_list_blocks(src, ctx):
@@ -869,10 +875,13 @@ def run(sources, out_dir, dry=False):
     now = now_utc()
     ctx = {"now": now}
     results = {}
-    with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(fetch_source, s, ctx): s for s in sources}
-        for f in cf.as_completed(futs):
-            results[futs[f]["id"]] = f.result()
+    ex = cf.ThreadPoolExecutor(max_workers=16)
+    futs = {ex.submit(fetch_source, s, ctx): s for s in sources}
+    done, _ = cf.wait(futs, timeout=DEADLINE)
+    ex.shutdown(wait=False, cancel_futures=True)
+    for f, s in futs.items():
+        results[s["id"]] = f.result() if f in done else dict(
+            entries=[], fetched=0, error="超时：%d 秒内没抓完" % DEADLINE, ms=DEADLINE * 1000)
 
     merged = {}
     for src in sources:
@@ -895,8 +904,9 @@ def run(sources, out_dir, dry=False):
                   inWindow=counts.get(src["id"], 0), ms=r["ms"])
         if r.get("dropped"):
             st["dropped"] = r["dropped"]              # 谷歌新闻里被过滤掉的股价/财经转载条数
-        if ok and r["fetched"] == 0:
-            st["warn"] = "解析到 0 条，页面或订阅源结构可能变了"
+        warn = "解析到 0 条，页面或订阅源结构可能变了" if r["fetched"] == 0 else r.get("warn")
+        if ok and warn:
+            st["warn"] = warn
         statuses.append(st)
     ok_n = sum(1 for s in statuses if s["ok"])
     status_doc = dict(generatedAt=iso(now), summary=dict(sources=len(statuses), ok=ok_n, failed=len(statuses) - ok_n,
@@ -943,4 +953,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = main()
+    sys.stdout.flush()
+    os._exit(code)      # 到点还卡着的抓取线程不等了
