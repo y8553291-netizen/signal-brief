@@ -22,7 +22,13 @@ Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻�
 | `watchlist.md`、`sources.md` | 关注清单、采集门槛和出处规则 |
 | `specials.md`、`models.md` | 发布会专题和新模型卡规范 |
 | `widget/loader.js`、`widget/signal-widget.js` | Scriptable 加载器和小组件 |
-| `mac-widget/signal-widget.jsx` | Übersicht macOS 桌面小组件 |
+| `mac-widget/signal-widget.jsx`、`mac-widget/update.sh` | Übersicht macOS 桌面小组件和它的更新脚本 |
+
+在 Mac 终端粘贴这一行，桌面小组件就换成最新版，旧版会先备份：
+
+```bash
+curl -fsSL https://y8553291-netizen.github.io/signal-brief/mac-widget/update.sh | bash
+```
 
 ## 搜索
 

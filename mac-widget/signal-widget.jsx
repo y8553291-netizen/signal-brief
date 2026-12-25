@@ -15,7 +15,8 @@ const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 export const refreshFrequency = 30 * 60 * 1000;
 
 // 按 Übersicht 窗口尺寸保存位置，越界时自动定位。
-const POS_KEY = "signal-brief-pos-v1";
+const POS_KEY = "signal-brief-pos-v2";
+const LEGACY_POS_KEY = "daily-ai-news-pos-v3";
 const screenKey = () => `${POS_KEY}@${window.innerWidth}x${window.innerHeight}`;
 const readKey = (k) => {
   try {
@@ -26,10 +27,17 @@ const readKey = (k) => {
 };
 const fitsScreen = (p) => p.left >= 0 && p.top >= 0 && p.left + SIZE <= window.innerWidth + 1 && p.top + SIZE <= window.innerHeight + 1;
 const loadPos = () => {
-  const p = readKey(screenKey());
-  if (p) return fitsScreen(p) ? p : null;
-  const old = readKey(POS_KEY);
-  return old && fitsScreen(old) ? old : null;
+  const keys = [
+    screenKey(),
+    `${LEGACY_POS_KEY}@${window.innerWidth}x${window.innerHeight}`,
+    POS_KEY,
+    LEGACY_POS_KEY,
+  ];
+  for (const k of keys) {
+    const p = readKey(k);
+    if (p && fitsScreen(p)) return p;
+  }
+  return null;
 };
 const savePos = (p) => { try { localStorage.setItem(screenKey(), JSON.stringify(p)); } catch (e) {} };
 
@@ -65,13 +73,22 @@ const readNative = () =>
 
 const overlaps = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
 
+// 桌面上其他 Übersicht 小组件占的位置，摆放时避开
+const otherWidgets = () =>
+  Array.from(document.querySelectorAll(".zx, [data-widget-box]"))
+    .filter((el) => !el.classList.contains("dan"))
+    .map((el) => el.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0)
+    .map((r) => ({ x: r.left - INSET, y: r.top - INSET, w: r.width + INSET * 2, h: r.height + INSET * 2 }));
+
 // 给定 Signal 左上角（小组件坐标），返回吸附后的位置
 const snapTo = (left, top, cells) => {
   const W = window.innerWidth, H = window.innerHeight;
+  const blocks = cells.concat(otherWidgets());
   const cx = left - INSET, cy = top - INSET; // 换成格子坐标
   const fits = (x, y) => x >= -1 && y >= -1 && x + CELL <= W + 1 && y + CELL <= H + 1;
-  if (!cells.length) {
-    // 没有原生小组件：靠哪边就按哪边的边距对齐
+  if (!blocks.length) {
+    // 没有原生小组件与其他 Übersicht 小组件：靠哪边就按哪边的边距对齐
     const m = 8;
     const fromRight = cx + CELL / 2 > W / 2;
     const k = Math.max(0, Math.round((fromRight ? W - m - CELL - cx : cx - m) / PITCH));
@@ -79,9 +96,10 @@ const snapTo = (left, top, cells) => {
     const j = Math.max(0, Math.min(Math.floor((H - m - CELL) / PITCH), Math.round((cy - m) / PITCH)));
     return { left: x + INSET, top: m + j * PITCH + INSET };
   }
-  // 以最近的原生小组件为基准
+  // 以最近的原生小组件（无原生时以最近其他小组件）为基准，并避开所有已有小组件
+  const anchors = cells.length ? cells : blocks;
   const d2 = (c) => (c.x + c.w / 2 - (cx + CELL / 2)) ** 2 + (c.y + c.h / 2 - (cy + CELL / 2)) ** 2;
-  const anchor = cells.reduce((a, c) => (d2(c) < d2(a) ? c : a));
+  const anchor = anchors.reduce((a, c) => (d2(c) < d2(a) ? c : a));
   const i0 = Math.round((cx - anchor.x) / PITCH), j0 = Math.round((cy - anchor.y) / PITCH);
   let best = null;
   for (let di = -12; di <= 12; di++) {
@@ -89,7 +107,7 @@ const snapTo = (left, top, cells) => {
       const x = anchor.x + (i0 + di) * PITCH, y = anchor.y + (j0 + dj) * PITCH;
       if (!fits(x, y)) continue;
       const r = { x, y, w: CELL, h: CELL };
-      if (cells.some((c) => overlaps(r, c))) continue;
+      if (blocks.some((c) => overlaps(r, c))) continue;
       const dist = (x - cx) ** 2 + (y - cy) ** 2;
       if (!best || dist < best.dist) best = { x, y, dist };
     }
@@ -330,3 +348,5 @@ export const render = ({ data, error }) => {
     </div>
   );
 };
+
+// signal-widget:end（更新脚本靠这一行确认文件下载完整，保持在最后）
