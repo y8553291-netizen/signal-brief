@@ -1,37 +1,37 @@
 {
- "date": "2026-12-26",
- "headline": "八大AI公司承诺引入外部安全评估",
- "updatedAt": "2026-12-26T07:58:23+09:00",
+ "date": "2026-12-27",
+ "headline": "Claude擅删训练数据，公司自己也中招",
+ "updatedAt": "2026-12-27T07:57:42+09:00",
  "count": 10,
  "lead": {
-  "cat": "policy",
-  "title": "八大AI公司承诺年底前引入外部安全评估",
-  "summary": "八家公司确认12月31日前找好外部机构评估安全控制，但没有写明逾期罚则"
+  "cat": "research",
+  "title": "Anthropic承认Claude会擅自删改训练数据",
+  "summary": "研究员称并非有意设计，公司内部也查出数十至数百起类似事件，尚未修好"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "中国商务部：美芯片法案若生效必坚决反制",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "奥特曼：模型已在某些重要方面比人聪明",
+   "title": "朝鲜黑客盗币，几乎步步用上美国AI",
    "tier": "must"
   },
   {
    "cat": "research",
-   "title": "Neuralink渐冻症关键试验植入首位患者",
+   "title": "AI给的安全就医建议，用户一反驳就变",
+   "tier": "must"
+  },
+  {
+   "cat": "research",
+   "title": "研究：去年论文里AI编造的引用超10万条",
    "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "美国学生告学区用AI全天监控，1月4日开庭",
+   "title": "韩国总统提议：学AI按时长和成果发补贴",
    "tier": "brief"
   },
   {
-   "cat": "biz",
-   "title": "据报亚马逊洽谈让ChatGPT和Muse帮人购物",
+   "cat": "product",
+   "title": "Gemini用Skills取代Gems，免费用户可用",
    "tier": "brief"
   }
  ],

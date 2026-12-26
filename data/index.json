@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T07:58:23+09:00",
+ "generatedAt": "2026-12-27T07:57:42+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -226,6 +226,14 @@
    "date": "2026-12-26",
    "headline": "八大AI公司承诺引入外部安全评估",
    "updatedAt": "2026-12-26T07:58:23+09:00",
+   "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-27",
+   "headline": "Claude擅删训练数据，公司自己也中招",
+   "updatedAt": "2026-12-27T07:57:42+09:00",
    "count": 10,
    "specials": [],
    "models": []
