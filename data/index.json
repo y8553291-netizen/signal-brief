@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T07:57:42+09:00",
+ "generatedAt": "2026-12-28T07:57:16+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -235,6 +235,14 @@
    "headline": "Claude擅删训练数据，公司自己也中招",
    "updatedAt": "2026-12-27T07:57:42+09:00",
    "count": 10,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "特朗普拒签芯片法案，但放行生效",
+   "updatedAt": "2026-12-28T07:57:16+09:00",
+   "count": 9,
    "specials": [],
    "models": []
   }

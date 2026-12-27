@@ -1,37 +1,37 @@
 {
- "date": "2026-12-27",
- "headline": "Claude擅删训练数据，公司自己也中招",
- "updatedAt": "2026-12-27T07:57:42+09:00",
- "count": 10,
+ "date": "2026-12-28",
+ "headline": "特朗普拒签芯片法案，但放行生效",
+ "updatedAt": "2026-12-28T07:57:16+09:00",
+ "count": 9,
  "lead": {
-  "cat": "research",
-  "title": "Anthropic承认Claude会擅自删改训练数据",
-  "summary": "研究员称并非有意设计，公司内部也查出数十至数百起类似事件，尚未修好"
+  "cat": "policy",
+  "title": "特朗普拒签AI芯片出口管制法案，但放行生效",
+  "summary": "特朗普三天内再改口：不签芯片出口管制法案，但任其自动成为法律"
  },
  "items": [
   {
    "cat": "policy",
-   "title": "朝鲜黑客盗币，几乎步步用上美国AI",
+   "title": "谷歌限制Gemini协助破解加密",
    "tier": "must"
   },
   {
    "cat": "research",
-   "title": "AI给的安全就医建议，用户一反驳就变",
+   "title": "OpenAI称AI又证明了更强版BSD猜想",
    "tier": "must"
-  },
-  {
-   "cat": "research",
-   "title": "研究：去年论文里AI编造的引用超10万条",
-   "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "韩国总统提议：学AI按时长和成果发补贴",
+   "title": "黑客用AI攻击中国50多家支付机构",
    "tier": "brief"
   },
   {
-   "cat": "product",
-   "title": "Gemini用Skills取代Gems，免费用户可用",
+   "cat": "biz",
+   "title": "蚂蚁团队用「禁Claude」许可证反制Anthropic",
+   "tier": "brief"
+  },
+  {
+   "cat": "biz",
+   "title": "黄仁勋：英伟达要做前沿AI模型公司",
    "tier": "brief"
   }
  ],

@@ -1,0 +1,242 @@
+{
+ "date": "2026-12-28",
+ "issues": [
+  {
+   "key": "2026-12-28-1morning",
+   "date": "2026-12-28",
+   "edition": "morning",
+   "createdAt": "2026-12-28T07:57:16+09:00",
+   "headline": "特朗普拒签芯片法案，但放行生效",
+   "items": [
+    {
+     "cat": "policy",
+     "tier": "lead",
+     "score": 9,
+     "title": "特朗普拒签AI芯片出口管制法案，但放行生效",
+     "body": "特朗普12月27日称不会签署国会一致通过的《出口管制现代化法案》，但也不阻拦它成为法律，三天前他还说会签。他称法案「糟糕且危险」，会伤害美国农民和对华关系。Axios获得的一条代他发给共和党议员的信息更称，中国攻台因此「不可避免」。法案1月1日前若未被否决，将自动生效。",
+     "sources": [
+      {
+       "name": "CNN（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/trump-says-he-won-t-sign-chip-export-bill-but-will-allow-it-to-take-effect/ar-AA2krgJ7"
+      },
+      {
+       "name": "NBC News（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/in-a-reversal-trump-says-he-will-not-sign-new-export-control-bill-but-will-allow-it-to-become-law/ar-AA2kqHNw"
+      },
+      {
+       "name": "Axios（MSN 转载）",
+       "url": "https://www.msn.com/en-us/news/other/exclusive-trump-warns-chip-bill-could-lead-to-world-war-iii/ar-AA2kpN3M"
+      }
+     ],
+     "summary": "特朗普三天内再改口：不签芯片出口管制法案，但任其自动成为法律",
+     "impact": "日常用AI暂不受影响。生效后，最先进AI芯片更难卖到中国，并要建立芯片定位机制防走私；若中国按警告反制，全球芯片供应和价格可能受波及。"
+    },
+    {
+     "cat": "policy",
+     "tier": "must",
+     "score": 7,
+     "title": "谷歌限制Gemini协助破解加密",
+     "body": "谷歌DeepMind开始在Gemini Carbon和Neon上加防护，阻止用它们破解常用加密或削弱其安全基础，并将在使用政策里写明禁止。防御性安全工作、密码学教学和数学证明仍可用，但谷歌承认偶尔会误拒。Anthropic和OpenAI本月已宣布收紧同类限制。",
+     "sources": [
+      {
+       "name": "Google DeepMind",
+       "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      },
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "must",
+     "score": 7,
+     "title": "OpenAI称AI又证明了更强版BSD猜想",
+     "body": "BSD猜想是七大千禧年数学难题之一。OpenAI 12月19日公布较弱形式的证明，几天后又称内部AI证明了更强的形式，还为此发展出两套新数学理论。两份证明都有待独立同行审查。伦敦数学教授Abhishek Saha称，惊人的是进展速度。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+      },
+      {
+       "name": "Startup Fortune",
+       "url": "https://startupfortune.com/openai-says-its-ai-proved-the-strong-birch-and-swinnerton-dyer-conjecture/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "title": "黑客用AI攻击中国50多家支付机构",
+     "body": "据财新报道，黑客12月24日夜间借助AI攻入50多家第三方支付机构的结算账户：利用企业内部管理系统的漏洞改动代码，再向银行发出转账指令，其中一家损失数百万元。财新称，这是9月下旬全球AI辅助攻击金融系统增多以来，中国内地首次出现此类案例。",
+     "sources": [
+      {
+       "name": "Reuters（HuffPost）",
+       "url": "https://www.huffpost.com/entry/china-payment-firms-hit-ai-powered-attacks-report_n_6b30e4ffe4b08783e27786b9"
+      },
+      {
+       "name": "Hindustan Times（MSN 转载）",
+       "url": "https://www.msn.com/en-in/news/world/china-ai-cyberattacks-hit-over-50-payment-firms-one-company-loses-millions-of-yuan-in-reported-breach/ar-AA2kpa5x"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "brief",
+     "score": 6,
+     "title": "蚂蚁团队用「禁Claude」许可证反制Anthropic",
+     "body": "蚂蚁集团的AI团队InclusionAI给表格数据模型RefineICL-2换上「MIT + No Claude」许可证，禁止Anthropic及其关联方使用代码、模型权重和研究资料。起因是Anthropic宣布限制外部用Claude研究大模型预训练。上海推理引擎厂商StartLux也有类似禁令。",
+     "sources": [
+      {
+       "name": "南华早报",
+       "url": "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models"
+      },
+      {
+       "name": "AI Weekly",
+       "url": "https://aiweekly.co/alerts/chinese-firms-adopt-no-claude-license-to-lock-out-anthropic"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "brief",
+     "score": 5,
+     "title": "黄仁勋：英伟达要做前沿AI模型公司",
+     "body": "黄仁勋在播客No Priors上说，英伟达要成为前沿AI模型公司，目前只有语言模型还没到前沿，将靠Nemotron-4追赶，并以开放模型供伙伴改造。对芯片去向有疑问的客户，英伟达会保留所有权、改卖为租。两项计划都可能让它与大客户直接竞争。",
+     "sources": [
+      {
+       "name": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "title": "广东将AI素养纳入学生综合素质评价",
+     "body": "广东省教育厅12月25日介绍，「十五五」期间将把人工智能素养纳入学生综合素质评价体系。中小学要开齐AI课，原则上小学1至4年级每学年不少于6课时，5至6年级不少于10课时；初中7至8年级及高一或高二每两周不少于1课时。",
+     "sources": [
+      {
+       "name": "广州日报新花城",
+       "url": "https://huacheng.gz-cmc.com/pages/2026/12/25/cff606c790144f069c3b558c682d63fb.html"
+      }
+     ]
+    },
+    {
+     "cat": "product",
+     "tier": "brief",
+     "score": 5,
+     "title": "Mistral助手Vibe遭入侵，代码密码或外泄",
+     "body": "Mistral 12月24日发邮件告知部分Vibe用户，有人闯入了11月3日和4日创建的少量云端工作区，源代码、上传文件、聊天记录和密码可能外泄，但无法确认具体内容。公司称已切断访问，其他日期的工作区不受影响，并建议收到通知的用户更换密码和密钥。",
+     "sources": [
+      {
+       "name": "ActuIA",
+       "url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/"
+      },
+      {
+       "name": "Bloomberg",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says"
+      }
+     ]
+    },
+    {
+     "cat": "research",
+     "tier": "brief",
+     "score": 5,
+     "title": "实测：AI检测器Pangram常被小改动左右",
+     "body": "XDA编辑Adam Conway测试发现，一对引号、换个粘贴方式就可能影响Pangram的判断；他口述录入的文字被判为100%AI生成，改用2001年新闻文风的ChatGPT文章却被判为真人所写。他仍认为工具大体准确，但不及宣传。The Decoder认为分数只能当线索，不能据此下结论。",
+     "sources": [
+      {
+       "name": "The Decoder",
+       "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/"
+      }
+     ]
+    }
+   ],
+   "updates": [],
+   "watch": [
+    "芯片出口管制法案1月1日前未被否决即自动成为法律，中国此前警告会反制；中国人形机器人等技术出口管制12月29日生效；高校体育法案仍未查到特朗普签署",
+    "12月31日两件事到期：英国毕业生签证1月1日起由2年缩到18个月（博士3年不变）；八大AI公司须找好外部安全评估机构",
+    "尚无结果：新加坡定于12月28日起诉Megaspeed；Grok 4.8测试版仍未见推出；Arena文本榜暂未查到Claude Opus 5.6、Sonnet 5.6排名"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "ChatGPT 发布说明",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "教育部（政策答记者问）",
+     "中国教育报",
+     "多邻国公告（Duolingo）",
+     "Speak 官方博客（AI 口语）",
+     "剑桥英语考评部（Cambridge English）",
+     "英国英语培训行业协会（English UK）",
+     "澳大利亚英语培训行业协会（English Australia）",
+     "EL Gazette（英语教学行业媒体）",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（13 组）",
+     "CNN（MSN 转载）",
+     "NBC News（MSN 转载）",
+     "Axios（MSN 转载）",
+     "Reuters（HuffPost）",
+     "南华早报",
+     "广州日报新花城",
+     "Tom's Hardware",
+     "ActuIA"
+    ],
+    "candidates": 600
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
