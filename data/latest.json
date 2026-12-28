@@ -1,37 +1,37 @@
 {
- "date": "2026-12-28",
- "headline": "特朗普拒签芯片法案，但放行生效",
- "updatedAt": "2026-12-28T07:57:16+09:00",
- "count": 9,
+ "date": "2026-12-29",
+ "headline": "Claude桌面版被曝暗查电脑，已停用",
+ "updatedAt": "2026-12-29T07:57:22+09:00",
+ "count": 8,
  "lead": {
-  "cat": "policy",
-  "title": "特朗普拒签AI芯片出口管制法案，但放行生效",
-  "summary": "特朗普三天内再改口：不签芯片出口管制法案，但任其自动成为法律"
+  "cat": "product",
+  "title": "Claude桌面版被曝暗查用户电脑，已停用",
+  "summary": "部分账号被收集设备和活动信息，新版已移除该模块"
  },
  "items": [
   {
-   "cat": "policy",
-   "title": "谷歌限制Gemini协助破解加密",
+   "cat": "research",
+   "title": "用脱口秀短片教英语，学员更敢开口",
    "tier": "must"
   },
   {
    "cat": "research",
-   "title": "OpenAI称AI又证明了更强版BSD猜想",
+   "title": "10分钟英语课小循环：只提一处，当场改",
+   "tier": "must"
+  },
+  {
+   "cat": "product",
+   "title": "Gmail网页版1月起不再代收其他邮箱",
    "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "黑客用AI攻击中国50多家支付机构",
+   "title": "中国人工智能法草案首次提请审议",
    "tier": "brief"
   },
   {
-   "cat": "biz",
-   "title": "蚂蚁团队用「禁Claude」许可证反制Anthropic",
-   "tier": "brief"
-  },
-  {
-   "cat": "biz",
-   "title": "黄仁勋：英伟达要做前沿AI模型公司",
+   "cat": "policy",
+   "title": "韩国统一海外学历认定，三年制本科可认",
    "tier": "brief"
   }
  ],
