@@ -623,6 +623,28 @@ def fetch_changelog_chatgpt(src, ctx):
     return dict(entries=out, fetched=len(entries), http=status)
 
 
+def fetch_changelog_gemini(src, ctx):
+    """Gemini 应用发布说明（gemini.google）：<h2> 是日期（2026.12.15），下面每个 <h3> 是一项更新，
+    正文第一格「What:」写功能和开放范围（地区、订阅、年龄），第二格「Why:」是宣传，不取。"""
+    status, data, ctype, final = http_get(src["url"], accept="text/html,*/*")
+    text = decode_html(data, ctype)
+    entries = []
+    for day in re.split(r'(?i)(?=<h2[^>]*releaseNoteCardTitle)', text)[1:]:
+        m = re.match(r"(?is)<h2[^>]*>\s*(\d{4})\.(\d{1,2})\.(\d{1,2})\s*</h2>", day)
+        if not m:
+            continue
+        d = date(*map(int, m.groups()))
+        for block in re.split(r'(?i)(?=<h3[^>]*featureTitle)', day)[1:]:
+            title = strip_html(re.match(r"(?is)<h3[^>]*>(.*?)</h3>", block).group(1))
+            what = re.search(r"(?is)<li[^>]*>(.*?)</li>", block)
+            snippet = re.sub(r"^What:\s*", "", strip_html(what.group(1))) if what else ""
+            entries.append(dict(title="Gemini：" + title, url=src["url"], published=day_end(d, ctx["now"]), snippet=snippet,
+                                origin="", guid="%s|%s|%s" % (src["id"], d, title), dateOnly=True))
+    if not entries:
+        raise FetchError("没有解析到更新条目，页面格式可能变了")
+    return dict(entries=entries[: src.get("take", 40)], fetched=len(entries), http=status)
+
+
 def fetch_changelog_codex(src, ctx):
     """ChatGPT 与 Codex 更新日志（learn.chatgpt.com）：每条是 <li id="codex-日期-标题">，带 <time> 和 <h3>。
     GitHub 发版镜像（data-changelog-source="release"，如 Codex CLI 0.163.0）是工程细节，不收。"""
@@ -757,7 +779,8 @@ FETCHERS = {
     "rss": fetch_rss, "gnews": fetch_gnews, "page_links": fetch_page_links,
     "list_blocks": fetch_list_blocks, "release_notes": fetch_release_notes,
     "changelog_update": fetch_changelog_update, "changelog_chatgpt": fetch_changelog_chatgpt,
-    "changelog_codex": fetch_changelog_codex, "hn": fetch_hn, "hf_papers": fetch_hf_papers, "launch_library": fetch_launch_library,
+    "changelog_codex": fetch_changelog_codex, "changelog_gemini": fetch_changelog_gemini,
+    "hn": fetch_hn, "hf_papers": fetch_hf_papers, "launch_library": fetch_launch_library,
     "spacex_updates": fetch_spacex_updates, "ai_news_radar": fetch_ai_news_radar, "follow_builders": fetch_follow_builders,
 }
 

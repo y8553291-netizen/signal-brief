@@ -23,9 +23,10 @@
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
   sources 至少 1 个原文直链 [{"name": "...", "url": "..."}]
   impact  可选，「影响」解读（80 字以内）：只给头条和必看，每期最多 2 条；何时写、写什么见 README「影响解读」
-每期通常 8–10 条。少于 8 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 8 条时 short 会被丢弃。
+  use     可选，「怎么用」（80 字以内）：读者能照着做的事，只给头条和必看；和 impact 二选一，见 README「怎么用」
+每期通常 5–8 条。少于 5 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 5 条时 short 会被丢弃。
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
-  [{"product": "Claude Code", "text": "一句话说明可感知的变化（60 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
+  [{"product": "Claude Code", "text": "一句话说明可感知的变化（80 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
   product 是产品名（14 字以内，例如 ChatGPT、Codex、Claude Code、Claude、Gemini）；date 是官方发布日期（可省略）；sources 至少 1 个官方来源；最多 8 条，不打分、不分档。
   text 里写清适用范围（订阅、地区、平台有限制时）；和最近 14 天写过的几乎一样会报错。
 每期还要有 scan：{"checked": [实际检查过的来源名称], "candidates": 看过的候选条数}，见 sources.md
@@ -70,7 +71,7 @@ CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
 IMPACT_MAX, IMPACT_PER_ISSUE = 80, 2   # 影响解读：只给头条和必看里经过别的环节才起作用的新闻（见 README）
-MIN_ITEMS, SHORT_MAX = 8, 60   # 条数下限：少于 8 条必须在 short 里写明原因（见 README）
+MIN_ITEMS, SHORT_MAX = 5, 60   # 条数下限：少于 5 条必须在 short 里写明原因（见 README）
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 跳转地址过一阵就失效，不能当出处
 REDIRECT_HOSTS = {"news.google.com", "vertexaisearch.cloud.google.com", "t.co"}
@@ -174,6 +175,18 @@ def normalize(d):
                 fail(f"items[{i}].impact 有 {len(imp)} 字，请压到 {IMPACT_MAX} 字以内：只写落到谁身上、变什么，以及在什么条件下")
             else:
                 it["impact"] = imp
+        if "use" in it:
+            use = str(it["use"] or "").strip()
+            if not use:
+                it.pop("use")
+            elif it["tier"] == "brief":
+                fail(f"items[{i}] 是 brief，不写 use：真能用上的条目应放进必看")
+            elif it.get("impact"):
+                fail(f"items[{i}] 同时写了 use 和 impact，只留一个：能照着做的写 use")
+            elif len(use) > IMPACT_MAX:
+                fail(f"items[{i}].use 有 {len(use)} 字，请压到 {IMPACT_MAX} 字以内：只写做什么、在哪做")
+            else:
+                it["use"] = use
     leads = [it for it in items if it["tier"] == "lead"]
     musts = [it for it in items if it["tier"] == "must"]
     for it in leads:
@@ -189,8 +202,8 @@ def normalize(d):
     short = str(d.pop("short", "") or "").strip()
     if len(items) < MIN_ITEMS:
         if not short:
-            fail(f"本期只有 {len(items)} 条，少于 {MIN_ITEMS} 条。先从 4–5 分的候选里补足；"
-                 f"候选确实不够时，在 short 字段写明原因（{SHORT_MAX} 字以内），例如「周末，4 分以上候选只有 6 条」")
+            fail(f"本期只有 {len(items)} 条，少于 {MIN_ITEMS} 条。先看有没有漏掉能用上的和真正的大事；"
+                 f"候选确实不够时，在 short 字段写明原因（{SHORT_MAX} 字以内），例如「周末，够格的候选只有 4 条」")
         if len(short) > SHORT_MAX:
             fail(f"short 要在 {SHORT_MAX} 字以内")
         d["short"] = short
@@ -204,8 +217,8 @@ def normalize(d):
         for i, u in enumerate(ups):
             if not u.get("product") or len(u["product"]) > 14:
                 fail(f"updates[{i}] 需要 product（产品名，14 字以内，例如 ChatGPT、Claude Code）")
-            if not u.get("text") or len(u["text"]) > 60:
-                fail(f"updates[{i}] 需要 text（一句话，60 字以内）")
+            if not u.get("text") or len(u["text"]) > 80:
+                fail(f"updates[{i}] 需要 text（一句话，80 字以内）")
             if u.get("date") and not DATE_RE.match(str(u["date"])):
                 fail(f"updates[{i}].date 格式应为 YYYY-MM-DD")
             srcs = u.get("sources")

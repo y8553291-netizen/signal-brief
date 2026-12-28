@@ -78,10 +78,10 @@ class DataTestCase(unittest.TestCase):
 
 class PublishTests(DataTestCase):
     def test_enough_items_need_no_short_reason(self):
-        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief", "sources": SRC} for i in range(6)]
+        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief", "sources": SRC} for i in range(3)]
         self.publish({**self.issue, "items": self.issue["items"] + extra, "scan": {"checked": ["实验室"], "candidates": 20}})
         issue = self.read_json(self.issues / f"{self.key}.json")
-        self.assertEqual(len(issue["items"]), 8)
+        self.assertEqual(len(issue["items"]), 5)
         self.assertNotIn("short", issue)
 
     def test_publish_sorts_strips_skipped_and_rebuilds(self):
@@ -168,6 +168,21 @@ class PublishTests(DataTestCase):
         saved = self.read_json(self.issues / f"{self.key}.json")["items"]
         self.assertEqual(saved[0]["impact"], "日常使用不受影响。")
         self.assertNotIn("impact", saved[1])
+
+    def test_use_kept_on_lead_and_searchable(self):
+        lead = {**self.issue["items"][1], "use": " 上传课文，生成听力材料。 "}
+        self.publish({**self.issue, "items": [self.issue["items"][0], lead]})
+        saved = self.read_json(self.issues / f"{self.key}.json")["items"]
+        self.assertEqual(saved[0]["use"], "上传课文，生成听力材料。")
+        found = self.read_json(self.data / "search" / f"{self.day[:7]}.json")
+        self.assertEqual([e.get("u") for e in found if e["k"] == "item"], ["上传课文，生成听力材料。", None])
+
+    def test_rejects_misplaced_use(self):
+        brief, lead = self.issue["items"]
+        for items in ([{**brief, "use": "试试"}, lead], [brief, {**lead, "use": "试" * 81}],
+                      [brief, {**lead, "use": "试试", "impact": "有影响"}]):
+            with self.subTest(items=items):
+                self.assert_rejected({**self.issue, "items": items})
 
     def test_refuses_overwrite_without_force(self):
         self.publish()
@@ -359,6 +374,16 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(titles, ["Claude Code 2.1.340：Added lockedEffortLevel to managed settings",
                                   "Claude Code 2.1.339：Faster startup"])
         self.assertEqual(r["entries"][0]["snippet"], "Added Google sign-in")
+
+    def test_gemini_release_notes_keep_what_and_availability(self):
+        html = ('<h2 class="_releaseNoteCardTitle_x">2026.12.15</h2><div><h3 class="_featureTitle_x">Mini chat</h3><ul>'
+                '<li><p><b>What:</b> A small window.</p><p>U.S. only.</p></li><li><p><b>Why:</b> Faster.</p></li></ul></div>'
+                '<div><h3 class="_featureTitle_x">Comics</h3></div>')
+        src = source("gemini-release-notes")
+        with patch.object(fetch_inbox, "http_get", fake_http({src["url"]: html})):
+            r = fetch_inbox.fetch_changelog_gemini(src, self.ctx)
+        self.assertEqual([e["title"] for e in r["entries"]], ["Gemini：Mini chat", "Gemini：Comics"])
+        self.assertEqual(r["entries"][0]["snippet"], "A small window. U.S. only.")
 
     def test_chatgpt_release_notes_keep_availability(self):
         html = ("<h1>ChatGPT release notes</h1><p>Review the latest updates.</p>"
