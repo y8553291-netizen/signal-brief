@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "nz-china-whv-2027",
+  "title": "新西兰打工度假签证（中国）",
+  "who": "中国护照、住在中国，18–30岁，高中以上学历，能提供英语成绩",
+  "step": "先备好学历认证和英语成绩，开放当天抢名额（每年1000个，上次2026年7月2日开放）",
+  "check": "2027-02-01",
+  "sources": [
+   {
+    "name": "新西兰移民局",
+    "url": "https://www.immigration.govt.nz/visas/china-working-holiday-visa"
+   },
+   {
+    "name": "新西兰移民局开放日期",
+    "url": "https://www.immigration.govt.nz/about-us/news-centre/2026-opening-dates-for-capped-working-holiday-schemes-confirmed"
+   }
+  ]
+ },
+ {
+  "slug": "au-462-ballot-2027",
+  "title": "澳洲462打工度假签证抽签",
+  "who": "中国护照，18–30岁，没拿过这个签证；学历和英语要求以官网为准",
+  "step": "开放期间在线登记参加抽签，抽中后再递申请；上一轮是2026年6月4日至25日",
+  "check": "2027-05-15",
+  "sources": [
+   {
+    "name": "澳大利亚驻华使馆",
+    "url": "https://china.embassy.gov.au/bjng/WHV2026-27EN.html"
+   }
+  ]
+ }
+]

@@ -120,7 +120,7 @@ p,li,.t,.up-t,.arch .h{text-wrap:pretty}
 .watch ul{margin:0;list-style:none;background:var(--card);border-radius:var(--r-m);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
 
 .scan{font-size:var(--t-cap);line-height:1.5;color:var(--sub)}
-/* 功能更新：Claude、ChatGPT 里用户能直接感觉到的变化，放在今日必看下面。两组：Claude（含 Claude Code）、ChatGPT（含 Codex）。
+/* 功能更新：Claude、ChatGPT、Gemini 里用户能直接感觉到的变化，放在今日必看下面。三组：Claude（含 Claude Code）、ChatGPT（含 Codex）、Gemini（含 Gemini Notebook）。
    层次：产品组标题 → 一句话 → 小灰日期；同组同一天只写一次日期；三天以前的条目整行变灰。整行点开官方来源 */
 .up{background:var(--card);border-radius:var(--r-m);padding-inline:var(--s5);display:flex;flex-direction:column}
 .up-g{display:flex;flex-direction:column;padding-block:var(--s4) var(--s2)}
@@ -345,18 +345,18 @@ function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])
 function card(it,lead){
   return h("article",{class:"card"+(lead?" lead":""),style:kv(it.cat)},
     h("div",{class:"panel","aria-hidden":"true"},h("span",{},(CATS[it.cat]||CATS.model)[0])),
-    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),it.impact?h("p",{class:"imp"},h("b",{},"影响"),it.impact):null,src(it.sources)));
+    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),it.use?h("p",{class:"imp"},h("b",{},"怎么用"),it.use):it.impact?h("p",{class:"imp"},h("b",{},"影响"),it.impact):null,src(it.sources)));
 }
 function row(it){
   return h("details",{style:kv(it.cat)},
     h("summary",{},h("span",{class:"dot","aria-label":(CATS[it.cat]||CATS.model)[1]}),h("span",{class:"t"},it.title)),
     h("div",{class:"more"},h("p",{},it.body),src(it.sources)));
 }
-// 功能更新：按产品分两组（Claude、ChatGPT），组的先后按各组最新一条的日期；子产品（Claude Code、Codex）在句子前带灰色小字
+// 功能更新：按产品分三组（Claude、ChatGPT、Gemini），组的先后按各组最新一条的日期；子产品（Claude Code、Codex、Gemini Notebook）在句子前带灰色小字
 function updatesBlock(day,issueDate){
   const ups=day.flatMap(x=>Array.isArray(x.updates)?x.updates:[]);
   if(!ups.length)return null;
-  const fam=p=>/^claude/i.test(p)?"Claude":/chatgpt|codex|openai|gpt/i.test(p)?"ChatGPT":p;
+  const fam=p=>/^claude/i.test(p)?"Claude":/chatgpt|codex|openai|gpt/i.test(p)?"ChatGPT":/gemini|notebooklm/i.test(p)?"Gemini":p;
   const groups=new Map();
   for(const u of ups){const f=fam(u.product||"");if(!groups.has(f))groups.set(f,[]);groups.get(f).push(u)}
   const latest=g=>g.reduce((m,u)=>(u.date||"")>m?u.date:m,"");
@@ -592,10 +592,10 @@ function split(q,all){
   const terms=out.map(x=>norm(x).s).filter(Boolean);
   return terms.length>termsOf(q).length?{words:out,terms}:null;
 }
-const prep=e=>e.n||(e.n={t:norm((e.p?e.p+" ":"")+e.t),b:norm(e.b||""),i:norm(e.i||"")});
+const prep=e=>e.n||(e.n={t:norm((e.p?e.p+" ":"")+e.t),b:norm(e.b||""),i:norm(e.i||""),u:norm(e.u||"")});
 function match(e,terms){
   const n=prep(e);
-  return terms.every(t=>expand(t).some(a=>hits(n.t,a).length||hits(n.b,a).length||hits(n.i,a).length));
+  return terms.every(t=>expand(t).some(a=>hits(n.t,a).length||hits(n.b,a).length||hits(n.i,a).length||hits(n.u,a).length));
 }
 function marks(text,terms){
   const n=norm(text),r=terms.flatMap(t=>expand(t).flatMap(a=>hits(n,a))).sort((a,b)=>a[0]-b[0]),out=[];
@@ -608,7 +608,7 @@ function marks(text,terms){
 function snippet(e,terms){
   if(terms.every(t=>expand(t).some(a=>hits(e.n.t,a).length)))return null;
   const inTitle=t=>expand(t).some(a=>hits(e.n.t,a).length);
-  for(const k of ["b","i"]){
+  for(const k of ["b","i","u"]){
     const pos=terms.filter(t=>!inTitle(t)).flatMap(t=>expand(t).flatMap(a=>hits(e.n[k],a))).map(x=>x[0]);
     if(!pos.length)continue;
     const raw=e.n[k].raw,at=Math.min(...pos);
@@ -631,6 +631,7 @@ function resultRow(e,terms){
       h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms)),
       h("span",{class:"up-d"},md(e.d)),snippet(e,terms)),
     h("div",{class:"more"},e.b?h("p",{},marks(e.b,terms)):null,
+      e.u?h("p",{class:"imp"},h("b",{},"怎么用"),marks(e.u,terms)):null,
       e.i?h("p",{class:"imp"},h("b",{},"影响"),marks(e.i,terms)):null,
       src((e.s||[]).map(([name,url])=>({name,url}))),
       h("button",{type:"button",class:"lnk",onclick:()=>jump(e)},open)));

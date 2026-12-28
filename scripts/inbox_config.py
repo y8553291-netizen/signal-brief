@@ -158,6 +158,17 @@ SOURCES = [
          url="https://code.claude.com/docs/en/changelog.md", link="https://code.claude.com/docs/en/changelog",
          label="Claude Code", take=15, tier=1, role="primary", region="intl", watch=["Anthropic/Claude"],
          kind="changelog", limit=15),
+    dict(id="gemini-release-notes", name="Gemini 发布说明", type="changelog_gemini", url="https://gemini.google/release-notes/",
+         tier=1, role="primary", region="intl", watch=["Google/Gemini"], kind="changelog", limit=20),
+    dict(id="gemini-notebook", name="Gemini Notebook 官方博客", type="rss",   # 原 NotebookLM
+         url="https://blog.google/innovation-and-ai/products/gemini-notebook/rss/",
+         tier=1, role="primary", region="intl", watch=["Google/Gemini"], kind="changelog", limit=10),
+    dict(id="gemini-app-blog", name="Gemini 官方博客", type="rss", url="https://blog.google/products-and-platforms/products/gemini/rss/",
+         tier=1, role="primary", region="intl", watch=["Google/Gemini"], limit=20),
+    # 谷歌课堂、文档、Meet 等的更新，多数和 AI、教育无关，只留打上标签的
+    dict(id="workspace-updates", name="Google Workspace 更新", type="rss",
+         url="https://workspaceupdates.googleblog.com/feeds/posts/default?alt=rss",
+         tier=1, role="primary", region="intl", keep_only_tagged=True, limit=25),
     dict(id="deepmind", name="Google DeepMind 博客", type="rss", url="https://deepmind.google/blog/rss.xml",
          tier=1, role="primary", region="intl", watch=["Google/Gemini"], limit=30),
     dict(id="google-ai", name="Google AI 栏目", type="rss",
@@ -226,6 +237,33 @@ SOURCES = [
     dict(id="jyb", name="中国教育报", type="page_links", url="http://www.jyb.cn/",
          link_re=r"^https?://www\.jyb\.cn/.*/t\d{8}_\d+\.html$", watch=["AI与教育"], watch_requires="ai",
          keep_only_tagged=True, tier=4, role="primary", region="cn"),
+
+    # 出国机会。2026-12 逐个试过、没有收的：澳洲内政部（403，日期改看驻华使馆网页）、新西兰移民局订阅源（404）、德国 Make it in Germany（没有订阅源）
+    dict(id="ircc", name="加拿大移民部（IRCC）", type="rss",
+         url="https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=20&format=atom",
+         tier=1, role="primary", region="intl", watch=["留学与签证政策"], limit=20),
+
+    # AI 教学工具和教学方法：老师亲手试过的介绍，不带 AI 的好方法也要，所以不按 AI 关键词过滤。
+    # 只当线索，写之前回到工具官网或原始研究核实。停更没收：Future Teach、AI x Education、Scott Thornbury；打不开：TeachingEnglish、剑桥 ELT 博客
+    dict(id="jisc-ai", name="Jisc 国家 AI 中心（英国高校）", type="rss", url="https://nationalcentreforai.jiscinvolve.org/wp/feed/",
+         tier=4, role="primary", region="intl", watch=["AI与教育"], limit=10),
+    dict(id="ferlazzo", name="Larry Ferlazzo（英语教师博客）", type="rss", url="https://larryferlazzo.edublogs.org/feed/",
+         tier=5, role="lead", region="intl", watch=["AI与教育"], limit=20),
+    dict(id="peachey", name="Nik Peachey（英语教学工具）", type="rss", url="https://nikpeachey.substack.com/feed",
+         tier=5, role="lead", region="intl", watch=["AI与教育"], limit=10),
+    dict(id="control-alt-achieve", name="Control Alt Achieve（谷歌工具教学用法）", type="rss",
+         url="https://www.controlaltachieve.com/feeds/posts/default?alt=rss",
+         tier=5, role="lead", region="intl", watch=["AI与教育"], limit=10),
+    dict(id="ditch-that-textbook", name="Ditch That Textbook（课堂工具和做法）", type="rss", url="https://ditchthattextbook.com/feed/",
+         tier=5, role="lead", region="intl", watch=["AI与教育"], limit=10),
+    dict(id="sandy-millin", name="Sandy Millin（英语教学做法）", type="rss", url="https://sandymillin.wordpress.com/feed/",
+         tier=5, role="lead", region="intl", watch=["英语教学与语言培训行业"], limit=10),
+    dict(id="conti", name="Gianfranco Conti（语言教学法）", type="rss", url="https://gianfrancoconti.com/feed/",
+         tier=5, role="lead", region="intl", watch=["英语教学与语言培训行业"], limit=10),
+    dict(id="learning-scientists", name="The Learning Scientists（学习方法研究）", type="rss", url="https://www.learningscientists.org/blog?format=rss",
+         tier=5, role="lead", region="intl", watch=["英语教学与语言培训行业"], limit=10),
+    dict(id="producthunt-languages", name="Product Hunt：语言学习新产品", type="rss", url="https://www.producthunt.com/feed?category=languages",
+         tier=5, role="lead", region="intl", watch=["英语教学与语言培训行业"], limit=10),
 
     # 英语教学与语言培训行业。2026-12 逐个试过、没有收的：
     # 新东方、好未来、有道、多邻国的投资者关系页（403，美通社镜像上基本只有财报）；新东方企业网首页（能抓，但多是考研、信息学活动稿）；
@@ -327,11 +365,19 @@ SOURCES = [
         ["AI与教育"], layer=1, requires="ai", keep=True),
     _gn("gn-abroad", "Google 新闻：留学、签证、雅思", '"international students" visa OR "study abroad" OR "graduate route" OR IELTS OR "QS World University Rankings" when:2d',
         ["留学与签证政策"], layer=1),
+    _gn("gn-opportunity", "Google 新闻：打工度假、毕业后工作、人才签证、奖学金",
+        '"working holiday" visa OR "post-study work" OR "youth mobility" OR "talent visa" OR "job seeker visa" OR "scholarship applications open" when:2d',
+        ["留学与签证政策"], layer=1),
+    _gn("gn-edu-tools", "Google 新闻：AI 学习和教学工具",
+        '"AI tutor" OR "study mode" OR "NotebookLM" OR "Gemini Notebook" OR "AI speaking practice" OR "for teachers" AI tool when:2d',
+        ["AI与教育"], layer=1, requires="ai", keep=True),
     _gn("gn-english", "Google 新闻：语言学习与英语培训", 'Duolingo OR "language learning" OR "English language teaching" when:2d',
         ["英语教学与语言培训行业"], layer=1),
     _gn("gn-zh-edu", "Google 新闻（中文）：教育部与 AI 教育", "教育部 人工智能 教育 when:2d", ["AI与教育"], layer=1, region="cn", requires="ai", keep=True),
     _gn("gn-zh-abroad-english", "Google 新闻（中文）：留学与英语培训", "留学 签证 OR 雅思 OR 新东方 OR 英语培训 OR 多邻国 when:2d",
         region="cn", keep=True),
+    _gn("gn-zh-opportunity", "Google 新闻（中文）：打工度假、工签、奖学金", "打工度假 OR 毕业生工签 OR 人才签证 OR 留学奖学金 申请 when:2d",
+        ["留学与签证政策"], layer=1, region="cn"),
 ]
 
 GNEWS_LOCALES = {

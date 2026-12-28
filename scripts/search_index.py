@@ -6,7 +6,7 @@
 
 每条的字段（字段名取短，减小下载量）：
   d 日期  k 类型（item 新闻 / up 功能更新 / special 专题 / model 模型卡）  c 分类  t 标题  b 正文
-  可选：i 影响解读  p 产品名（功能更新）  g slug（专题、模型卡）  s 来源 [[名称, 网址], …]
+  可选：i 影响解读  u 怎么用  p 产品名（功能更新）  g slug（专题、模型卡）  s 来源 [[名称, 网址], …]
 """
 import json
 import sys
@@ -36,6 +36,8 @@ def day_entries(day):
             e = {"d": d, "k": "item", "c": it["cat"], "t": it["title"], "b": it["body"], "s": _sources(it)}
             if it.get("impact"):
                 e["i"] = it["impact"]
+            if it.get("use"):
+                e["u"] = it["use"]
             out.append(e)
         for u in x.get("updates", []):
             out.append({"d": d, "k": "up", "c": "up", "p": u.get("product", ""), "t": u["text"], "b": "", "s": _sources(u)})
