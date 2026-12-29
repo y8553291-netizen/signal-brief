@@ -1,5 +1,41 @@
 [
  {
+  "slug": "sweden-master-2027",
+  "title": "瑞典英文授课硕士（2027秋季）",
+  "who": "不限国籍，有本科学历（应届可看各校要求），能提供英语成绩",
+  "step": "在University Admissions建账号选专业并排序，非欧盟公民付900克朗申请费",
+  "opens": "2026-10-16",
+  "closes": "2027-01-15",
+  "sources": [
+   {
+    "name": "乌普萨拉大学申请指南",
+    "url": "https://www.uu.se/en/study/masters-studies/application/application-guide"
+   },
+   {
+    "name": "University Admissions",
+    "url": "https://www.universityadmissions.se/en/apply-to-masters/"
+   }
+  ]
+ },
+ {
+  "slug": "helsinki-master-2027",
+  "title": "赫尔辛基大学国际硕士及学费减免",
+  "who": "不限国籍，有本科学历，应届可先申请；减免只给要交学费的非欧盟学生",
+  "step": "1月5日起在Studyinfo报名并申请减免学费，非欧盟公民付100欧元申请费",
+  "opens": "2027-01-05",
+  "closes": "2027-01-19",
+  "sources": [
+   {
+    "name": "赫尔辛基大学申请日程",
+    "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/how-apply"
+   },
+   {
+    "name": "赫尔辛基大学学费与奖学金",
+    "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+   }
+  ]
+ },
+ {
   "slug": "nz-china-whv-2027",
   "title": "新西兰打工度假签证（中国）",
   "who": "中国护照、住在中国，18–30岁，高中以上学历，能提供英语成绩",

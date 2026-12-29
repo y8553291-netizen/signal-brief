@@ -1,37 +1,37 @@
 {
- "date": "2026-12-29",
- "headline": "Claude桌面版被曝暗查电脑，已停用",
- "updatedAt": "2026-12-29T07:57:22+09:00",
+ "date": "2026-12-30",
+ "headline": "谷歌遭入侵，两款Gemini代码被偷",
+ "updatedAt": "2026-12-30T07:57:06+09:00",
  "count": 8,
  "lead": {
-  "cat": "product",
-  "title": "Claude桌面版被曝暗查用户电脑，已停用",
-  "summary": "部分账号被收集设备和活动信息，新版已移除该模块"
+  "cat": "model",
+  "title": "谷歌遭入侵，两款Gemini模型代码被偷",
+  "summary": "谷歌称用户数据没有被碰，但没说清被偷的是哪些代码"
  },
  "items": [
   {
-   "cat": "research",
-   "title": "用脱口秀短片教英语，学员更敢开口",
+   "cat": "policy",
+   "title": "瑞典、赫尔辛基大学硕士1月中旬截止申请",
    "tier": "must"
   },
   {
    "cat": "research",
-   "title": "10分钟英语课小循环：只提一处，当场改",
+   "title": "英语课热身：五列字母拼单词",
    "tier": "must"
   },
   {
    "cat": "product",
-   "title": "Gmail网页版1月起不再代收其他邮箱",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "中国人工智能法草案首次提请审议",
+   "title": "Claude查设备风波：手机版也有，正删数据",
    "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "韩国统一海外学历认定，三年制本科可认",
+   "title": "五大AI公司掌门人2月9日到国会作证",
+   "tier": "brief"
+  },
+  {
+   "cat": "research",
+   "title": "匿名者称用AI证明了朗兰兹纲领的一部分",
    "tier": "brief"
   }
  ],

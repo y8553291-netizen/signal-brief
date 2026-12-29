@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T07:57:22+09:00",
+ "generatedAt": "2026-12-30T07:57:06+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -250,6 +250,14 @@
    "date": "2026-12-29",
    "headline": "Claude桌面版被曝暗查电脑，已停用",
    "updatedAt": "2026-12-29T07:57:22+09:00",
+   "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-30",
+   "headline": "谷歌遭入侵，两款Gemini代码被偷",
+   "updatedAt": "2026-12-30T07:57:06+09:00",
    "count": 8,
    "specials": [],
    "models": []
