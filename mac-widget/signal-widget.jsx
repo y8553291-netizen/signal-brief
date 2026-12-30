@@ -227,14 +227,14 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[封面底色, 封面上的光, 分类名]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色, 深色, 分类名, 浅色封面, 深色封面]，封面三个颜色是主色、下沿、右上角的光。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#0071e3", "#2997ff", "模型"],
-  policy: ["#8944ab", "#bf5af2", "政策"],
-  product: ["#1a8a4a", "#30d158", "产品"],
-  biz: ["#d45a00", "#ff9f0a", "商业"],
-  china: ["#d70015", "#ff453a", "中国"],
-  research: ["#00809a", "#40c8e0", "研究"],
+  model: ["#0071e3", "#2997ff", "模型", ["#0e62c6", "#0646af", "#1582df"], ["#0953b0", "#043594", "#1275d1"]],
+  policy: ["#8944ab", "#bf5af2", "政策", ["#7f3bc1", "#6022ad", "#a95bdf"], ["#6e2bb3", "#4d0c98", "#9449cd"]],
+  product: ["#1a8a4a", "#30d158", "产品", ["#12804c", "#0d6549", "#159249"], ["#0d6c43", "#09503b", "#148b4b"]],
+  biz: ["#d45a00", "#ff9f0a", "商业", ["#bb5211", "#a5360b", "#c46315"], ["#a6430e", "#892408", "#c36213"]],
+  china: ["#d70015", "#ff453a", "中国", ["#c51d28", "#9f0f2a", "#e24134"], ["#ae1226", "#7e0923", "#d4302e"]],
+  research: ["#00809a", "#40c8e0", "研究", ["#12748d", "#0d5775", "#18899b"], ["#106179", "#074561", "#138295"]],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -242,7 +242,7 @@ const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
 const cat = (c) => CATS[c] || CATS.model;
 // 封面左上角的字：平时是分类名，当天有新模型或发布会时直接写明
 const kick = (l) => (l.model ? "新模型" : l.special ? "发布会" : cat(l.cat)[2]);
-// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「未更新」
+// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「还没更新」
 const isStale = (d) => {
   const now = new Date(Date.now() + 9 * 36e5);
   const due = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - (now.getUTCHours() < 9 ? 864e5 : 0);
@@ -276,11 +276,9 @@ const CSS = `
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 @media (prefers-color-scheme: dark) {
   .dan { --bg:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --shadow:rgba(0,0,0,.35); }
-  .dan-pan::before { opacity: .55; }
-  .dan-pan::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.3); } }
-.dan-pan { flex: none; position: relative; height: 158px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden; }
-.dan-pan::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 90% at 100% 0%, var(--g), transparent); }
-.dan-pan > * { position: relative; z-index: 1; }
+  .dan-pan { --d0:var(--n0) !important; --d1:var(--n1) !important; --d2:var(--n2) !important; } }
+.dan-pan { flex: none; height: 158px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
+  background: radial-gradient(80% 90% at 100% 0%, var(--d2), transparent), linear-gradient(200deg, var(--d0), var(--d1) 85%); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
 .dan-d b { font-weight: 600; margin-right: 6px; }
 .dan-t { margin-top: auto; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
@@ -295,9 +293,11 @@ const CSS = `
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 封面底色：分类色从上往下压暗，右上角一片光，和网页一致
-const shade = (hex, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, "0")).join("");
-const panel = (c) => ({ background: `linear-gradient(200deg, ${shade(cat(c)[0], 0.12)}, ${shade(cat(c)[0], 0.36)} 70%)`, "--g": cat(c)[1] + "a6" });
+// 封面底色：右上角一片光，往下变深，和网页一致。浅色和深色桌面各用一套颜色
+const panel = (c) => {
+  const day = cat(c)[3] || CATS.model[3], night = cat(c)[4] || day;
+  return Object.fromEntries([...day.map((v, i) => ["--d" + i, v]), ...night.map((v, i) => ["--n" + i, v])]);
+};
 
 export const render = ({ data, error }) => {
   if (!data || !data.lead) {
@@ -306,7 +306,7 @@ export const render = ({ data, error }) => {
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
         <div className="dan-empty">
           <b>Signal</b>
-          {error ? "暂时连不上网站，联网后会自动刷新。" : "正在加载…"}
+          {error ? "现在连不上网，连上后会自己更新。" : "正在打开…"}
         </div>
       </div>
     );
@@ -314,10 +314,10 @@ export const render = ({ data, error }) => {
   const lead = data.lead;
   link = linkFor(data);
   return (
-    <div className="dan" onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可移动位置">
+    <div className="dan" onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="dan-pan" style={panel(lead.cat)}>
-        <span className="dan-d"><b>{kick(lead)}</b>{longDate(data.date) + (isStale(data.date) ? " 未更新" : "")}</span>
+        <span className="dan-d"><b>{kick(lead)}</b>{longDate(data.date) + (isStale(data.date) ? " 还没更新" : "")}</span>
         <div className="dan-t">{lead.model || lead.special ? lead.title : data.headline || lead.title}</div>
         {lead.summary ? <div className="dan-s">{lead.summary}</div> : null}
       </div>

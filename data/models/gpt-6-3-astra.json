@@ -54,11 +54,11 @@
  "use": [
   {
    "where": "ChatGPT",
-   "value": "Plus 起"
+   "value": "Plus 会员"
   },
   {
    "where": "Codex",
-   "value": "Plus 起"
+   "value": "Plus 会员"
   }
  ],
  "sources": [

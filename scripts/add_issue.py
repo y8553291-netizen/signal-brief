@@ -58,14 +58,16 @@ MODELS = ROOT / "data" / "models"
 # 新模型卡：只有在 Arena 文本榜上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# 分类颜色的唯一来源：[浅色, 深色, 标签]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+# 分类颜色的唯一来源：[浅色, 深色, 标签, 浅色封面, 深色封面]。
+# 前两个给文字和圆点；封面各三个颜色 [主色, 下沿, 右上角的光]，每类单独调过，别用加黑的办法推算（会发脏），正文白字对比度不低于 4.5。
+# 写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
 CAT_STYLE = {
-    "model":    ["#0071e3", "#2997ff", "模型"],
-    "policy":   ["#8944ab", "#bf5af2", "政策"],
-    "product":  ["#1a8a4a", "#30d158", "产品"],
-    "biz":      ["#d45a00", "#ff9f0a", "商业"],
-    "china":    ["#d70015", "#ff453a", "中国"],
-    "research": ["#00809a", "#40c8e0", "研究"],
+    "model":    ["#0071e3", "#2997ff", "模型", ["#0e62c6", "#0646af", "#1582df"], ["#0953b0", "#043594", "#1275d1"]],
+    "policy":   ["#8944ab", "#bf5af2", "政策", ["#7f3bc1", "#6022ad", "#a95bdf"], ["#6e2bb3", "#4d0c98", "#9449cd"]],
+    "product":  ["#1a8a4a", "#30d158", "产品", ["#12804c", "#0d6549", "#159249"], ["#0d6c43", "#09503b", "#148b4b"]],
+    "biz":      ["#d45a00", "#ff9f0a", "商业", ["#bb5211", "#a5360b", "#c46315"], ["#a6430e", "#892408", "#c36213"]],
+    "china":    ["#d70015", "#ff453a", "中国", ["#c51d28", "#9f0f2a", "#e24134"], ["#ae1226", "#7e0923", "#d4302e"]],
+    "research": ["#00809a", "#40c8e0", "研究", ["#12748d", "#0d5775", "#18899b"], ["#106179", "#074561", "#138295"]],
 }
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
@@ -417,8 +419,8 @@ def rebuild():
             "headline": x["headline"] if x else f'{last_md["name"]} 发布',
             "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(x["items"]) if x else 0,
-            "lead": {"cat": "model", "title": f'{last_md["name"]}：Arena 排名{last_md["rankText"]}',
-                     "summary": f'{u["where"]} {u["value"]}' + (f'（{u["note"]}）' if u.get("note") else ""),
+            "lead": {"cat": "model", "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
+                     "summary": f'{u["where"]} {u["value"]}可用' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
             "items": [_brief(it) for it in (x["items"] if x else [])][:5],
         }
