@@ -229,12 +229,12 @@ export const updateState = (event, prev) => {
 
 // 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#211e42"],
-  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#2e193a"],
-  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#17271c"],
-  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#381b11"],
-  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#3c161d"],
-  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#022b33"],
+  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#2a1950"],
+  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#381442"],
+  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#0d2e1d"],
+  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#40190e"],
+  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#45111d"],
+  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#012e35"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,19 +268,20 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --bg:#fffbf7; --ink:#241c1a; --sub:#6b5e58; --line:#eaddd5; --shadow:rgba(0,0,0,.12);
+.dan { --c4:#ffc6a9; --c5:#26203f; --bg:color-mix(in oklab, var(--c4) 20%, #fffaf6); --ink:var(--c5); --sub:#6b5e58; --line:color-mix(in oklab, var(--c4) 60%, #e6d6cc); --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:var(--c5, #301f23); --ink:#f7f1ed; --sub:#bdb0ab; --line:#503c40; --shadow:rgba(0,0,0,.35); } }
+  .dan { --bg:var(--c5); --ink:color-mix(in oklab, var(--c4) 34%, #fff); --sub:#bdb0ab; --line:color-mix(in oklab, var(--c5) 80%, #fff); --shadow:rgba(0,0,0,.35); } }
 .dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
   background: linear-gradient(158deg, var(--c1), var(--c2) 58%, var(--c3) 88%, var(--c4)); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d b { font-weight: 600; margin-right: 6px; }
-.dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
+.dan-d { color: color-mix(in oklab, var(--c4) 16%, #fff); }
+.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: var(--c5); background: var(--c4); }
+.dan-t { color: color-mix(in oklab, var(--c4) var(--lit, 62%), #fff); margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -295,7 +296,7 @@ const CSS = `
 // 封面底色：整块都是浓的分类色，越往下越亮越暖，和网页一致
 const panel = (c) => {
   const s = cat(c)[6] ? cat(c) : CATS.model;
-  return { "--c1": s[3], "--c2": s[4], "--c3": s[5], "--c4": s[6], ...(s[7] ? { "--c5": s[7] } : {}) };
+  return { "--c1": s[3], "--c2": s[4], "--c3": s[5], "--c4": s[6], "--lit": ["biz", "product", "research"].includes(c) ? "34%" : "62%", ...(s[7] ? { "--c5": s[7] } : {}) };
 };
 
 export const render = ({ data, error }) => {

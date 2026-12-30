@@ -8,12 +8,12 @@ const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
 // 每个分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#211e42"],
-  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#2e193a"],
-  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#17271c"],
-  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#381b11"],
-  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#3c161d"],
-  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#022b33"],
+  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#2a1950"],
+  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#381442"],
+  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#0d2e1d"],
+  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#40190e"],
+  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#45111d"],
+  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#012e35"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -37,6 +37,18 @@ function coverGradient(c) {
   g.startPoint = new Point(0.3, 0);
   g.endPoint = new Point(0.7, 1);
   return g;
+}
+
+// 两个颜色按比例调：p 是 a 占多少
+const mix = (a, b, p) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, "0")).join("");
+// 当天头条的一套色：标签底、标签字、封面上的字、纸、纸上的字、细线
+function tones(c) {
+  const s = cat(c)[7] ? cat(c) : CATS.model, warm = s[6], night = s[7];
+  const both = (a, b) => Color.dynamic(new Color(a), new Color(b));
+  return {
+    tag: new Color(warm), tagInk: new Color(night), title: new Color(mix(warm, "#ffffff", ["biz", "product", "research"].includes(c) ? 0.34 : 0.62)), text: new Color(mix(warm, "#ffffff", 0.16)),
+    bg: both(mix(warm, "#fffaf6", 0.2), night), ink: both(night, mix(warm, "#ffffff", 0.34)), line: both(mix(warm, "#e6d6cc", 0.6), mix(night, "#ffffff", 0.8)),
+  };
 }
 
 // 取数据：联网失败时用上次缓存
@@ -92,25 +104,31 @@ function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
   p.layoutVertically();
   const top = p.addStack();
   top.layoutHorizontally();
-  text(top, kick(lead), Font.semiboldSystemFont(13), Color.white(), 1);
+  top.centerAlignContent();
+  const k = tones(lead.cat);
+  const tag = top.addStack();
+  tag.backgroundColor = k.tag;
+  tag.cornerRadius = 6;
+  tag.setPadding(2, 6, 2, 6);
+  text(tag, kick(lead), Font.semiboldSystemFont(11), k.tagInk, 1);
   top.addSpacer(6);
-  fit(text(top, dateLabel, Font.systemFont(13), Color.white(), 1), 0.7);
+  fit(text(top, dateLabel, Font.systemFont(13), k.text, 1), 0.7);
   top.addSpacer();
   p.addSpacer(6);
-  const line = (s, font, lines) => {
+  const line = (s, font, color, lines) => {
     const r = p.addStack();
     r.layoutHorizontally();
-    fit(text(r, s, font, Color.white(), lines));
+    fit(text(r, s, font, color, lines));
     r.addSpacer();
   };
-  line(title, Font.semiboldSystemFont(titleSize), summary ? 2 : 5);
-  if (summary) { p.addSpacer(4); line(summary, Font.systemFont(13), 2); }
+  line(title, Font.semiboldSystemFont(titleSize), k.title, summary ? 2 : 5);
+  if (summary) { p.addSpacer(4); line(summary, Font.systemFont(13), k.text, 2); }
   p.addSpacer();
   return p;
 }
 
 // 其余新闻：只用细线隔开，上下间距平均分
-function rows(parent, items, size) {
+function rows(parent, items, size, k) {
   items.forEach((it, i) => {
     if (i) {
       parent.addSpacer();
@@ -118,12 +136,12 @@ function rows(parent, items, size) {
       d.size = new Size(0, 1);
       d.layoutHorizontally();
       d.addSpacer();
-      d.backgroundColor = C.line;
+      d.backgroundColor = k.line;
       parent.addSpacer();
     }
     const r = parent.addStack();
     r.layoutHorizontally();
-    fit(text(r, it.title, Font.systemFont(size), C.ink, 2), 0.85);
+    fit(text(r, it.title, Font.systemFont(size), k.ink, 2), 0.85);
     r.addSpacer();
   });
 }
@@ -154,9 +172,9 @@ async function build() {
     return w;
   }
 
-  // 深色模式的纸跟着头条的颜色走，和网页一致
-  const night = data && data.lead && cat(data.lead.cat)[7];
-  w.backgroundColor = night ? Color.dynamic(new Color("#fffbf7"), new Color(night)) : C.bg;
+  // 纸跟着头条的颜色走，和网页一致
+  const k = tones(data ? data.lead.cat : "model");
+  w.backgroundColor = k.bg;
   w.setPadding(0, 0, 0, 0);
 
   if (!data) {
@@ -189,7 +207,7 @@ async function build() {
     r.setPadding(14, 16, 14, 16);
     // 有特别长的标题时少放一条，保证每条都完整显示
     const three = data.items.slice(0, 3);
-    rows(r, three.some((it) => it.title.length > 24) ? three.slice(0, 2) : three, 13);
+    rows(r, three.some((it) => it.title.length > 24) ? three.slice(0, 2) : three, 13, k);
     return w;
   }
 
@@ -198,7 +216,7 @@ async function build() {
   const b = w.addStack();
   b.layoutVertically();
   b.setPadding(16, 16, 16, 16);
-  rows(b, data.items.slice(0, fam === "extraLarge" ? 5 : 4), 15);
+  rows(b, data.items.slice(0, fam === "extraLarge" ? 5 : 4), 15, k);
   return w;
 }
 
