@@ -180,9 +180,11 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 
 /* 宽屏的更多动态：左边选，右边看 */
 .split{display:none}
-.pick{display:flex;gap:var(--s3);width:100%;padding:11px var(--s3);border-radius:var(--r-s);corner-shape:squircle;line-height:1.5}
+.picks{position:relative}
+.thumb{position:absolute;inset:0 0 auto;border-radius:var(--r-s);corner-shape:squircle;background:var(--box)}
+.pick{position:relative;display:flex;gap:var(--s3);width:100%;padding:11px var(--s3);border-radius:var(--r-s);corner-shape:squircle;line-height:1.5}
 .pick .cat{flex:none;align-self:flex-start;margin-top:1px}
-.pick[aria-selected="true"]{background:var(--box);font-weight:600}
+.pick[aria-selected="true"]{font-weight:600}
 .panes{display:grid;padding:var(--s6) 28px 28px;border-radius:var(--r-m);corner-shape:squircle;background:var(--box)}
 .pane{grid-area:1/1;visibility:hidden}
 .pane.on{visibility:visible}
@@ -288,7 +290,8 @@ a.up-row:hover .up-t{color:var(--link)}
 @keyframes spot{from{background-color:var(--hit)}}
 .spot{animation:spot 1.6s var(--ease)}
 
-/* 反应：按下变淡，换日期时内容轻轻浮上来，展开时顺着高度打开。只用这三种，不加装饰性动画 */
+/* 反应：按下变淡，换日期时内容轻轻浮上来，展开时顺着高度打开，更多动态换一条时选中框滑过去、右边淡入。
+   只在帮人看清“刚才变了什么”时用，不加装饰性动画 */
 button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
 .tile,.sp-card{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .tile:active,.sp-card:active{opacity:1!important;transform:scale(.97)}
@@ -298,6 +301,9 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   .row::details-content{height:0;overflow:clip;transition:height .26s var(--ease),content-visibility .26s allow-discrete}
   .row[open]::details-content{height:auto}
 }
+.moved .thumb{transition:transform .28s cubic-bezier(.4,0,.2,1),height .28s cubic-bezier(.4,0,.2,1)}
+.moved .pane.on{animation:show .28s ease-out}
+@keyframes show{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .rise #head > *,.rise .body > *{animation:rise .32s var(--ease)}
 
@@ -415,12 +421,20 @@ function row(it){
 function moreBlock(items){
   const tabs=items.map((it,i)=>h("button",{class:"pick",role:"tab",id:"pk"+i,"aria-controls":"pn"+i,onclick:()=>pick(i)},h("span",{class:"cat",style:tagOf(it.cat)},catName(it.cat)),h("span",{class:"t"},it.title)));
   const panes=items.map((it,i)=>h("article",{class:"pane",role:"tabpanel",id:"pn"+i,"aria-labelledby":"pk"+i},h("h4",{},it.title),pre(it),h("p",{},it.body),src(it.sources,it)));
-  const pick=n=>tabs.forEach((b,i)=>{b.setAttribute("aria-selected",i===n);b.tabIndex=i===n?0:-1;panes[i].classList.toggle("on",i===n)});
+  // 白色选中框是单独一块，滑到选中的那条；窗口变宽变窄时跟着重新对齐，不滑
+  const thumb=h("i",{class:"thumb","aria-hidden":"true"});
+  const place=()=>{const b=tabs.find(x=>x.tabIndex===0).getBoundingClientRect();thumb.style.height=b.height+"px";thumb.style.transform=`translateY(${b.top-list.getBoundingClientRect().top}px)`};
+  const pick=n=>{
+    if(tabs[n].tabIndex===0&&panes[n].classList.contains("on"))return;
+    tabs.forEach((b,i)=>{b.setAttribute("aria-selected",i===n);b.tabIndex=i===n?0:-1;panes[i].classList.toggle("on",i===n)});
+    if(list.isConnected){list.parentNode.classList.add("moved");place()}
+  };
   const list=h("div",{class:"picks",role:"tablist","aria-orientation":"vertical","aria-label":"更多动态",onkeydown:e=>{
     const d={ArrowDown:1,ArrowUp:-1}[e.key],i=tabs.indexOf(e.target.closest(".pick"));
     if(!d||i<0)return;
-    e.preventDefault();const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}},tabs);
+    e.preventDefault();const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}},thumb,tabs);
   pick(0);
+  new ResizeObserver(()=>{list.parentNode.classList.remove("moved");place()}).observe(list);
   return [h("div",{class:"rows"},items.map(row)),h("div",{class:"split"},list,h("div",{class:"panes"},panes))];
 }
 // 封面：当天的头条，或者一场专题。没有内容可放时（出错、空）收成一条普通顶栏
