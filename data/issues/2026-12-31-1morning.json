@@ -81,7 +81,6 @@
    "title": "教师用谷歌Pillowfort制作英语学习游戏",
    "body": "英语教师博主Larry Ferlazzo在12月推荐了谷歌的实验工具Pillowfort。他提出要一款让英语初学者边玩边练听和读的冒险游戏，工具追问几个问题后便生成了成品。Pillowfort于12月3日推出，不用写代码就能制作网页游戏。目前先向美国、日本、印度等七国的成年用户开放，其他地区须排队等候。",
    "use": "打开labs.google/pillowfort，写明学员水平和要练的内容，如「给初学者的点餐冒险游戏，要有听和读」，生成后把链接发给学员。",
-   "level": "official",
    "sources": [
     {
      "name": "谷歌官方博客",
@@ -134,7 +133,6 @@
    "score": 5,
    "title": "谷歌文档底部的Gemini输入框可以关闭",
    "body": "科技媒体TechCrunch介绍了关闭谷歌文档底部Gemini输入框的方法：点击文档上方菜单栏的「Gemini」，选择底栏偏好设置（bottom bar preferences），即可将其关掉。如需一并停用其他智能功能，可在Gmail的「查看所有设置」中找到「Google Workspace智能功能」进行管理。",
-   "level": "single",
    "sources": [
     {
      "name": "TechCrunch",
