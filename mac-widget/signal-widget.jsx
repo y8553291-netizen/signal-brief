@@ -229,12 +229,12 @@ export const updateState = (event, prev) => {
 
 // 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#2a1950"],
-  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#381442"],
-  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#0d2e1d"],
-  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#40190e"],
-  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#45111d"],
-  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#012e35"],
+  model: ["#4630f0", "#ab9dff", "模型", "#1238e6", "#4f3bff", "#c44dff"],
+  policy: ["#9210d2", "#dd94ff", "政策", "#5212e0", "#a412e6", "#ff3f9d"],
+  product: ["#007836", "#4fdc7c", "产品", "#007842", "#00873c", "#6ade3a"],
+  biz: ["#bb3b00", "#ff9a57", "商业", "#c2181c", "#d44400", "#ff8a14"],
+  china: ["#c4002a", "#ff8088", "中国", "#a8004a", "#de0030", "#ff5a3c"],
+  research: ["#00707f", "#3fd6e0", "研究", "#0058c4", "#007f92", "#12c4b4"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,20 +268,19 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --c4:#ffc6a9; --c5:#26203f; --bg:color-mix(in oklab, var(--c4) 20%, #fffaf6); --ink:var(--c5); --sub:#6b5e58; --line:color-mix(in oklab, var(--c4) 60%, #e6d6cc); --shadow:rgba(0,0,0,.12);
+.dan { --sun:#ffdc3c; --bg:#fff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:var(--c5); --ink:color-mix(in oklab, var(--c4) 34%, #fff); --sub:#bdb0ab; --line:color-mix(in oklab, var(--c5) 80%, #fff); --shadow:rgba(0,0,0,.35); } }
+  .dan { --bg:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --shadow:rgba(0,0,0,.35); } }
 .dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
-  background: linear-gradient(158deg, var(--c1), var(--c2) 58%, var(--c3) 88%, var(--c4)); }
+  background: linear-gradient(158deg, var(--c1), var(--c2) 62%, var(--c3) 112%); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d { color: color-mix(in oklab, var(--c4) 16%, #fff); }
-.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: var(--c5); background: var(--c4); }
-.dan-t { color: color-mix(in oklab, var(--c4) var(--lit, 62%), #fff); margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
+.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: #1a191c; background: var(--sun); }
+.dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -293,10 +292,10 @@ const CSS = `
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 封面底色：整块都是浓的分类色，越往下越亮越暖，和网页一致
+// 封面底色：当天头条的分类色，和网页一致
 const panel = (c) => {
-  const s = cat(c)[6] ? cat(c) : CATS.model;
-  return { "--c1": s[3], "--c2": s[4], "--c3": s[5], "--c4": s[6], "--lit": ["biz", "product", "research"].includes(c) ? "34%" : "62%", ...(s[7] ? { "--c5": s[7] } : {}) };
+  const s = cat(c)[5] ? cat(c) : CATS.model;
+  return { "--c1": s[3], "--c2": s[4], "--c3": s[5] };
 };
 
 export const render = ({ data, error }) => {
