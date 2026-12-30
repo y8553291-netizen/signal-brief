@@ -17,16 +17,16 @@
 /* 版面：头条的标题和正文放在同一片分类色上（封面），从上往下读；其余新闻排在压上来的一张白纸上，只靠字号、细线和留白分块。
    设计规则：尺寸只取下面这些档位，新增样式也只用这些变量，说明见 README「设计规则」。 */
 :root{
-  /* 白就是白，灰就是灰：纸、底、线和字都是中性的，不掺分类色。sun 是唯一的点缀色，只用在封面的标志和标签上 */
-  --ground:#f4f4f5; --sheet:#ffffff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --faint:#a3a1a8; --link:var(--k-model); --well:#f4f4f5; --hit:#ffe34d; --box:#f4f4f5; --sun:#ffdc3c;
-  /* 分类色：k 给纸上的文字；1 到 3 是封面渐变，白字写在 1、2 上，2 也是标签的底色。颜色之间不互相叠、不调淡 */
-  --k-model:#4630f0; --k-policy:#9210d2; --k-product:#007836; --k-biz:#bb3b00; --k-china:#c4002a; --k-research:#00707f;
-  --model-1:#1238e6; --model-2:#4f3bff; --model-3:#c44dff;
-  --policy-1:#5212e0; --policy-2:#a412e6; --policy-3:#ff3f9d;
-  --product-1:#007842; --product-2:#00873c; --product-3:#6ade3a;
-  --biz-1:#c2181c; --biz-2:#d44400; --biz-3:#ff8a14;
-  --china-1:#a8004a; --china-2:#de0030; --china-3:#ff5a3c;
-  --research-1:#0058c4; --research-2:#007f92; --research-3:#12c4b4;
+  /* 白就是白，灰就是灰：纸、底、线和字都是中性的，不掺分类色。点缀不另找颜色，用同一色相的浅色 */
+  --ground:#f4f4f5; --sheet:#ffffff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --faint:#a3a1a8; --link:var(--k-model); --well:#f4f4f5; --hit:#d3e3ff; --box:#f4f4f5;
+  /* 分类色：k 给纸上的文字；1 到 3 是封面渐变，白字写在 1、2 上，2 也是标签的底色；4 是同一色相的浅色，给封面上的标志。颜色之间不互相叠、不调淡 */
+  --k-model:#0058d4; --k-policy:#792ad3; --k-product:#027948; --k-biz:#af3e02; --k-china:#b8043f; --k-research:#057080;
+  --model-1:#014ac1; --model-2:#0063eb; --model-3:#2b97ff; --model-4:#b2cfff;
+  --policy-1:#5e25c7; --policy-2:#843ae1; --policy-3:#bc67f3; --policy-4:#d4c2fe;
+  --product-1:#006c4b; --product-2:#068852; --product-3:#0ab755; --product-4:#8be5b0;
+  --biz-1:#af2b01; --biz-2:#ca4902; --biz-3:#f47806; --biz-4:#febca4;
+  --china-1:#a0024b; --china-2:#cc0547; --china-3:#fc4e57; --china-4:#ffb8bd;
+  --research-1:#006078; --research-2:#007d8e; --research-3:#00a9b3; --research-4:#64e2f9;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   /* 字号用 rem：浏览器里把字调大，整页一起变大。对应 13 / 14 / 16 / 17 / 20 / 23，封面标题 36–44 */
   --t-cap:.8125rem; --t-foot:.875rem; --t-body:1rem; --t-lead:1.0625rem; --t-h3:1.25rem; --t-h2:1.4375rem; --t-cover:clamp(2.25rem,10.4vw,2.75rem);
@@ -41,12 +41,12 @@
 /* 苹果式连续圆角：同样半径看起来更小，所以数值放大；不支持的浏览器显示普通圆角 */
 @supports (corner-shape:squircle){:root{--r-s:14px;--r-m:20px;--r-l:34px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#6b5600; --box:#2a2a2a; --sun:#ffdc3c;
-  --k-model:#ab9dff; --k-policy:#dd94ff; --k-product:#4fdc7c; --k-biz:#ff9a57; --k-china:#ff8088; --k-research:#3fd6e0;
+  --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#1c4384; --box:#2a2a2a;
+  --k-model:#b2cfff; --k-policy:#d4c2fe; --k-product:#8be5b0; --k-biz:#febca4; --k-china:#ffb8bd; --k-research:#64e2f9;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#6b5600; --box:#2a2a2a; --sun:#ffdc3c;
-  --k-model:#ab9dff; --k-policy:#dd94ff; --k-product:#4fdc7c; --k-biz:#ff9a57; --k-china:#ff8088; --k-research:#3fd6e0;
+  --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#1c4384; --box:#2a2a2a;
+  --k-model:#b2cfff; --k-policy:#d4c2fe; --k-product:#8be5b0; --k-biz:#febca4; --k-china:#ffb8bd; --k-research:#64e2f9;
   color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -65,8 +65,7 @@ p,li,.t,.up-t{text-wrap:pretty}
 h2{text-wrap:balance}h3{text-wrap:pretty}
 .nav,.kick,.d,.up-d,.scan,.stale,.tile small{text-autospace:no-autospace}
 
-/* d2 是当天头条的颜色，里面每条新闻换了自己的分类色也不受影响 */
-.page{--d2:var(--c2)}
+/* 一页只用一个色相，就是当天头条那一类的；页面里所有标签、小标题都跟着它，分类靠标签上的字来认 */
 .page.on{color:var(--ink);--link:var(--k);--head:var(--k)}
 .page.on .low{--box:var(--sheet);--well:var(--sheet)}
 /* 封面底色：只有这一处渐变，三段都是鲜的，中间不经过灰。大封面、专题、往期小封面都用它 */
@@ -80,7 +79,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 /* 标志：三个从大到小的点，对应头条、必看、其余动态 */
 .mark{display:inline-flex;align-items:center;gap:3px}
 .mark i{display:block;border-radius:50%;background:currentColor;width:9px;height:9px}
-.cov .logo{color:var(--sun)}
+.cov .logo{color:var(--c4)}
 .mark i:nth-child(2){width:6px;height:6px}
 .mark i:nth-child(3){width:3.5px;height:3.5px}
 .nav{display:flex;align-items:center;font:600 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:calc(var(--s3)*-1)}
@@ -100,10 +99,10 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 /* 下拉回弹时露出的那一截接着封面最上面的颜色 */
 .page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:var(--c1)}
 .cover > *{position:relative;z-index:1}
-/* 标签：实心的小色块。封面上用亮黄，纸上用这一类自己的颜色；「怎么用」「影响」用当天头条的颜色 */
+/* 标签：实心的小色块。封面上是白底，纸上是当天的颜色 */
 .tag,.cat,.use b,.imp b{display:inline-block;padding:3px 10px;border-radius:10px;corner-shape:squircle;font:600 var(--t-cap)/1.45 var(--sans);text-autospace:no-autospace}
 .cat{color:#fff;background:var(--c2,var(--sub))}
-.cov .tag{margin-right:8px;color:#1a191c;background:var(--sun)}
+.cov .tag{margin-right:8px;color:var(--c2);background:#fff}
 .kick{display:block;color:var(--sub);margin-top:clamp(52px,13vh,116px);font:600 var(--t-foot)/1.4 var(--sans)}
 .back + .kick{margin-top:var(--s8)}
 #head h2{overflow-wrap:anywhere;margin-top:var(--s3);font:600 var(--t-cover)/var(--lh-cover) var(--sans);letter-spacing:-.015em}
@@ -114,7 +113,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .txt > div > * + *{margin-top:var(--s3)}
 .txt > div + div{margin-top:var(--s5)}
 /* 封面上的「怎么用」「影响」和图是一张白纸 */
-.txt .use,.txt .imp,.txt .chart{--ink:#1a191c;--sub:#66646b;--link:var(--d2);background:#fff}
+.txt .use,.txt .imp,.txt .chart{--ink:#1a191c;--sub:#66646b;--link:var(--c2);background:#fff}
 .txt .use,.txt .imp{font-size:var(--t-body)}
 .back{height:44px;font-size:var(--t-foot)}
 @property --c1{syntax:"<color>";inherits:true;initial-value:#5f6368}
@@ -138,7 +137,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 /* 一条新闻 */
 .story > h3{margin-top:10px;font:600 var(--t-h2)/var(--lh-title) var(--sans)}
 .story > p{margin-top:var(--s3)}
-.imp b,.use b{display:table;margin:0 0 var(--s2);color:#fff;background:var(--d2)}
+.imp b,.use b{display:table;margin:0 0 var(--s2);color:#fff;background:var(--c2)}
 /* 「怎么用」和「影响」跟在来源后面，是读完新闻以后的部分，放在中性的框里，全页同一种 */
 .use,.imp,.chart{margin:0;padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:var(--well)}
 .use,.imp,.chart{color:var(--ink);background:var(--box)}
@@ -152,7 +151,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .bar-r > div{display:contents}
 .bar-r i{display:block;height:10px;border-radius:5px;background:var(--faint)}
 .bar-r b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.bar-r > :last-child i{background:var(--d2)}
+.bar-r > :last-child i{background:var(--c2)}
 .src{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
 .story > .src{margin-top:var(--s3)}
 .src a{color:inherit;text-decoration:none}
@@ -204,7 +203,7 @@ a.up-row:hover .up-t{color:var(--link)}
 .sp-box .src a::after{content:none!important}
 
 /* 封面上的按钮，点进专题页或模型页 */
-.pill{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s5);padding-inline:var(--s5);border-radius:22px;background:var(--sun);color:#1a191c;font:600 var(--t-foot)/1.3 var(--sans)}
+.pill{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s5);padding-inline:var(--s5);border-radius:22px;background:#fff;color:var(--c2);font:600 var(--t-foot)/1.3 var(--sans)}
 /* 发布会封面：最重要的三项先列出来 */
 .pts{border-top:var(--hair) solid rgba(255,255,255,.4)}
 .pts li{padding-block:11px;border-bottom:var(--hair) solid rgba(255,255,255,.4);font:600 var(--t-lead)/1.45 var(--sans)}
@@ -259,7 +258,7 @@ a.up-row:hover .up-t{color:var(--link)}
 .chips button{flex:none;display:flex;align-items:center;gap:6px;border-radius:var(--r-s);corner-shape:squircle;background:var(--sheet);min-height:40px;padding-inline:var(--s3);font:600 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 .chips button small{font:400 var(--t-cap)/1 var(--sans);opacity:.75}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c3,var(--k));flex:none}
 .res{display:flex;flex-direction:column;gap:var(--s10);padding-top:var(--s4)}
 .res .note{font-size:var(--t-foot);color:var(--sub)}
 .res h3 small{font:400 var(--t-cap)/1 var(--sans);color:var(--sub);margin-left:var(--s2)}
@@ -355,7 +354,7 @@ const words=s=>{let run=0;return segZh?[...segZh.segment(s)].map(({segment:x},i,
   run=join?run+x.length:x.length;
   return (join?"\u2060":"")+(zh.test(x)?[...x].join("\u2060"):x);
 }).join(""):s};
-const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k})`+[1,2,3].map(n=>`;--c${n}:var(--${k}-${n})`).join("")};
+const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k})`+[1,2,3,4].map(n=>`;--c${n}:var(--${k}-${n})`).join("")};
 const catName=c=>(CATS[c]||CATS.model)[0];
 const $=id=>document.getElementById(id);
 function dateCN(d){
@@ -387,11 +386,11 @@ function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])
 // 一条新闻的正文、怎么用（或影响）和来源
 const extra=(it,wrap=x=>x)=>it.use?h("p",{class:"use"},h("b",{},"怎么用"),wrap(it.use)):it.impact?h("p",{class:"imp"},h("b",{},"影响"),wrap(it.impact)):null;
 function story(it){
-  return h("article",{class:"story must",style:kv(it.cat)},
+  return h("article",{class:"story must"},
     h("span",{class:"cat"},catName(it.cat)),h("h3",{},it.title),pre(it),h("p",{},it.body),chart(it.chart),src(it.sources,it),extra(it));
 }
 function row(it){
-  return h("details",{class:"row",style:kv(it.cat)},
+  return h("details",{class:"row"},
     h("summary",{},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},it.title)),
     h("div",{class:"more"},pre(it),h("p",{},it.body),src(it.sources,it)));
 }
@@ -492,7 +491,7 @@ async function show(fresh){
   }
 }
 function specialCard(sp){
-  return h("button",{type:"button",class:"sp-card cov",style:kv(sp.cat),onclick:()=>go(sp.date,sp.slug)},
+  return h("button",{type:"button",class:"sp-card cov",onclick:()=>go(sp.date,sp.slug)},
     kick(`发布会 · ${sp.org}`,"small"),h("h3",{},sp.title),h("p",{},sp.summary),
     h("span",{class:"go"},`看全部 ${sp.highlights.length} 项发布`));
 }
@@ -510,7 +509,7 @@ const pill=(t,onclick)=>h("button",{type:"button",class:"pill",onclick},t);
 const about=(it,m)=>!!it&&norm(it.title).s.includes(norm(m.name).s); // 这条新闻说的就是这款模型
 // 头条说的是别的事时，新模型在白纸最上面放一张小封面
 function modelCard(m){
-  return h("button",{type:"button",class:"sp-card cov",style:kv("model"),onclick:()=>go(m.date,null,m.slug)},
+  return h("button",{type:"button",class:"sp-card cov",onclick:()=>go(m.date,null,m.slug)},
     kick(`新模型 · ${m.org}`,"small"),h("h3",{},m.name),stats(m),h("span",{class:"go"},"看完整排名"));
 }
 // 模型页：封面是名字和参数，下面是排名和当天对它的报道
@@ -581,7 +580,7 @@ document.getElementById("find").onclick=()=>openSearch();
 // 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值。每类：[浅色文字, 深色文字, 标签, 封面渐变三段]
 function applyCats(cats){
   if(!cats)return;
-  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[5]?[1,2,3].map(i=>`--${k}-${i}:${c[2+i]};`).join(""):"")).join("");
+  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[5]?[3,4,5,1].map((j,i)=>`--${k}-${i+1}:${c[j]};`).join(""):"")).join("");
   let el=document.getElementById("cat-colors");
   if(!el){el=document.createElement("style");el.id="cat-colors";document.head.appendChild(el)}
   el.textContent=`:root{${set(0)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${set(1)}}}:root[data-theme="dark"]{${set(1)}}`;
@@ -669,7 +668,7 @@ function byMonth(list,get){const g=new Map();for(const x of list){const m=get(x)
 function resultRow(e,terms){
   const cat=FILTERS.find(f=>f[0]===e.c),tag=e.k==="special"?"发布会":e.k==="model"?"新模型":e.p;
   const open={special:"去看这场发布会",model:"去看排名"}[e.k]||`去看 ${md(e.d)}的简报`;
-  return h("details",{class:"row",style:e.c==="up"?"--k:var(--sub)":kv(e.c)},
+  return h("details",{class:"row"},
     h("summary",{},
       h("span",{class:"cat"},e.c==="up"?"更新":cat?cat[1]:""),
       h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms),snippet(e,terms)),

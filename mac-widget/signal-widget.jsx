@@ -229,12 +229,12 @@ export const updateState = (event, prev) => {
 
 // 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#4630f0", "#ab9dff", "模型", "#1238e6", "#4f3bff", "#c44dff"],
-  policy: ["#9210d2", "#dd94ff", "政策", "#5212e0", "#a412e6", "#ff3f9d"],
-  product: ["#007836", "#4fdc7c", "产品", "#007842", "#00873c", "#6ade3a"],
-  biz: ["#bb3b00", "#ff9a57", "商业", "#c2181c", "#d44400", "#ff8a14"],
-  china: ["#c4002a", "#ff8088", "中国", "#a8004a", "#de0030", "#ff5a3c"],
-  research: ["#00707f", "#3fd6e0", "研究", "#0058c4", "#007f92", "#12c4b4"],
+  model: ["#0058d4", "#b2cfff", "模型", "#014ac1", "#0063eb", "#2b97ff"],
+  policy: ["#792ad3", "#d4c2fe", "政策", "#5e25c7", "#843ae1", "#bc67f3"],
+  product: ["#027948", "#8be5b0", "产品", "#006c4b", "#068852", "#0ab755"],
+  biz: ["#af3e02", "#febca4", "商业", "#af2b01", "#ca4902", "#f47806"],
+  china: ["#b8043f", "#ffb8bd", "中国", "#a0024b", "#cc0547", "#fc4e57"],
+  research: ["#057080", "#64e2f9", "研究", "#006078", "#007d8e", "#00a9b3"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,7 +268,7 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --sun:#ffdc3c; --bg:#fff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --shadow:rgba(0,0,0,.12);
+.dan { --bg:#fff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
@@ -279,7 +279,7 @@ const CSS = `
 .dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
   background: linear-gradient(158deg, var(--c1), var(--c2) 62%, var(--c3) 112%); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: #1a191c; background: var(--sun); }
+.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: var(--c2); background: #fff; }
 .dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;

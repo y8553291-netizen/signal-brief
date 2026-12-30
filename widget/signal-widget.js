@@ -8,12 +8,12 @@ const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
 // 每个分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#4630f0", "#ab9dff", "模型", "#1238e6", "#4f3bff", "#c44dff"],
-  policy: ["#9210d2", "#dd94ff", "政策", "#5212e0", "#a412e6", "#ff3f9d"],
-  product: ["#007836", "#4fdc7c", "产品", "#007842", "#00873c", "#6ade3a"],
-  biz: ["#bb3b00", "#ff9a57", "商业", "#c2181c", "#d44400", "#ff8a14"],
-  china: ["#c4002a", "#ff8088", "中国", "#a8004a", "#de0030", "#ff5a3c"],
-  research: ["#00707f", "#3fd6e0", "研究", "#0058c4", "#007f92", "#12c4b4"],
+  model: ["#0058d4", "#b2cfff", "模型", "#014ac1", "#0063eb", "#2b97ff"],
+  policy: ["#792ad3", "#d4c2fe", "政策", "#5e25c7", "#843ae1", "#bc67f3"],
+  product: ["#027948", "#8be5b0", "产品", "#006c4b", "#068852", "#0ab755"],
+  biz: ["#af3e02", "#febca4", "商业", "#af2b01", "#ca4902", "#f47806"],
+  china: ["#b8043f", "#ffb8bd", "中国", "#a0024b", "#cc0547", "#fc4e57"],
+  research: ["#057080", "#64e2f9", "研究", "#006078", "#007d8e", "#00a9b3"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -23,7 +23,6 @@ const C = {
   ink: Color.dynamic(new Color("#1a191c"), new Color("#f5f5f5")),
   sub: Color.dynamic(new Color("#66646b"), new Color("#a9a9a9")),
   line: Color.dynamic(new Color("#e3e2e6"), new Color("#393939")),
-  sun: new Color("#ffdc3c"), sunInk: new Color("#1a191c"),
 };
 const cat = (c) => CATS[c] || CATS.model;
 // 封面左上角的字：平时是分类名，当天有新模型或发布会时直接写明
@@ -95,10 +94,10 @@ function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
   top.layoutHorizontally();
   top.centerAlignContent();
   const tag = top.addStack();
-  tag.backgroundColor = C.sun;
+  tag.backgroundColor = Color.white();
   tag.cornerRadius = 6;
   tag.setPadding(2, 6, 2, 6);
-  text(tag, kick(lead), Font.semiboldSystemFont(11), C.sunInk, 1);
+  text(tag, kick(lead), Font.semiboldSystemFont(11), new Color(cat(lead.cat)[4]), 1);
   top.addSpacer(6);
   fit(text(top, dateLabel, Font.systemFont(13), Color.white(), 1), 0.7);
   top.addSpacer();
