@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T03:14:19+09:00",
+ "generatedAt": "2026-12-31T07:57:10+09:00",
  "cats": {
   "model": [
    "#2a55f3",
@@ -322,6 +322,15 @@
    "headline": "谷歌遭入侵，两款Gemini代码被偷",
    "cat": "model",
    "updatedAt": "2026-12-30T07:57:06+09:00",
+   "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2026-12-31",
+   "headline": "SpaceX被曝用Claude训练Grok",
+   "cat": "biz",
+   "updatedAt": "2026-12-31T07:57:10+09:00",
    "count": 8,
    "specials": [],
    "models": []

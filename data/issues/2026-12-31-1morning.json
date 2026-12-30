@@ -1,0 +1,271 @@
+{
+ "key": "2026-12-31-1morning",
+ "date": "2026-12-31",
+ "edition": "morning",
+ "createdAt": "2026-12-31T07:57:10+09:00",
+ "headline": "SpaceX被曝用Claude训练Grok",
+ "items": [
+  {
+   "cat": "biz",
+   "tier": "lead",
+   "score": 8,
+   "title": "SpaceX被曝用Claude的回答训练Grok",
+   "summary": "《纽约时报》报道违规做法持续一年多，马斯克称争议已经解决。",
+   "body": "《纽约时报》12月30日援引十余名SpaceX现任和前任员工报道，SpaceX一年多来用Anthropic的Claude改进聊天机器人Grok，有时直接把Claude的回答当作训练数据，违反了Anthropic的服务条款。Anthropic高层投诉后，相关项目停止，训练Grok的团队不能再使用Claude。马斯克称，是他主动短暂切断访问，争议已迅速解决。",
+   "level": "single",
+   "sources": [
+    {
+     "name": "海峡时报（路透社稿）",
+     "url": "https://www.straitstimes.com/world/united-states/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports"
+    },
+    {
+     "name": "The Decoder",
+     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+    },
+    {
+     "name": "Business Insider",
+     "url": "https://africa.businessinsider.com/news/elon-musk-says-tesla-signed-a-long-term-ai-agreement-with-anthropic-after-a-brief/zenx2d2"
+    }
+   ],
+   "note": "消息出自《纽约时报》；马斯克未直接否认，称涉及的代码样本极少",
+   "before": "Grok原由马斯克的xAI开发，该公司今年2月并入SpaceX。"
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 8,
+   "title": "2000多个网站被发现带有iPhone攻击代码",
+   "body": "安全公司ReconX 12月30日公布，已在2000多个网站发现攻击iPhone的恶意代码或指向它的脚本，其中500多个属于银行、学校、医院和媒体等机构。系统过旧的iPhone只要打开这类网页就可能被入侵，信息和已存密码会被窃取。受攻击的主要是iOS 13至17.2.1和iOS 18.4至18.7.2，苹果已修复相关漏洞。",
+   "use": "打开iPhone「设置」，依次点「通用」「软件更新」，安装能收到的最新版本。目前最新为iOS 27.3.1，仍用iOS 18的应升到18.7.13。",
+   "level": "official",
+   "sources": [
+    {
+     "name": "ReconX",
+     "url": "https://reconx.io/research/darksword-iphone-hack-infected-websites"
+    },
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/roll-call-iphone-attack-code-darksword-2000-websites"
+    }
+   ],
+   "note": "网站数量由ReconX统计，尚不清楚有多少手机中招"
+  },
+  {
+   "cat": "policy",
+   "tier": "must",
+   "score": 7,
+   "title": "美国首次点名受AI新发现威胁的加密算法",
+   "body": "美国政府12月30日发布联合声明，首次列出因这些发现而面临风险的加密算法，敦促各机构加快改用能抵御量子计算机破解的新标准。其中，DSA数字签名等三类较旧或较少使用的算法最为脆弱，应立即处理。网站加密通信广泛使用的P-256等算法也应尽快更换。美国官员表示，此举是补充信息，不代表威胁比月初加重。",
+   "impact": "普通用户不必自己更换算法，这项工作由网站、应用和系统厂商完成，及时安装更新即可。如果机构更换过慢，黑客可能读取私人通信或伪造数字签名。",
+   "level": "official",
+   "sources": [
+    {
+     "name": "美国国家标准与技术研究院（NIST）",
+     "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+     "name": "Nextgov/FCW",
+     "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/"
+    },
+    {
+     "name": "Reuters（MSN 转载）",
+     "url": "https://www.msn.com/en-us/news/other/after-weeks-of-speculation-nsa-identifies-vulnerable-cryptographic-algorithms/ar-AA2kDW9l"
+    }
+   ],
+   "before": "12月初，OpenAI和Anthropic证实，其未发布的AI模型帮助发现了常用加密的数学弱点。"
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 7,
+   "title": "教师用谷歌Pillowfort制作英语学习游戏",
+   "body": "英语教师博主Larry Ferlazzo在12月推荐了谷歌的实验工具Pillowfort。他提出要一款让英语初学者边玩边练听和读的冒险游戏，工具追问几个问题后便生成了成品。Pillowfort于12月3日推出，不用写代码就能制作网页游戏。目前先向美国、日本、印度等七国的成年用户开放，其他地区须排队等候。",
+   "use": "打开labs.google/pillowfort，写明学员水平和要练的内容，如「给初学者的点餐冒险游戏，要有听和读」，生成后把链接发给学员。",
+   "level": "official",
+   "sources": [
+    {
+     "name": "谷歌官方博客",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
+    },
+    {
+     "name": "Larry Ferlazzo",
+     "url": "https://larryferlazzo.edublogs.org/2026/12/04/google-unveils-pillowfort-an-impressive-easy-way-for-ell-teachers-to-create-language-learning-video-games-for-students/"
+    }
+   ],
+   "note": "学习效果未经研究检验，推荐出自教师个人试用"
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "title": "韩国拟为理工科留学生开通工作签证通道",
+   "body": "韩国法务部12月30日公布留学生签证改革计划，拟让符合成绩和韩语等条件的理工科留学生，毕业后由留学签证（D-2）转为工作签证（E-7），到制造业等缺人行业就业，目标是2027年上半年实施。同时，最长3年的毕业后求职签证也将收紧，韩语能力考试未达4级者拟缩短至最长2年。",
+   "level": "many",
+   "sources": [
+    {
+     "name": "Newspim",
+     "url": "https://www.newspim.com/news/view/20261230000661"
+    },
+    {
+     "name": "韩联社",
+     "url": "https://en.yna.co.kr/view/AEN20261230006900315"
+    }
+   ],
+   "note": "计划尚未实施，具体条件以韩国法务部公告为准"
+  },
+  {
+   "cat": "biz",
+   "tier": "brief",
+   "score": 6,
+   "title": "谷歌自研AI芯片明年产量或追平英伟达",
+   "body": "据路透社报道，谷歌预计，台积电等代工厂2027年为其生产的AI芯片数量将与英伟达大致相当。谷歌自研的TPU芯片除自用外，也向云客户出租，今年4月起还对外出售。不过，数量相当不等于算力相当，按两家公司各自公布的峰值，谷歌训练用芯片的单片算力仍低于英伟达新一代Rubin芯片。",
+   "level": "single",
+   "sources": [
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027"
+    }
+   ],
+   "note": "消息出自路透社援引的两名知情人士，谷歌不予置评"
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 5,
+   "title": "谷歌文档底部的Gemini输入框可以关闭",
+   "body": "科技媒体TechCrunch介绍了关闭谷歌文档底部Gemini输入框的方法：点击文档上方菜单栏的「Gemini」，选择底栏偏好设置（bottom bar preferences），即可将其关掉。如需一并停用其他智能功能，可在Gmail的「查看所有设置」中找到「Google Workspace智能功能」进行管理。",
+   "level": "single",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+    }
+   ],
+   "note": "步骤出自TechCrunch编辑的操作介绍，中文界面的名称可能略有不同"
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "title": "加州新法要求大企业客服提供转人工选项",
+   "body": "美国加州一项客服新法将于2027年1月1日生效。全美年收入超过5亿美元、服务加州顾客的企业，不得让聊天机器人冒充真人，并须在正常营业时间提供简便的转人工方式。顾客提出要求后，企业应尽力在15分钟内接通，或在一个工作日内给出预约时间。首次违规最高罚款5000美元，再次违规最高1万美元。",
+   "level": "many",
+   "sources": [
+    {
+     "name": "National Law Review",
+     "url": "https://natlawreview.com/article/californias-new-chatbot-law-requires-human-customer-service-access"
+    },
+    {
+     "name": "ABC7",
+     "url": "https://abc7news.com/post/ai-customer-service-private-data-social-media-harm-kids-here-are-new-ca-consumer-laws-going-effect-jan-1/20169089/"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "12月31日是英国毕业生签证按2年期限申请的最后一天。1月1日起，新申请的期限缩短至18个月，博士毕业生仍为3年。",
+  "美国《出口管制现代化法案》定于1月1日成为法律，将禁止向位于中国的企业发放先进AI芯片出口许可。",
+  "芬兰赫尔辛基大学2027年秋季英文硕士1月5日开放申请，1月19日截止，每年只有这一次。"
+ ],
+ "pending": [
+  "芯片出口管制法案1月1日是否如期成为法律，中国有无反制措施",
+  "八大AI公司须在12月31日前找好外部安全评估机构，尚未查到结果",
+  "Grok 4.8仍在小范围内测，没有公开日期；Claude Opus 5.6更高档位在Arena文本榜的名次未查到",
+  "谷歌Gemini代码失窃：模型权重是否被盗尚未说明；路透社称Anthropic挡住了类似入侵，原文未读到",
+  "高校体育法案据报1月4日在白宫签署",
+  "WhatsApp 1月起停止支持有漏洞的iOS版本，具体日期未公布"
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "ChatGPT 发布说明",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Gemini 发布说明",
+   "Gemini Notebook 官方博客",
+   "Gemini 官方博客",
+   "Google Workspace 更新",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "教育部（政策答记者问）",
+   "中国教育报",
+   "加拿大移民部（IRCC）",
+   "Jisc 国家 AI 中心（英国高校）",
+   "Larry Ferlazzo（英语教师博客）",
+   "Nik Peachey（英语教学工具）",
+   "Control Alt Achieve（谷歌工具教学用法）",
+   "Ditch That Textbook（课堂工具和做法）",
+   "Sandy Millin（英语教学做法）",
+   "Gianfranco Conti（语言教学法）",
+   "The Learning Scientists（学习方法研究）",
+   "Product Hunt：语言学习新产品",
+   "多邻国公告（Duolingo）",
+   "Speak 官方博客（AI 口语）",
+   "剑桥英语考评部（Cambridge English）",
+   "英国英语培训行业协会（English UK）",
+   "澳大利亚英语培训行业协会（English Australia）",
+   "EL Gazette（英语教学行业媒体）",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（16 组）",
+   "海峡时报（路透社稿）",
+   "商业内幕",
+   "Nextgov/FCW",
+   "NIST 官网",
+   "Reuters（MSN 转载）",
+   "ReconX 研究报告",
+   "韩联社",
+   "Newspim（韩国）",
+   "The Next Web",
+   "National Law Review",
+   "ABC7",
+   "CBS News",
+   "Arena 榜单更新日志",
+   "谷歌官方博客"
+  ],
+  "candidates": 806
+ }
+}

@@ -1,37 +1,37 @@
 {
- "date": "2026-12-30",
- "headline": "谷歌遭入侵，两款Gemini代码被偷",
- "updatedAt": "2026-12-30T07:57:06+09:00",
+ "date": "2026-12-31",
+ "headline": "SpaceX被曝用Claude训练Grok",
+ "updatedAt": "2026-12-31T07:57:10+09:00",
  "count": 8,
  "lead": {
-  "cat": "model",
-  "title": "谷歌遭入侵，两款Gemini模型代码被偷",
-  "summary": "谷歌称用户数据没有被碰，但没说清被偷的是哪些代码"
+  "cat": "biz",
+  "title": "SpaceX被曝用Claude的回答训练Grok",
+  "summary": "《纽约时报》报道违规做法持续一年多，马斯克称争议已经解决。"
  },
  "items": [
   {
-   "cat": "policy",
-   "title": "瑞典、赫尔辛基大学硕士1月中旬截止申请",
+   "cat": "product",
+   "title": "2000多个网站被发现带有iPhone攻击代码",
    "tier": "must"
   },
   {
-   "cat": "research",
-   "title": "英语课热身：五列字母拼单词",
+   "cat": "policy",
+   "title": "美国首次点名受AI新发现威胁的加密算法",
    "tier": "must"
   },
   {
    "cat": "product",
-   "title": "Claude查设备风波：手机版也有，正删数据",
-   "tier": "brief"
+   "title": "教师用谷歌Pillowfort制作英语学习游戏",
+   "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "五大AI公司掌门人2月9日到国会作证",
+   "title": "韩国拟为理工科留学生开通工作签证通道",
    "tier": "brief"
   },
   {
-   "cat": "research",
-   "title": "匿名者称用AI证明了朗兰兹纲领的一部分",
+   "cat": "biz",
+   "title": "谷歌自研AI芯片明年产量或追平英伟达",
    "tier": "brief"
   }
  ],
