@@ -41,9 +41,9 @@ class DataTestCase(unittest.TestCase):
             "key": self.key, "date": self.day, "edition": "morning",
             "createdAt": self.created.isoformat(), "headline": "量子研究新进展",
             "items": [
-                {"cat": "product", "title": "次要动态", "body": "一句话。", "score": 5, "tier": "brief", "sources": SRC},
+                {"cat": "product", "title": "次要动态", "body": "一句话。", "score": 5, "tier": "brief", "level": "official", "sources": SRC},
                 {"cat": "research", "title": "量子研究新进展", "body": "研究团队发布实验结果。后续还要复现。",
-                 "score": 9, "tier": "lead", "summary": "团队完成关键实验",
+                 "score": 9, "tier": "lead", "summary": "团队完成关键实验", "level": "official",
                  "sources": [{"name": "实验室", "url": "https://example.org/quantum/0"}]},
             ],
             "scan": {"checked": ["实验室"], "candidates": 5},
@@ -78,7 +78,7 @@ class DataTestCase(unittest.TestCase):
 
 class PublishTests(DataTestCase):
     def test_enough_items_need_no_short_reason(self):
-        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief", "sources": SRC} for i in range(3)]
+        extra = [{"cat": "biz", "title": f"动态{i}", "body": "说明。", "score": 5, "tier": "brief", "level": "official", "sources": SRC} for i in range(3)]
         self.publish({**self.issue, "items": self.issue["items"] + extra, "scan": {"checked": ["实验室"], "candidates": 20}})
         issue = self.read_json(self.issues / f"{self.key}.json")
         self.assertEqual(len(issue["items"]), 5)
@@ -144,7 +144,7 @@ class PublishTests(DataTestCase):
         self.assert_rejected({**self.issue, "short": "原" * 61})
         no_lead = {**self.issue, "items": [self.issue["items"][0]]}
         self.assert_rejected(no_lead)
-        musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must", "sources": SRC} for i in range(4)]
+        musts = [{"cat": "model", "title": f"必看{i}", "body": "说明。", "score": 8, "tier": "must", "level": "official", "sources": SRC} for i in range(4)]
         self.assert_rejected({**self.issue, "items": self.issue["items"] + musts})
         bad_update = {**self.issue, "updates": [{"product": "Claude", "text": "新功能", "sources": []}]}
         self.assert_rejected(bad_update)
@@ -154,7 +154,7 @@ class PublishTests(DataTestCase):
         lead = self.issue["items"][1]
         self.assert_rejected({**self.issue, "items": [{**self.issue["items"][0], "impact": "brief 不写解读"}, lead]})
         self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "长" * 81}]})
-        imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。", "sources": SRC} for i in range(2)]
+        imps = [{"cat": "policy", "title": f"必看{i}", "body": "说明。", "score": 7, "tier": "must", "impact": "影响。", "level": "official", "sources": SRC} for i in range(2)]
         self.assert_rejected({**self.issue, "items": [self.issue["items"][0], {**lead, "impact": "影响。"}] + imps})
 
     def test_rejects_items_without_sources(self):
@@ -197,6 +197,46 @@ class PublishTests(DataTestCase):
                       [brief, {**lead, "use": "试试", "impact": "有影响"}]):
             with self.subTest(items=items):
                 self.assert_rejected({**self.issue, "items": items})
+
+    def put_lead(self, *args, **extra):
+        """把字段加到头条上发一期，返回写进去的头条。值为 None 表示去掉这个字段。"""
+        brief, lead = self.issue["items"]
+        lead = {k: v for k, v in {**lead, **extra}.items() if v is not None}
+        self.publish({**self.issue, "items": [brief, lead]}, *args)
+        return self.read_json(self.issues / f"{self.key}.json")["items"][0]
+
+    def test_level_must_match_sources(self):
+        a, b = {"name": "Reuters", "url": "https://example.org/r"}, {"name": "CNBC", "url": "https://example.org/c"}
+        copy = {"name": "Reuters（MSN 转载）", "url": "https://example.org/m"}
+        self.assertEqual(self.put_lead(level="many", sources=[a, b], note=" ")["level"], "many")
+        self.assertEqual(self.put_lead("--force", level="single", note=" 出自匿名官员 ")["note"], "出自匿名官员")
+        self.assertNotIn("level", self.put_lead("--force", level="none", note="作者自行发布，未经核实"))
+        for extra in ({"level": None}, {"level": "none"}, {"level": "sure"}, {"level": "many", "sources": [a]}, {"level": "many", "sources": [a, copy]},
+                      {"level": "single"}, {"level": "official", "note": "长" * 41}):
+            with self.subTest(extra=extra), self.assertRaises(SystemExit):
+                self.put_lead("--force", **extra)
+
+    def test_before_is_short_and_blank_dropped(self):
+        self.assertNotIn("before", self.put_lead(before=" "))
+        self.assertEqual(self.put_lead("--force", before=" 上月首次试飞失败。 ")["before"], "上月首次试飞失败。")
+        for text in ("长" * 61, "前情：上月首次试飞失败。"):
+            with self.subTest(text=text), self.assertRaises(SystemExit):
+                self.put_lead("--force", before=text)
+
+    def test_chart_matches_its_numbers(self):
+        chart = lambda *rows: {"title": "用量占比", "rows": [list(r) for r in rows]}
+        good = chart(("上一代", "约12%", 12), ("新模型", "0.3%", 0.3))
+        self.assertEqual(self.put_lead(chart=good)["chart"], good)
+        self.put_lead("--force", chart=chart(("甲", "1.2万人", 12000), ("乙", "8,000人", 8000)))
+        self.assertNotIn("chart", self.put_lead("--force", chart=None))
+        for bad in (chart(("甲", "12%", 12), ("乙", "3%", 0.3)), chart(("甲", "12%", 12)), chart(("甲", "很多", 2), ("乙", "1", 1)),
+                    chart(("甲", "12%", "12"), ("乙", "3%", 3)), chart(("甲", "0", 0), ("乙", "0", 0)), {"rows": good["rows"]}):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                self.put_lead("--force", chart=bad)
+        brief, lead = self.issue["items"]
+        self.assert_rejected({**self.issue, "items": [{**brief, "chart": good}, lead]}, "--force")
+        must = {**lead, "tier": "must", "chart": good}
+        self.assert_rejected({**self.issue, "items": [brief, {**lead, "chart": good}, must]}, "--force")
 
     def test_refuses_overwrite_without_force(self):
         self.publish()

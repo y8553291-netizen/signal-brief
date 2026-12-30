@@ -24,6 +24,12 @@
   sources 至少 1 个原文直链 [{"name": "...", "url": "..."}]
   impact  可选，「影响」解读（80 字以内）：只给头条和必看，每期最多 2 条；何时写、写什么见 README「影响解读」
   use     可选，「怎么用」（80 字以内）：读者能照着做的事，只给头条和必看；和 impact 二选一，见 README「怎么用」
+  before  可选，前情（60 字以内）：不知道之前的事就读不懂的新闻才写，不带「前情」二字，正文不再重复；见 README「前情」
+  level   每条必填，消息可靠程度：official 官方公布 | many 多家证实 | single 仅一家报道 | none 不标（个人或匿名者自行发布的）；
+          看消息最初从哪来，见 README「可靠程度」
+  note    一句补充（40 字以内），显示在来源旁边：single 和 none 必填，写清消息出自谁、有没有得到证实；其余需要时写
+  chart   可选，数据图，只给头条和必看，每期最多 1 张：{"title": "比什么（24 字以内）", "rows": [["名称", "显示的数字", 数值], …]}
+          2–4 行，这条新闻说的那个放最后一行（页面用当天的颜色标出）；见 README「数据图」
 每期通常 5–8 条。少于 5 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 5 条时 short 会被丢弃。
 每期可以有 watch（「接下来」，可省略）：日期已定、读者会想提前知道的事，字符串数组，每条一件事、60 字以内，见 README「接下来」。
 每期可以有 pending（可省略）：还没有结果、下一期要继续查的事，字符串数组。网页不显示，--recent 会列出来。
@@ -75,6 +81,9 @@ CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
 IMPACT_MAX, IMPACT_PER_ISSUE = 80, 2   # 影响解读：只给头条和必看里经过别的环节才起作用的新闻（见 README）
+LEVELS = {"official", "many", "single", "none"}   # 消息可靠程度，按消息最初从哪来判断（见 README）
+BEFORE_MAX, NOTE_MAX = 60, 40
+CHART_PER_ISSUE, CHART_TITLE_MAX, CHART_LABEL_MAX = 1, 24, 10
 WATCH_MAX = 60   # 「接下来」每条只写一件事，写长了多半是几件事并在一起
 MIN_ITEMS, SHORT_MAX = 5, 60   # 条数下限：少于 5 条必须在 short 里写明原因（见 README）
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -124,6 +133,51 @@ def brief_text(d):
     rows += ["[接下来] %s" % w for w in d.get("watch") or []]
     rows += ["[待跟进] %s" % w for w in d.get("pending") or []]
     return "\n".join(rows)
+
+
+def check_level(it, where):
+    """消息可靠程度：每条都要标，标了就要有对得上的来源。"""
+    if it.get("level") not in LEVELS:
+        fail(f"{where} 需要 level：official 官方公布、many 多家证实、single 仅一家报道、none 不标。看消息最初从哪来，见 README「可靠程度」")
+    # 转载算原来那一家：「Reuters（MSN 转载）」和「Reuters」是同一家
+    names = {re.sub(r"[（(].*", "", str(s.get("name") or "")).strip().lower() for s in it["sources"]} - {""}
+    if it["level"] == "many" and len(names) < 2:
+        fail(f"{where} 标了 many，但来源只有一家（转载算原来那家）：补上另一家自己采访核实的报道，找不到就标 single")
+    note = str(it.pop("note", "") or "").strip()
+    if it["level"] in ("single", "none") and not note:
+        fail(f"{where} 标了 {it['level']}，要写 note：消息出自谁、有没有得到证实")
+    if size(note) > NOTE_MAX:
+        fail(f"{where}.note 有 {size(note)} 字，上限 {NOTE_MAX} 字")
+    if note:
+        it["note"] = note
+    if it["level"] == "none":           # 网页只认前三种，不标的不写进数据
+        del it["level"]
+
+
+def check_chart(c, where):
+    """数据图：条长按第三个值画，要和写出来的数字对得上。"""
+    if not isinstance(c, dict) or not c.get("title") or size(c["title"]) > CHART_TITLE_MAX:
+        fail(f"{where}.chart 需要 title（写清比的是什么，{CHART_TITLE_MAX} 字以内）")
+    rows = c.get("rows")
+    if not isinstance(rows, list) or not 2 <= len(rows) <= 4:
+        fail(f"{where}.chart.rows 要 2–4 行")
+    seen = []
+    for r in rows:
+        if not (isinstance(r, list) and len(r) == 3 and r[0] and isinstance(r[1], str) and num(r[2]) and r[2] >= 0):
+            fail(f'{where}.chart.rows 每行是 ["名称", "显示的数字", 数值]，数值不能是文字或负数')
+        if size(r[0]) > CHART_LABEL_MAX or size(r[1]) > CHART_LABEL_MAX:
+            fail(f"{where}.chart 的名称和显示的数字各 {CHART_LABEL_MAX} 字以内：{r[0]} {r[1]}")
+        m = re.search(r"\d[\d,]*(?:\.\d+)?", r[1])
+        if not m:
+            fail(f"{where}.chart 的「{r[1]}」里没有数字")
+        seen.append((float(m.group().replace(",", "")), re.sub(r"[约近超逾多余\s]", "", r[1].replace(m.group(), "")), r[2]))
+    top = max(seen, key=lambda x: x[2])
+    if not top[2]:
+        fail(f"{where}.chart 至少要有一个大于 0 的数值")
+    # 单位相同时，条长的比例必须和数字的比例一致
+    if len({u for _, u, _ in seen}) == 1 and any(abs(n / (top[0] or 1) - v / top[2]) > 0.01 for n, _, v in seen):
+        fail(f"{where}.chart 的数值和显示的数字对不上，条长会画错")
+    return {"title": c["title"], "rows": rows}
 
 
 def normalize_created_at(value):
@@ -176,6 +230,20 @@ def normalize(d):
             fail(f"items[{i}] 没有来源（sources）：每条至少要有 1 个能打开的原文链接，找不到就换一条")
         check_sources(it["sources"], f"items[{i}]")
         it.pop("must", None)
+        check_level(it, f"items[{i}]")
+        before = str(it.pop("before", "") or "").strip()
+        if size(before) > BEFORE_MAX:
+            fail(f"items[{i}].before 有 {size(before)} 字，上限 {BEFORE_MAX} 字：只留看懂这条必需的那一件事")
+        if before.startswith("前情"):
+            fail(f"items[{i}].before 不用写「前情」二字，网页会自动加")
+        if before:
+            it["before"] = before
+        if not it.get("chart"):
+            it.pop("chart", None)
+        elif it["tier"] == "brief":
+            fail(f"items[{i}] 是 brief，不放 chart：数据图只给头条和必看")
+        else:
+            it["chart"] = check_chart(it["chart"], f"items[{i}]")
         if "impact" in it:
             imp = str(it["impact"] or "").strip()
             if not imp:
@@ -210,6 +278,8 @@ def normalize(d):
     n_imp = sum(1 for it in items if it.get("impact"))
     if n_imp > IMPACT_PER_ISSUE:
         fail(f"impact 每期最多 {IMPACT_PER_ISSUE} 条，现在是 {n_imp} 条：只留最需要讲清后续影响的")
+    if sum(1 for it in items if it.get("chart")) > CHART_PER_ISSUE:
+        fail(f"chart 每期最多 {CHART_PER_ISSUE} 张：只留画出来最省事的那条")
     short = str(d.pop("short", "") or "").strip()
     if len(items) < MIN_ITEMS:
         if not short:
