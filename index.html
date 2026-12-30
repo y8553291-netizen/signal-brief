@@ -20,13 +20,13 @@
   /* 白就是白，灰就是灰：纸、底、线和字都是中性的，不掺分类色。点缀不另找颜色，用同一色相的浅色 */
   --ground:#f4f4f5; --sheet:#ffffff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --faint:#a3a1a8; --link:var(--k-model); --well:#f4f4f5; --hit:#d3e3ff; --box:#f4f4f5;
   /* 分类色：k 给纸上的文字；1 到 3 是封面渐变，白字写在 1、2 上；4 是封面上的 Signal 字样；t、i 是标签的底和字 */
-  --k-model:#3446f5; --k-policy:#8d1cd0; --k-product:#007a38; --k-biz:#c04000; --k-china:#c90833; --k-research:#007186;
-  --model-1:#0050e6; --model-2:#3d50ff; --model-3:#a06cff; --model-4:#c4e6ff; --model-t:#b0d0ff; --model-i:#002d68;
-  --policy-1:#6620d8; --policy-2:#9a22e0; --policy-3:#ff52b2; --policy-4:#ffbfe4; --policy-t:#dab8ff; --policy-i:#401761;
-  --product-1:#00754f; --product-2:#00853e; --product-3:#5ccf3c; --product-4:#d3f577; --product-t:#90e4a8; --product-i:#023b1b;
-  --biz-1:#cc2a1a; --biz-2:#cf4500; --biz-3:#ffa21a; --biz-4:#ffe07a; --biz-t:#febf87; --biz-i:#492701;
-  --china-1:#ad0050; --china-2:#d90a38; --china-3:#ff7a4d; --china-4:#ffcfae; --china-t:#ffb8bd; --china-i:#60001c;
-  --research-1:#005fc0; --research-2:#007d95; --research-3:#1fcbae; --research-4:#a2f5dc; --research-t:#88deeb; --research-i:#02373e;
+  --k-model:#2a55f3; --k-policy:#6f38da; --k-product:#007a45; --k-biz:#bf4400; --k-china:#c91a3c; --k-research:#007392;
+  --model-1:#0042d6; --model-2:#2a55f3; --model-3:#5097ff; --model-4:#cbe0fe; --model-t:#bfd7fe; --model-i:#0b3880;
+  --policy-1:#5019c0; --policy-2:#6f38da; --policy-3:#ac77fa; --policy-4:#e3d6fe; --policy-t:#dcccfe; --policy-i:#482776;
+  --product-1:#006b45; --product-2:#008048; --product-3:#35bd6d; --product-4:#bcecc8; --product-t:#ace6c1; --product-i:#024a29;
+  --biz-1:#bb3300; --biz-2:#cc4a00; --biz-3:#f49329; --biz-4:#fed6ad; --biz-t:#ffca9d; --biz-i:#5b3101;
+  --china-1:#a30035; --china-2:#d01c3f; --china-3:#f66e60; --china-4:#ffd2cb; --china-t:#fec5c7; --china-i:#721025;
+  --research-1:#00678c; --research-2:#007a99; --research-3:#24bfc8; --research-4:#a6edf0; --research-t:#a7e1ee; --research-i:#024550;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   /* 字号用 rem：浏览器里把字调大，整页一起变大。对应 13 / 14 / 16 / 17 / 20 / 23，封面标题 36–44 */
   --t-cap:.8125rem; --t-foot:.875rem; --t-body:1rem; --t-lead:1.0625rem; --t-h3:1.25rem; --t-h2:1.4375rem; --t-cover:clamp(2.25rem,10.4vw,2.75rem);
@@ -42,11 +42,11 @@
 @supports (corner-shape:squircle){:root{--r-s:14px;--r-m:20px;--r-l:34px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#1c4384; --box:#2a2a2a;
-  --k-model:#a9b8ff; --k-policy:#e0a8ff; --k-product:#7fe09a; --k-biz:#ffb27a; --k-china:#ff9da6; --k-research:#5fdcea;
+  --k-model:#a6baff; --k-policy:#c9b0ff; --k-product:#7fdca2; --k-biz:#ffb27a; --k-china:#ff9da6; --k-research:#6fd6e8;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --ground:#121212; --sheet:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --faint:#707070; --link:var(--k-model); --well:#2a2a2a; --hit:#1c4384; --box:#2a2a2a;
-  --k-model:#a9b8ff; --k-policy:#e0a8ff; --k-product:#7fe09a; --k-biz:#ffb27a; --k-china:#ff9da6; --k-research:#5fdcea;
+  --k-model:#a6baff; --k-policy:#c9b0ff; --k-product:#7fdca2; --k-biz:#ffb27a; --k-china:#ff9da6; --k-research:#6fd6e8;
   color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -178,6 +178,17 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .row .more p{color:var(--sub)}
 .row .more .imp,.row .more .use{color:var(--ink)}
 
+/* 宽屏的更多动态：左边选，右边看 */
+.split{display:none}
+.pick{display:flex;gap:var(--s3);width:100%;padding:11px var(--s3);border-radius:var(--r-s);corner-shape:squircle;line-height:1.5}
+.pick .cat{flex:none;align-self:flex-start;margin-top:1px}
+.pick[aria-selected="true"]{background:var(--box);font-weight:600}
+.panes{display:grid;padding:var(--s6) 28px 28px;border-radius:var(--r-m);corner-shape:squircle;background:var(--box)}
+.pane{grid-area:1/1;visibility:hidden}
+.pane.on{visibility:visible}
+.pane h4{font:600 var(--t-h3)/var(--lh-title) var(--sans)}
+.pane > * + *{margin-top:var(--s3)}
+
 /* 功能更新：三组 Claude、ChatGPT、Gemini；同组同一天只写一次日期；三天以前的整行变灰。整行点开官方来源 */
 .up-g + .up-g{margin-top:var(--s6)}
 .up-p{display:block;font-weight:600}
@@ -308,9 +319,11 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   .musts > * + *{margin-top:0;padding-top:0;border-top:0}
   .musts > :only-child{max-width:44rem}
   .low{gap:52px}
-  /* 更多动态两列往下排，功能更新按产品分列 */
-  .rows,.ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}
-  .ups{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  /* 更多动态左选右看，功能更新按产品分列 */
+  .sec .rows{display:none}
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+  .picks{margin-left:calc(var(--s3)*-1)}
+  .ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 56px;align-items:start}
   .ups .up-g + .up-g{margin-top:0}
   .trio{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px}.trio > .end{grid-column:1/-1}
 }
@@ -396,6 +409,19 @@ function row(it){
   return h("details",{class:"row"},
     h("summary",{},h("span",{class:"cat",style:tagOf(it.cat)},catName(it.cat)),h("span",{class:"t"},it.title)),
     h("div",{class:"more"},pre(it),h("p",{},it.body),src(it.sources,it)));
+}
+// 更多动态。窄屏一条条往下展开；宽屏左边是标题，右边一直显示选中的那条。
+// 右边把每条都叠在同一格里，高度取最长的一条，换着看时页面不会跳
+function moreBlock(items){
+  const tabs=items.map((it,i)=>h("button",{class:"pick",role:"tab",id:"pk"+i,"aria-controls":"pn"+i,onclick:()=>pick(i)},h("span",{class:"cat",style:tagOf(it.cat)},catName(it.cat)),h("span",{class:"t"},it.title)));
+  const panes=items.map((it,i)=>h("article",{class:"pane",role:"tabpanel",id:"pn"+i,"aria-labelledby":"pk"+i},h("h4",{},it.title),pre(it),h("p",{},it.body),src(it.sources,it)));
+  const pick=n=>tabs.forEach((b,i)=>{b.setAttribute("aria-selected",i===n);b.tabIndex=i===n?0:-1;panes[i].classList.toggle("on",i===n)});
+  const list=h("div",{class:"picks",role:"tablist","aria-orientation":"vertical","aria-label":"更多动态",onkeydown:e=>{
+    const d={ArrowDown:1,ArrowUp:-1}[e.key],i=tabs.indexOf(e.target.closest(".pick"));
+    if(!d||i<0)return;
+    e.preventDefault();const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}},tabs);
+  pick(0);
+  return [h("div",{class:"rows"},items.map(row)),h("div",{class:"split"},list,h("div",{class:"panes"},panes))];
 }
 // 封面：当天的头条，或者一场专题。没有内容可放时（出错、空）收成一条普通顶栏
 function setCover(c){
@@ -562,7 +588,7 @@ function render(dayObj){
     stats:mine&&stats(mine),txt:lead?[pre(lead),h("p",{},lead.body),src(lead.sources,lead)].filter(Boolean):null,side:lead?[chart(lead.chart),extra(lead)].filter(Boolean):null,card:!!(lead&&(lead.chart||lead.use||lead.impact)),more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
   else setCover(null);
   const low=[
-    rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),h("div",{class:"rows"},rest.map(row))):null,
+    rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),moreBlock(rest)):null,
     updatesBlock(day,selDate),ending(scanText(day))].filter(Boolean);
   const top=(sp0&&lead?[lead,...must]:must).map(story);
   const sheet=[...specials.slice(1).map(specialCard),...models.filter(m=>m!==mine).map(modelCard),top.length?h("div",{class:"musts"},top):null].filter(Boolean);
@@ -782,8 +808,12 @@ async function jump(e){
   if(e.k!=="item"&&e.k!=="up"||S.on||selDate!==e.d)return;
   const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>x.textContent.endsWith(e.t));
   if(!el)return; // 头条就在封面上，停在页面顶部即可
-  const box=el.closest(".must,details,.up-row");
-  if(box.tagName==="DETAILS")box.open=true;
+  let box=el.closest(".must,details,.up-row");
+  if(box.tagName==="DETAILS"){
+    box.open=true;
+    const pk=document.querySelectorAll("#main .pick")[[...box.parentNode.children].indexOf(box)];
+    if(pk&&pk.offsetParent){pk.click();box=pk}
+  }
   box.scrollIntoView({block:"center"});box.classList.add("spot");
 }
 function backToSearch(){backTo=null;if(history.state&&history.state.hit)history.back();else openSearch("","",true)}
