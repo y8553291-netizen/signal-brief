@@ -8,12 +8,12 @@ const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
 // 每个分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#0058d4", "#b2cfff", "模型", "#014ac1", "#0063eb", "#2b97ff"],
-  policy: ["#792ad3", "#d4c2fe", "政策", "#5e25c7", "#843ae1", "#bc67f3"],
-  product: ["#027948", "#8be5b0", "产品", "#006c4b", "#068852", "#0ab755"],
-  biz: ["#af3e02", "#febca4", "商业", "#af2b01", "#ca4902", "#f47806"],
-  china: ["#b8043f", "#ffb8bd", "中国", "#a0024b", "#cc0547", "#fc4e57"],
-  research: ["#057080", "#64e2f9", "研究", "#006078", "#007d8e", "#00a9b3"],
+  model: ["#3446f5", "#a9b8ff", "模型", "#0050e6", "#3d50ff", "#a06cff", "#c4e6ff", "#b0d0ff", "#002d68"],
+  policy: ["#8d1cd0", "#e0a8ff", "政策", "#6620d8", "#9a22e0", "#ff52b2", "#ffbfe4", "#dab8ff", "#401761"],
+  product: ["#007a38", "#7fe09a", "产品", "#00754f", "#00853e", "#5ccf3c", "#d3f577", "#90e4a8", "#023b1b"],
+  biz: ["#c04000", "#ffb27a", "商业", "#cc2a1a", "#cf4500", "#ffa21a", "#ffe07a", "#febf87", "#492701"],
+  china: ["#c90833", "#ff9da6", "中国", "#ad0050", "#d90a38", "#ff7a4d", "#ffcfae", "#ffb8bd", "#60001c"],
+  research: ["#007186", "#5fdcea", "研究", "#005fc0", "#007d95", "#1fcbae", "#a2f5dc", "#88deeb", "#02373e"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
