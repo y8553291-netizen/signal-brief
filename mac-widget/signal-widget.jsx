@@ -227,14 +227,14 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[浅色, 深色, 分类名, 浅色封面, 深色封面]，封面三个颜色是主色、下沿、右上角的光。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色文字, 深色文字, 分类名, 封面光心, 封面过渡]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#0071e3", "#2997ff", "模型", ["#0e62c6", "#0646af", "#1582df"], ["#0953b0", "#043594", "#1275d1"]],
-  policy: ["#8944ab", "#bf5af2", "政策", ["#7f3bc1", "#6022ad", "#a95bdf"], ["#6e2bb3", "#4d0c98", "#9449cd"]],
-  product: ["#1a8a4a", "#30d158", "产品", ["#12804c", "#0d6549", "#159249"], ["#0d6c43", "#09503b", "#148b4b"]],
-  biz: ["#d45a00", "#ff9f0a", "商业", ["#bb5211", "#a5360b", "#c46315"], ["#a6430e", "#892408", "#c36213"]],
-  china: ["#d70015", "#ff453a", "中国", ["#c51d28", "#9f0f2a", "#e24134"], ["#ae1226", "#7e0923", "#d4302e"]],
-  research: ["#00809a", "#40c8e0", "研究", ["#12748d", "#0d5775", "#18899b"], ["#106179", "#074561", "#138295"]],
+  model: ["#025eb8", "#91c1ff", "模型", "#0991ed", "#114cbf"],
+  policy: ["#783eac", "#ceacf7", "政策", "#c165dc", "#5d32b3"],
+  product: ["#027347", "#7dd3a3", "产品", "#0aa66d", "#016569"],
+  biz: ["#a94e00", "#f7a97c", "商业", "#e47c01", "#a21b48"],
+  china: ["#b32130", "#fda19e", "中国", "#e6373f", "#8a1264"],
+  research: ["#026c7f", "#5cd0ea", "研究", "#0ca3b4", "#006398"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,19 +268,18 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --bg:#ffffff; --ink:#17181a; --sub:#5f6368; --line:#dfe0e3; --shadow:rgba(0,0,0,.12);
+.dan { --bg:#ffffff; --ink:#171d29; --sub:#575e6c; --line:#d7dbe3; --base:#182544; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --shadow:rgba(0,0,0,.35); }
-  .dan-pan { --d0:var(--n0) !important; --d1:var(--n1) !important; --d2:var(--n2) !important; } }
+  .dan { --bg:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --base:#151f38; --shadow:rgba(0,0,0,.35); } }
 .dan-pan { flex: none; height: 158px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
-  background: radial-gradient(80% 90% at 100% 0%, var(--d2), transparent), linear-gradient(200deg, var(--d0), var(--d1) 85%); }
+  background: radial-gradient(60% 80% at 106% 6%, var(--a), transparent), radial-gradient(100% 130% at 102% 0%, var(--b), transparent), var(--base); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d b { font-weight: 600; margin-right: 6px; }
+.dan-d b { font-weight: 600; margin-right: 6px; color: color-mix(in oklab, var(--a) 42%, #fff); }
 .dan-t { margin-top: auto; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-s { margin-top: 4px; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
@@ -293,10 +292,10 @@ const CSS = `
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 封面底色：右上角一片光，往下变深，和网页一致。浅色和深色桌面各用一套颜色
+// 封面底色：墨蓝打底，右上角一片分类色的光，和网页一致
 const panel = (c) => {
-  const day = cat(c)[3] || CATS.model[3], night = cat(c)[4] || day;
-  return Object.fromEntries([...day.map((v, i) => ["--d" + i, v]), ...night.map((v, i) => ["--n" + i, v])]);
+  const s = cat(c)[4] ? cat(c) : CATS.model;
+  return { "--a": s[3], "--b": s[4] };
 };
 
 export const render = ({ data, error }) => {

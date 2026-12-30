@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Signal</title>
 <meta name="description" content="Signal：每日精选 AI 与前沿科技要闻。">
-<meta name="theme-color" content="#f1f1f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f0f2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e16" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Signal">
@@ -17,12 +17,12 @@
 /* 版面：头条的标题和正文放在同一片分类色上（封面），从上往下读；其余新闻排在压上来的一张白纸上，只靠字号、细线和留白分块。
    设计规则：尺寸只取下面这些档位，新增样式也只用这些变量，说明见 README「设计规则」。 */
 :root{
-  --ground:#f1f1f2; --sheet:#ffffff; --ink:#17181a; --sub:#5f6368; --line:#dfe0e3; --link:#0066cc; --faint:#a9abb0; --hit:#ffe58a;
-  /* 分类色：k 给圆点和文字；封面用 a（主色）、b（下沿）、g（右上角的光），浅色和深色各配一套 */
-  --k-model:#0071e3; --k-policy:#8944ab; --k-product:#1a8a4a; --k-biz:#d45a00; --k-china:#d70015; --k-research:#00809a;
-  --a-model:#0e62c6; --a-policy:#7f3bc1; --a-product:#12804c; --a-biz:#bb5211; --a-china:#c51d28; --a-research:#12748d;
-  --b-model:#0646af; --b-policy:#6022ad; --b-product:#0d6549; --b-biz:#a5360b; --b-china:#9f0f2a; --b-research:#0d5775;
-  --g-model:#1582df; --g-policy:#a95bdf; --g-product:#159249; --g-biz:#c46315; --g-china:#e24134; --g-research:#18899b;
+  /* 整页是同一套墨蓝：纸、灰底、线和字都带一点点墨蓝；封面底是最深的那档（base） */
+  --ground:#f0f2f6; --sheet:#ffffff; --ink:#171d29; --sub:#575e6c; --line:#d7dbe3; --link:#1659b5; --faint:#9298a5; --base:#182544; --well:#f3f5f8; --hit:#ffe58a;
+  /* 分类色：k 给文字和圆点；封面上分类是右上角的一片光，a 是光心，b 是光往墨蓝过渡时经过的颜色（挑过色相，中间不发灰） */
+  --k-model:#025eb8; --k-policy:#783eac; --k-product:#027347; --k-biz:#a94e00; --k-china:#b32130; --k-research:#026c7f;
+  --a-model:#0991ed; --a-policy:#c165dc; --a-product:#0aa66d; --a-biz:#e47c01; --a-china:#e6373f; --a-research:#0ca3b4;
+  --b-model:#114cbf; --b-policy:#5d32b3; --b-product:#016569; --b-biz:#a21b48; --b-china:#8a1264; --b-research:#006398;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   /* 字号用 rem：浏览器里把字调大，整页一起变大。对应 13 / 14 / 16 / 17 / 20 / 23，封面标题 36–44 */
   --t-cap:.8125rem; --t-foot:.875rem; --t-body:1rem; --t-lead:1.0625rem; --t-h3:1.25rem; --t-h2:1.4375rem; --t-cover:clamp(2.25rem,10.4vw,2.75rem);
@@ -37,18 +37,12 @@
 /* 苹果式连续圆角：同样半径看起来更小，所以数值放大；不支持的浏览器显示普通圆角 */
 @supports (corner-shape:squircle){:root{--r-s:14px;--r-m:20px;--r-l:34px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ground:#0b0b0c; --sheet:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --link:#4aa8ff; --faint:#6c6e74; --hit:#6b5600;
-  --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
-  --a-model:#0953b0; --a-policy:#6e2bb3; --a-product:#0d6c43; --a-biz:#a6430e; --a-china:#ae1226; --a-research:#106179;
-  --b-model:#043594; --b-policy:#4d0c98; --b-product:#09503b; --b-biz:#892408; --b-china:#7e0923; --b-research:#074561;
-  --g-model:#1275d1; --g-policy:#9449cd; --g-product:#148b4b; --g-biz:#c36213; --g-china:#d4302e; --g-research:#138295;
+  --ground:#0b0e16; --sheet:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --link:#80bdfb; --faint:#5e636f; --base:#151f38; --well:#1e2430; --hit:#6b5600;
+  --k-model:#91c1ff; --k-policy:#ceacf7; --k-product:#7dd3a3; --k-biz:#f7a97c; --k-china:#fda19e; --k-research:#5cd0ea;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --ground:#0b0b0c; --sheet:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --link:#4aa8ff; --faint:#6c6e74; --hit:#6b5600;
-  --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
-  --a-model:#0953b0; --a-policy:#6e2bb3; --a-product:#0d6c43; --a-biz:#a6430e; --a-china:#ae1226; --a-research:#106179;
-  --b-model:#043594; --b-policy:#4d0c98; --b-product:#09503b; --b-biz:#892408; --b-china:#7e0923; --b-research:#074561;
-  --g-model:#1275d1; --g-policy:#9449cd; --g-product:#148b4b; --g-biz:#c36213; --g-china:#d4302e; --g-research:#138295;
+  --ground:#0b0e16; --sheet:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --link:#80bdfb; --faint:#5e636f; --base:#151f38; --well:#1e2430; --hit:#6b5600;
+  --k-model:#91c1ff; --k-policy:#ceacf7; --k-product:#7dd3a3; --k-biz:#f7a97c; --k-china:#fda19e; --k-research:#5cd0ea;
   color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -67,9 +61,11 @@ p,li,.t,.up-t{text-wrap:pretty}
 h2{text-wrap:balance}h3{text-wrap:pretty}
 .nav,.kick,.d,.up-d,.scan,.stale,.tile small{text-autospace:no-autospace}
 
-/* 封面底色：同一个颜色从亮到深，右上角一片光，上面一律白字。大封面、专题、往期小封面都用它 */
-.cov{--ink:#fff;--sub:rgba(255,255,255,.86);--link:#fff;--faint:rgba(255,255,255,.6);color:#fff;background:var(--a);
-  background:radial-gradient(76% 52% at 104% 22%,var(--g),transparent),linear-gradient(200deg,var(--a),var(--b) 85%)}
+/* 封面底色：墨蓝打底，右上角一片分类色的光，上面一律白字。大封面、专题、往期小封面都用它 */
+.cov{--ink:#fff;--sub:rgba(255,255,255,.82);--link:#fff;--faint:rgba(255,255,255,.6);--tone:color-mix(in oklab,var(--a) 42%,#fff);color:#fff;
+  background:radial-gradient(80% 60% at 108% 8%,var(--a),transparent),radial-gradient(130% 100% at 104% 0%,var(--b),transparent),var(--base)}
+.cover.cov{background:radial-gradient(78% 34% at 112% 17%,var(--a),transparent),radial-gradient(125% 74% at 104% 6%,var(--b),transparent),var(--base)}
+.cov .kick,.tile small,.sp-card > small{color:var(--tone)}
 
 /* 顶栏 */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
@@ -94,7 +90,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .page{min-height:100vh}
 .page.on .cover{padding-bottom:58px;--k:#fff}
 /* 下拉回弹时露出的那一截也用封面色；细颗粒防止大面积渐变出现色带 */
-.page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:var(--a)}
+.page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:linear-gradient(90deg,color-mix(in oklab,var(--b) 22%,var(--base)),color-mix(in oklab,var(--b) 80%,var(--base)))}
 .page.on .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
 .cover > *{position:relative;z-index:1}
 .kick{display:block;margin-top:clamp(52px,13vh,116px);font:600 var(--t-foot)/1.4 var(--sans)}
@@ -105,12 +101,12 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .txt{margin-top:var(--s5)}
 .txt > p{font-size:var(--t-lead)}
 .txt > p + p,.txt > .src{margin-top:var(--s3)}
-.txt > .use{margin-top:var(--s4);background:rgba(255,255,255,.13)}
+.txt > .use{margin-top:var(--s4);background:rgba(255,255,255,.1)}
+.cover .use b,.cover .imp b{color:var(--tone)}
 .back{height:44px;font-size:var(--t-foot)}
 @property --a{syntax:"<color>";inherits:true;initial-value:#5f6368}
 @property --b{syntax:"<color>";inherits:true;initial-value:#4a4d52}
-@property --g{syntax:"<color>";inherits:true;initial-value:#a9abb0}
-.page.on{transition:--a .4s var(--ease),--b .4s var(--ease),--g .4s var(--ease)}
+.page.on{transition:--a .4s var(--ease),--b .4s var(--ease)}
 
 /* 三块：封面放头条，白纸放重点新闻，灰底放更多动态和功能更新 */
 .page.on .body > *{position:relative;z-index:1;padding:34px var(--gut) var(--s10)}
@@ -128,7 +124,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .story > p{margin-top:var(--s3)}
 .imp b,.use b{font-weight:600;color:var(--k);margin-right:.6em}
 /* 「怎么用」是读完能照着做的部分，只有它有底色 */
-.use{padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:color-mix(in oklab,var(--k) 10%,transparent)}
+.use{padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:var(--well)}
 .story > .use{margin-top:var(--s4)}
 .use b{display:block;font-size:var(--t-foot);margin:0 0 2px}
 .src{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
@@ -265,6 +261,7 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   :root{--t-lead:1.125rem;--t-h2:1.5625rem;--t-cover:clamp(3.125rem,5.4vw,5rem);--lh-cover:1.14;--gut:max(48px,calc((100vw - 1240px)/2))}
   #search{--gut:var(--s10)}
   .cover{padding-top:20px}
+  .cover.cov{background:radial-gradient(44% 70% at 106% 36%,var(--a),transparent),radial-gradient(82% 120% at 96% 10%,var(--b),transparent),var(--base)}
   .page.on .cover{padding-bottom:84px}
   .kick{font-size:var(--t-lead);margin-top:clamp(48px,11vh,124px)}
   #head h2{max-width:14em}
@@ -318,7 +315,7 @@ let backTo=null; // 从搜索结果跳进某一天时，页面顶上显示「返
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k});--a:var(--a-${k});--b:var(--b-${k});--g:var(--g-${k})`};
+const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k});--a:var(--a-${k});--b:var(--b-${k})`};
 const catName=c=>(CATS[c]||CATS.model)[0];
 const $=id=>document.getElementById(id);
 function dateCN(d){
@@ -353,12 +350,13 @@ function setCover(c){
   const now=[selDate,selSpecial,selModel].join();
   if(now!==shown){page.classList.remove("rise");void page.offsetWidth;page.classList.add("rise");shown=now}
 }
-// 浏览器状态栏用封面的主色
+// 浏览器状态栏用封面上沿的颜色：墨蓝和分类光各一半
+const half=(x,y)=>"#"+[1,3,5].map(i=>Math.round((parseInt(x.slice(i,i+2),16)+parseInt(y.slice(i,i+2),16))/2).toString(16).padStart(2,"0")).join("");
 let baseBar=null,shown="";
 function barColor(cat){
   const metas=[...document.querySelectorAll('meta[name="theme-color"]')],css=getComputedStyle(document.documentElement);
   baseBar=baseBar||metas.map(m=>m.content);
-  const c=cat&&(css.getPropertyValue("--a-"+cat)||css.getPropertyValue("--a-model")).trim();
+  const v=n=>css.getPropertyValue(n).trim(),c=cat&&half(v("--b-"+cat)||v("--b-model"),v("--base"));
   metas.forEach((m,i)=>{m.content=c||baseBar[i]});
 }
 // 往期的小封面，颜色取那一期头条的分类
@@ -523,10 +521,10 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
 document.getElementById("find").onclick=()=>openSearch();
 
-// 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值。每类：[浅色, 深色, 标签, 浅色封面, 深色封面]
+// 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值。每类：[浅色文字, 深色文字, 标签, 封面光心, 封面过渡]
 function applyCats(cats){
   if(!cats)return;
-  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[n+3]||[]).map((x,i)=>`--${"abg"[i]}-${k}:${x};`).join("")).join("");
+  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[4]?`--a-${k}:${c[3]};--b-${k}:${c[4]};`:"")).join("");
   let el=document.getElementById("cat-colors");
   if(!el){el=document.createElement("style");el.id="cat-colors";document.head.appendChild(el)}
   el.textContent=`:root{${set(0)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${set(1)}}}:root[data-theme="dark"]{${set(1)}}`;
