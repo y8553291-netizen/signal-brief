@@ -17,7 +17,7 @@
 每条新闻必须有：
   cat    model | policy | product | biz | china | research
   title  标题（30 字以内）
-  body   正文，通常 100–140 字，最多 150 字（怎么写见 README「写法」）
+  body   正文，头条和必看通常 100–140 字，更多动态 80–120 字，最多 150 字（怎么写见 README「写法」）
   score  重要度 1–10（打分标准见 README）
   tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
