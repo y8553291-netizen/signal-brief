@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Signal</title>
 <meta name="description" content="Signal：每日精选 AI 与前沿科技要闻。">
-<meta name="theme-color" content="#f0f2f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0e16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdf2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#231518" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Signal">
@@ -17,12 +17,16 @@
 /* 版面：头条的标题和正文放在同一片分类色上（封面），从上往下读；其余新闻排在压上来的一张白纸上，只靠字号、细线和留白分块。
    设计规则：尺寸只取下面这些档位，新增样式也只用这些变量，说明见 README「设计规则」。 */
 :root{
-  /* 整页是同一套墨蓝：纸、灰底、线和字都带一点点墨蓝；封面底是最深的那档（base） */
-  --ground:#f0f2f6; --sheet:#ffffff; --ink:#171d29; --sub:#575e6c; --line:#d7dbe3; --link:#1659b5; --faint:#9298a5; --base:#182544; --well:#f3f5f8; --hit:#ffe58a;
-  /* 分类色：k 给文字和圆点；封面上分类是右上角的一片光，a 是光心，b 是光往墨蓝过渡时经过的颜色（挑过色相，中间不发灰） */
-  --k-model:#025eb8; --k-policy:#783eac; --k-product:#027347; --k-biz:#a94e00; --k-china:#b32130; --k-research:#026c7f;
-  --a-model:#0991ed; --a-policy:#c165dc; --a-product:#0aa66d; --a-biz:#e47c01; --a-china:#e6373f; --a-research:#0ca3b4;
-  --b-model:#114cbf; --b-policy:#5d32b3; --b-product:#016569; --b-biz:#a21b48; --b-china:#8a1264; --b-research:#006398;
+  /* 纸、底、线和字都偏暖一点，和封面底下那片暖光接得上；深色模式的纸跟着当天头条的颜色走（每类的第 5 个色），不用纯黑。wash 是天边的光落到纸上的多少 */
+  --ground:#fdf2ea; --sheet:#fffbf7; --ink:#241c1a; --sub:#6b5e58; --line:#eaddd5; --faint:#a89d96; --link:#235bc8; --well:#fceee5; --hit:#ffe58a; --wash:30%; --box:.95 .03;
+  /* 分类色：k 给文字和圆点；封面像一片天，从上往下 1 到 4：1、2 浓，白字都写在这两段上；3、4 越来越亮越来越暖，是快到白纸时的天边 */
+  --k-model:#1957d2; --k-policy:#7d2fc8; --k-product:#057743; --k-biz:#b84402; --k-china:#c1133a; --k-research:#036e8b;
+  --model-1:#0058d4; --model-2:#624eef; --model-3:#da66d9; --model-4:#ffc6a9; --model-5:#211e42;
+  --policy-1:#6310d4; --policy-2:#a617c9; --policy-3:#fe5c8e; --policy-4:#ffcd9d; --policy-5:#2e193a;
+  --product-1:#007c60; --product-2:#018634; --product-3:#85d521; --product-4:#ffe06a; --product-5:#17271c;
+  --biz-1:#c72219; --biz-2:#ca4b01; --biz-3:#ff9e14; --biz-4:#ffe294; --biz-5:#381b11;
+  --china-1:#ab0353; --china-2:#d90231; --china-3:#fd704a; --china-4:#ffcd98; --china-5:#3c161d;
+  --research-1:#0269ab; --research-2:#037d85; --research-3:#3de2b9; --research-4:#ffeaad; --research-5:#022b33;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   /* 字号用 rem：浏览器里把字调大，整页一起变大。对应 13 / 14 / 16 / 17 / 20 / 23，封面标题 36–44 */
   --t-cap:.8125rem; --t-foot:.875rem; --t-body:1rem; --t-lead:1.0625rem; --t-h3:1.25rem; --t-h2:1.4375rem; --t-cover:clamp(2.25rem,10.4vw,2.75rem);
@@ -37,12 +41,12 @@
 /* 苹果式连续圆角：同样半径看起来更小，所以数值放大；不支持的浏览器显示普通圆角 */
 @supports (corner-shape:squircle){:root{--r-s:14px;--r-m:20px;--r-l:34px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ground:#0b0e16; --sheet:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --link:#80bdfb; --faint:#5e636f; --base:#151f38; --well:#1e2430; --hit:#6b5600;
-  --k-model:#91c1ff; --k-policy:#ceacf7; --k-product:#7dd3a3; --k-biz:#f7a97c; --k-china:#fda19e; --k-research:#5cd0ea;
+  --ground:#231518; --sheet:#301f23; --ink:#f7f1ed; --sub:#bdb0ab; --line:#503c40; --faint:#75686b; --link:#9bbeff; --well:#402d31; --hit:#6b5600; --wash:0%; --box:.335 .07;
+  --k-model:#9bbeff; --k-policy:#d9abfb; --k-product:#7cdd93; --k-biz:#ffab69; --k-china:#fe9a9a; --k-research:#5ed9e6;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --ground:#0b0e16; --sheet:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --link:#80bdfb; --faint:#5e636f; --base:#151f38; --well:#1e2430; --hit:#6b5600;
-  --k-model:#91c1ff; --k-policy:#ceacf7; --k-product:#7dd3a3; --k-biz:#f7a97c; --k-china:#fda19e; --k-research:#5cd0ea;
+  --ground:#231518; --sheet:#301f23; --ink:#f7f1ed; --sub:#bdb0ab; --line:#503c40; --faint:#75686b; --link:#9bbeff; --well:#402d31; --hit:#6b5600; --wash:0%; --box:.335 .07;
+  --k-model:#9bbeff; --k-policy:#d9abfb; --k-product:#7cdd93; --k-biz:#ffab69; --k-china:#fe9a9a; --k-research:#5ed9e6;
   color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -61,11 +65,26 @@ p,li,.t,.up-t{text-wrap:pretty}
 h2{text-wrap:balance}h3{text-wrap:pretty}
 .nav,.kick,.d,.up-d,.scan,.stale,.tile small{text-autospace:no-autospace}
 
-/* 封面底色：墨蓝打底，右上角一片分类色的光，上面一律白字。大封面、专题、往期小封面都用它 */
-.cov{--ink:#fff;--sub:rgba(255,255,255,.82);--link:#fff;--faint:rgba(255,255,255,.6);--tone:color-mix(in oklab,var(--a) 42%,#fff);color:#fff;
-  background:radial-gradient(80% 60% at 108% 8%,var(--a),transparent),radial-gradient(130% 100% at 104% 0%,var(--b),transparent),var(--base)}
-.cover.cov{background:radial-gradient(78% 34% at 112% 17%,var(--a),transparent),radial-gradient(125% 74% at 104% 6%,var(--b),transparent),var(--base)}
-.cov .kick,.tile small,.sp-card > small{color:var(--tone)}
+/* 当天的颜色铺到整页：白天的底带一点天边的暖光；夜里天边暗下来，纸换成同一色相的深色 */
+.page{--e3:var(--c3);--e4:var(--c4);--card:#fffdfb;--card-ink:#241c1a;--card-sub:#6b5e58;--card-k:var(--c2)}
+.page.on{--ground:color-mix(in oklab,var(--c4) 26%,#fffaf5)}
+.cov{--e3:var(--c3);--e4:var(--c4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .page.on{--sheet:var(--c5);--ground:color-mix(in oklab,var(--c5) 78%,#0b080a);--line:color-mix(in oklab,var(--c5) 80%,#fff);--well:color-mix(in oklab,var(--c5) 90%,#fff);
+  --card:color-mix(in oklab,var(--c5) 70%,var(--c1));--card-ink:#f7f1ed;--card-sub:#cbbfba;--card-k:color-mix(in oklab,var(--c3) 45%,#fff)}
+:root:not([data-theme="light"]) .cov{--e3:color-mix(in oklab,var(--c3) 74%,var(--c2));--e4:color-mix(in oklab,var(--c3) 42%,var(--c4))}}
+:root[data-theme="dark"] .page.on{--sheet:var(--c5);--ground:color-mix(in oklab,var(--c5) 78%,#0b080a);--line:color-mix(in oklab,var(--c5) 80%,#fff);--well:color-mix(in oklab,var(--c5) 90%,#fff);
+  --card:color-mix(in oklab,var(--c5) 70%,var(--c1));--card-ink:#f7f1ed;--card-sub:#cbbfba;--card-k:color-mix(in oklab,var(--c3) 45%,#fff)}
+:root[data-theme="dark"] .cov{--e3:color-mix(in oklab,var(--c3) 74%,var(--c2));--e4:color-mix(in oklab,var(--c3) 42%,var(--c4))}
+/* 封面底色：整块都是浓的分类色，越往下越亮越暖，像天边。大封面、专题、往期小封面都用它。先写一行旧浏览器也认得的 */
+.cov{--ink:#fff;--sub:rgba(255,255,255,.92);--link:#fff;--faint:rgba(255,255,255,.7);color:#fff;
+  background:linear-gradient(158deg,var(--c1),var(--c2) 64%,var(--e3) 108%);
+  background:radial-gradient(110% 52% at 82% 114%,var(--e4),color-mix(in oklab,var(--e4) 74%,transparent) 26%,color-mix(in oklab,var(--e4) 34%,transparent) 54%,color-mix(in oklab,var(--e4) 9%,transparent) 80%,transparent),linear-gradient(162deg in oklab,var(--c1),var(--c2) 60%,var(--e3) 104%)}
+/* hz 是从右下角往上多远开始变亮。白字都在它上面，亮的一段只留给空白或者一张纸 */
+.cover.cov{--hz:150px;
+  background:linear-gradient(162deg,var(--c1),var(--c2) calc(100% - var(--hz)),var(--e3));
+  background:radial-gradient(130% 176px at 78% calc(100% + 4px),var(--e4),color-mix(in oklab,var(--e4) 74%,transparent) 26%,color-mix(in oklab,var(--e4) 34%,transparent) 54%,color-mix(in oklab,var(--e4) 9%,transparent) 80%,transparent),
+    linear-gradient(166deg in oklab,var(--c1),var(--c2) calc(100% - var(--hz)),var(--e3) calc(100% - var(--hz)*.3))}
+.cover.has{--hz:275px}
 
 /* 顶栏 */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
@@ -87,10 +106,10 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 
 /* 封面 */
 .cover{position:relative;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) 0}
-.page{min-height:100vh}
-.page.on .cover{padding-bottom:58px;--k:#fff}
-/* 下拉回弹时露出的那一截也用封面色；细颗粒防止大面积渐变出现色带 */
-.page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:linear-gradient(90deg,color-mix(in oklab,var(--b) 22%,var(--base)),color-mix(in oklab,var(--b) 80%,var(--base)))}
+.page{min-height:100vh;background:var(--ground)}
+.page.on .cover{padding-bottom:116px}
+/* 下拉回弹时露出的那一截接着封面最上面的颜色；细颗粒防止大面积渐变出现色带 */
+.page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:var(--c1)}
 .page.on .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
 .cover > *{position:relative;z-index:1}
 .kick{display:block;margin-top:clamp(52px,13vh,116px);font:600 var(--t-foot)/1.4 var(--sans)}
@@ -99,21 +118,29 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 /* 标题特别长时小一号 */
 #head h2.long{font-size:calc(var(--t-cover)*.8)}
 .txt{margin-top:var(--s5)}
-.txt > p{font-size:var(--t-lead)}
-.txt > p + p,.txt > .src{margin-top:var(--s3)}
-.txt > .use{margin-top:var(--s4);background:rgba(255,255,255,.1)}
-.cover .use b,.cover .imp b{color:var(--tone)}
+.txt p{font-size:var(--t-lead)}
+.txt > div > * + *{margin-top:var(--s3)}
+.txt > div + div{margin-top:var(--s5)}
+/* 封面上的「怎么用」「影响」和图是一张压在天边的纸 */
+.txt .use,.txt .imp,.txt .chart{--ink:var(--card-ink);--sub:var(--card-sub);--k:var(--card-k);color:var(--ink);background:var(--card)}
+.txt .use,.txt .imp{font-size:var(--t-body)}
 .back{height:44px;font-size:var(--t-foot)}
-@property --a{syntax:"<color>";inherits:true;initial-value:#5f6368}
-@property --b{syntax:"<color>";inherits:true;initial-value:#4a4d52}
-.page.on{transition:--a .4s var(--ease),--b .4s var(--ease)}
+@property --c1{syntax:"<color>";inherits:true;initial-value:#5f6368}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#5f6368}
+@property --c3{syntax:"<color>";inherits:true;initial-value:#9aa0a6}
+@property --c4{syntax:"<color>";inherits:true;initial-value:#e8eaed}
+@property --c5{syntax:"<color>";inherits:true;initial-value:#2a2224}
+.page.on{transition:--c1 .4s var(--ease),--c2 .4s var(--ease),--c3 .4s var(--ease),--c4 .4s var(--ease),--c5 .4s var(--ease)}
 
 /* 三块：封面放头条，白纸放重点新闻，灰底放更多动态和功能更新 */
 .page.on .body > *{position:relative;z-index:1;padding:34px var(--gut) var(--s10)}
 .page.on .body > :first-child{margin-top:-28px;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:squircle}
-.sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s10);background:var(--sheet)}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s10);background:linear-gradient(color-mix(in oklab,var(--c4) var(--wash),var(--sheet)),var(--sheet) 420px)}
 .musts > * + *{margin-top:var(--s8);padding-top:28px;border-top:var(--hair) solid var(--line)}
 .low{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s10);background:var(--ground)}
+/* 更多动态也是压上来的一张纸 */
+.page.on .body > .low:not(:first-child){margin-top:-28px;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:squircle}
+.page.on .sheet:not(:last-child){padding-bottom:calc(var(--s10) + 28px)}
 .page.on .low{padding-bottom:calc(var(--s8) + env(safe-area-inset-bottom,0px))}
 .sec > h3{font:600 var(--t-h2)/var(--lh-title) var(--sans);margin-bottom:var(--s2)}
 .end{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}
@@ -122,16 +149,34 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .cat{font:600 var(--t-foot)/1.4 var(--sans);color:var(--k)}
 .story > h3{margin-top:var(--s1);font:600 var(--t-h2)/var(--lh-title) var(--sans)}
 .story > p{margin-top:var(--s3)}
-.imp b,.use b{font-weight:600;color:var(--k);margin-right:.6em}
-/* 「怎么用」是读完能照着做的部分，只有它有底色 */
-.use{padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:var(--well)}
-.story > .use{margin-top:var(--s4)}
-.use b{display:block;font-size:var(--t-foot);margin:0 0 2px}
+.imp b,.use b{display:block;font-size:var(--t-foot);font-weight:600;color:var(--k);margin:0 0 2px}
+/* 「怎么用」和「影响」跟在来源后面，是读完新闻以后的部分，放在这条分类色的浅色框里 */
+.use,.imp,.chart{margin:0;padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:var(--well)}
+.use,.imp,.chart{background:color-mix(in oklab,var(--k) 9%,var(--sheet));background:oklch(from var(--k) var(--box) h)}
+.story > .use,.story > .imp,.story > .chart{margin-top:var(--s4)}
+/* 前情：没赶上前一条新闻的人先看这一句 */
+.pre b{font-weight:600;margin-right:.6em}
+.story > .pre,.txt .pre{color:var(--sub)}
+/* 数据图：条的长短就是数字，和模型页的排名同一种画法。最后一条是这条新闻说的那个 */
+.chart figcaption{font-size:var(--t-foot);font-weight:600;line-height:1.5}
+.bar-r{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:2px var(--s3);margin-top:var(--s2);font-size:var(--t-foot);line-height:1.6}
+.bar-r > div{display:contents}
+.bar-r i{display:block;height:10px;border-radius:5px;background:color-mix(in oklab,var(--k) 30%,transparent)}
+.bar-r b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.bar-r > :last-child i{background:var(--k)}
 .src{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
 .story > .src{margin-top:var(--s3)}
 .src a{color:inherit;text-decoration:none}
 .src a:hover{color:var(--link)}
-.src a + a::before{content:"·";margin-inline:6px;color:var(--faint)}
+.src a{display:inline-block}
+.src a:not(:last-of-type)::after{content:"·";margin-inline:6px;color:var(--faint)}
+/* 消息可靠程度：写在来源前面。只有「仅一家报道」加底色，提醒先别当定论 */
+.lv{margin-right:10px;font-weight:600;color:var(--ink);white-space:nowrap}
+.lv svg{width:15px;height:15px;vertical-align:-2.5px;margin-right:5px}
+.src .why{display:block}
+.src.single{padding:12px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:color-mix(in oklab,var(--ink) 6%,transparent)}
+.story > .src.single{margin-top:var(--s4)}
+.cov .src.single{background:rgba(255,255,255,.16)}
 
 /* 可展开的一行：更多动态、搜索结果 */
 .row summary{list-style:none;display:flex;gap:var(--s3);padding-block:10px;cursor:pointer;line-height:1.5}
@@ -141,8 +186,7 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 .row .t{flex:1}
 .row .more{padding:0 0 var(--s3) calc(var(--t-foot)*2 + var(--s3));display:flex;flex-direction:column;gap:var(--s2)}
 .row .more p{color:var(--sub)}
-.row .more .imp{color:var(--ink)}
-.more .use{color:var(--ink)}
+.row .more .imp,.row .more .use{color:var(--ink)}
 
 /* 功能更新：三组 Claude、ChatGPT、Gemini；同组同一天只写一次日期；三天以前的整行变灰。整行点开官方来源 */
 .up-g + .up-g{margin-top:var(--s6)}
@@ -155,26 +199,25 @@ a.up-row:hover .up-t{color:var(--link)}
 .scan{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
 
 /* 小封面：搜索页里一期一张 */
-.tile{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2);min-height:168px;padding:13px;border-radius:var(--r-m);corner-shape:squircle;font:600 .9375rem/1.4 var(--sans)}
+.tile{display:flex;flex-direction:column;gap:var(--s2);min-height:168px;padding:13px;border-radius:var(--r-m);corner-shape:squircle;font:600 .9375rem/1.4 var(--sans)}
 .tile small{font-size:var(--t-cap);font-weight:400}
 .tile span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .lnk{color:var(--link);font-size:var(--t-foot);line-height:44px;align-self:flex-start}
 
 /* 专题：当天页面里是一张横的小封面，点开是它自己的封面和正文 */
-.sp-card{display:flex;flex-direction:column;gap:var(--s2);width:100%;padding:var(--s6);border-radius:var(--r-l);corner-shape:squircle}
+.sp-card{display:flex;flex-direction:column;gap:var(--s2);width:100%;padding:var(--s6) var(--s6) var(--s10);border-radius:var(--r-l);corner-shape:squircle}
 .sp-card h3{font:600 var(--t-h2)/var(--lh-title) var(--sans)}
 .sp-card .go{font-weight:600;font-size:var(--t-foot);margin-top:var(--s2)}
 .sp-box li + li{margin-top:var(--s2)}
 .sp-box > h3{font-size:var(--t-h3)}
 .sp-box .src{display:flex;flex-direction:column;gap:var(--s2)}
-.sp-box .src a + a::before{content:none}
+.sp-box .src a::after{content:none!important}
 
 /* 封面上的按钮，点进专题页或模型页 */
-.pill{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s5);padding-inline:var(--s5);border-radius:22px;background:rgba(255,255,255,.18);font:600 var(--t-foot)/1.3 var(--sans)}
+.pill{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s5);padding-inline:var(--s5);border-radius:22px;background:#fffdfb;color:var(--c2);font:600 var(--t-foot)/1.3 var(--sans)}
 /* 发布会封面：最重要的三项先列出来 */
 .pts{border-top:var(--hair) solid rgba(255,255,255,.4)}
 .pts li{padding-block:11px;border-bottom:var(--hair) solid rgba(255,255,255,.4);font:600 var(--t-lead)/1.45 var(--sans)}
-.txt > p + .pts{margin-top:var(--s5)}
 /* 新模型的参数：排第几、在哪用、什么套餐，用细竖线隔开 */
 .stats{display:flex;flex-wrap:wrap;gap:var(--s3) 0;margin-top:var(--s5)}
 .stats div + div{margin-left:14px;padding-left:14px;border-left:var(--hair) solid rgba(255,255,255,.5)}
@@ -261,15 +304,16 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   :root{--t-lead:1.125rem;--t-h2:1.5625rem;--t-cover:clamp(3.125rem,5.4vw,5rem);--lh-cover:1.14;--gut:max(48px,calc((100vw - 1240px)/2))}
   #search{--gut:var(--s10)}
   .cover{padding-top:20px}
-  .cover.cov{background:radial-gradient(44% 70% at 106% 36%,var(--a),transparent),radial-gradient(82% 120% at 96% 10%,var(--b),transparent),var(--base)}
-  .page.on .cover{padding-bottom:84px}
+  .cover.cov,.cover.has{--hz:43%;background:linear-gradient(140deg,var(--c1),var(--c2) 60%,var(--c3));
+    background:radial-gradient(52% 46% at 97% 113%,var(--e4),color-mix(in oklab,var(--e4) 74%,transparent) 26%,color-mix(in oklab,var(--e4) 34%,transparent) 54%,color-mix(in oklab,var(--e4) 9%,transparent) 80%,transparent),
+      radial-gradient(84% 60% at 93% 112%,var(--e3),color-mix(in oklab,var(--e3) 74%,transparent) 26%,color-mix(in oklab,var(--e3) 34%,transparent) 54%,color-mix(in oklab,var(--e3) 9%,transparent) 80%,transparent),linear-gradient(126deg in oklab,var(--c1),var(--c2) 72%,var(--e3) 118%)}
+  .page.on .cover{padding-bottom:100px}
   .kick{font-size:var(--t-lead);margin-top:clamp(48px,11vh,124px)}
   #head h2{max-width:14em}
-  /* 封面正文两栏：左边发生了什么，右边怎么用或影响 */
+  /* 封面正文两栏：左边发生了什么，右边怎么用、影响或图 */
   .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 56px;align-items:start;margin-top:28px}
-  .txt > p,.txt > p + p,.txt > .use,.txt > p + .pts{margin-top:0}
+  .txt > div + div{margin-top:0}
   .stats{margin-top:28px}.stats div + div{margin-left:var(--s8);padding-left:var(--s8)}
-  .txt > .src{grid-column:1/-1;margin-top:0;font-size:var(--t-foot)}
   .page.on .body > *{padding-top:52px;padding-bottom:60px}
   .page.on .low{padding-top:44px}
   .musts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px}
@@ -315,7 +359,7 @@ let backTo=null; // 从搜索结果跳进某一天时，页面顶上显示「返
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k});--a:var(--a-${k});--b:var(--b-${k})`};
+const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k})`+[1,2,3,4,5].map(n=>`;--c${n}:var(--${k}-${n})`).join("")};
 const catName=c=>(CATS[c]||CATS.model)[0];
 const $=id=>document.getElementById(id);
 function dateCN(d){
@@ -325,38 +369,53 @@ function dateCN(d){
 }
 // 东京时间 HH:MM。自己按 +9 小时换算，不用 toLocaleTimeString：各浏览器（尤其 iOS Safari）对 hourCycle 等选项的处理不一致
 function hhmm(iso){const t=Date.parse(iso);if(isNaN(t))return"";const d=new Date(t+9*36e5),p=n=>String(n).padStart(2,"0");return p(d.getUTCHours())+":"+p(d.getUTCMinutes())}
-function src(list){const ok=(list||[]).filter(s=>/^https?:\/\//.test(s.url||""));return ok.length?h("div",{class:"src"},ok.map(s=>h("a",{href:s.url,target:"_blank",rel:"noopener"},s.name||"来源"))):null}
+// 消息可靠程度看消息最初从哪来，不看有几家在转：当事方自己公布的算官方；两家以上各自采访核实的算多家；其余都是转述同一家的，算一家
+const LV={official:["官方公布",'<circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.3l2 2 3.7-4.3"/>'],
+  many:["多家证实",'<circle cx="5.7" cy="8" r="4.7"/><circle cx="10.3" cy="8" r="4.7"/>'],
+  single:["仅一家报道",'<circle cx="8" cy="8" r="6.6" stroke-dasharray="2.6 2"/><path d="M8 4.8v3.9M8 11.1v.1"/>']};
+function src(list,it={}){
+  const ok=(list||[]).filter(s=>/^https?:\/\//.test(s.url||""));if(!ok.length)return null;
+  const l=LV[it.level],b=l&&h("span",{class:"lv"});
+  if(b){b.innerHTML=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${l[1]}</svg>`;b.append(l[0])}
+  return h("div",{class:"src"+(it.level==="single"?" single":"")},b,ok.map(s=>h("a",{href:s.url,target:"_blank",rel:"noopener"},s.name||"来源")),it.note?h("span",{class:"why"},it.note):null);
+}
+const pre=it=>it.before?h("p",{class:"pre"},h("b",{},"前情"),it.before):null;
+// 数据图：rows 每行是 [名字, 写出来的数字, 数值]
+function chart(c){
+  if(!c||!(c.rows||[]).length)return null;
+  const top=Math.max(...c.rows.map(r=>r[2]));
+  return h("figure",{class:"chart"},h("figcaption",{},c.title),h("div",{class:"bar-r"},c.rows.map(([n,t,v])=>h("div",{},h("span",{},n),h("i",{style:`width:${v/top*100}%;min-width:4px`}),h("b",{},t)))));
+}
 function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])||((b.score||0)-(a.score||0)))}
 
 // 一条新闻的正文、怎么用（或影响）和来源
 const extra=(it,wrap=x=>x)=>it.use?h("p",{class:"use"},h("b",{},"怎么用"),wrap(it.use)):it.impact?h("p",{class:"imp"},h("b",{},"影响"),wrap(it.impact)):null;
 function story(it){
   return h("article",{class:"story must",style:kv(it.cat)},
-    h("span",{class:"cat"},catName(it.cat)),h("h3",{},it.title),h("p",{},it.body),extra(it),src(it.sources));
+    h("span",{class:"cat"},catName(it.cat)),h("h3",{},it.title),pre(it),h("p",{},it.body),chart(it.chart),src(it.sources,it),extra(it));
 }
 function row(it){
   return h("details",{class:"row",style:kv(it.cat)},
     h("summary",{},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},it.title)),
-    h("div",{class:"more"},h("p",{},it.body),src(it.sources)));
+    h("div",{class:"more"},pre(it),h("p",{},it.body),src(it.sources,it)));
 }
 // 封面：当天的头条，或者一场专题。没有内容可放时（出错、空）收成一条普通顶栏
 function setCover(c){
   const page=$("page");
-  page.classList.toggle("on",!!c);$("cover").classList.toggle("cov",!!c);
+  page.classList.toggle("on",!!c);$("cover").classList.toggle("cov",!!c);$("cover").classList.toggle("has",!!(c&&c.card));
   page.setAttribute("style",c?kv(c.cat):"");page.dataset.cat=c?c.cat:"";
-  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:c.title.length>22?"long":""},c.title),c.stats,h("div",{class:"txt"},c.txt),c.more].filter(Boolean):[]));
+  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:c.title.length>22?"long":""},c.title),c.stats,(c.txt||c.side)&&h("div",{class:"txt"},h("div",{},c.txt),c.side&&c.side.length?h("div",{},c.side):null),c.more].filter(Boolean):[]));
   if(!S.on)barColor(!!c&&c.cat); // 搜索开着时状态栏保持搜索页的颜色
   // 换了一期才浮现一次；回到页面后台刷新同一期时不闪
   const now=[selDate,selSpecial,selModel].join();
   if(now!==shown){page.classList.remove("rise");void page.offsetWidth;page.classList.add("rise");shown=now}
 }
-// 浏览器状态栏用封面上沿的颜色：墨蓝和分类光各一半
-const half=(x,y)=>"#"+[1,3,5].map(i=>Math.round((parseInt(x.slice(i,i+2),16)+parseInt(y.slice(i,i+2),16))/2).toString(16).padStart(2,"0")).join("");
+// 浏览器状态栏用封面最上面的颜色
 let baseBar=null,shown="";
 function barColor(cat){
   const metas=[...document.querySelectorAll('meta[name="theme-color"]')],css=getComputedStyle(document.documentElement);
   baseBar=baseBar||metas.map(m=>m.content);
-  const v=n=>css.getPropertyValue(n).trim(),c=cat&&half(v("--b-"+cat)||v("--b-model"),v("--base"));
+  const v=n=>css.getPropertyValue(n).trim(),c=cat&&(v(`--${cat}-1`)||v("--model-1"));
   metas.forEach((m,i)=>{m.content=c||baseBar[i]});
 }
 // 往期的小封面，颜色取那一期头条的分类
@@ -497,10 +556,10 @@ function render(dayObj){
   // 封面：有发布会专题的日子放发布会，头条退到白纸第一条；平时放头条，头条就是新模型时把它的参数一起放上来
   const cat=(lead||{}).cat,mine=sp0?null:models.find(m=>about(lead,m));
   if(!day.length&&!sp0&&md0){renderModel(md0,dayObj,true);return}
-  if(sp0)setCover({cat:sp0.cat,kick:"发布会 · "+sp0.org,title:sp0.title,txt:[h("p",{},sp0.summary),h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
+  if(sp0)setCover({cat:sp0.cat,kick:"发布会 · "+sp0.org,title:sp0.title,txt:h("p",{},sp0.summary),side:[h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
     more:pill(`看全部 ${sp0.highlights.length} 项发布`,()=>go(sp0.date,sp0.slug))});
   else if(day.length)setCover({cat,kick:mine?"新模型 · "+mine.org:catName(cat),title:day[0].headline||(lead||{}).title||"",
-    stats:mine&&stats(mine),txt:lead?[h("p",{},lead.body),extra(lead),src(lead.sources)]:null,more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
+    stats:mine&&stats(mine),txt:lead?[pre(lead),h("p",{},lead.body),src(lead.sources,lead)].filter(Boolean):null,side:lead?[chart(lead.chart),extra(lead)].filter(Boolean):null,card:!!(lead&&(lead.chart||lead.use||lead.impact)),more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
   else setCover(null);
   const low=[
     rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),h("div",{class:"rows"},rest.map(row))):null,
@@ -521,10 +580,10 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")document.getElementById("prev").click();if(e.key==="ArrowRight")document.getElementById("next").click()});
 document.getElementById("find").onclick=()=>openSearch();
 
-// 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值。每类：[浅色文字, 深色文字, 标签, 封面光心, 封面过渡]
+// 分类颜色以 data/index.json 的 cats 为准，样式表里的值只是加载前的默认值。每类：[浅色文字, 深色文字, 标签, 封面从上到下四段, 深色模式的纸]
 function applyCats(cats){
   if(!cats)return;
-  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[4]?`--a-${k}:${c[3]};--b-${k}:${c[4]};`:"")).join("");
+  const set=n=>Object.entries(cats).map(([k,c])=>`--k-${k}:${c[n]};`+(c[7]?[1,2,3,4,5].map(i=>`--${k}-${i}:${c[2+i]};`).join(""):"")).join("");
   let el=document.getElementById("cat-colors");
   if(!el){el=document.createElement("style");el.id="cat-colors";document.head.appendChild(el)}
   el.textContent=`:root{${set(0)}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${set(1)}}}:root[data-theme="dark"]{${set(1)}}`;

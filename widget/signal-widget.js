@@ -6,37 +6,36 @@
 
 const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
-// 每个分类：[浅色文字, 深色文字, 分类名, 封面光心, 封面过渡]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 每个分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#025eb8", "#91c1ff", "模型", "#0991ed", "#114cbf"],
-  policy: ["#783eac", "#ceacf7", "政策", "#c165dc", "#5d32b3"],
-  product: ["#027347", "#7dd3a3", "产品", "#0aa66d", "#016569"],
-  biz: ["#a94e00", "#f7a97c", "商业", "#e47c01", "#a21b48"],
-  china: ["#b32130", "#fda19e", "中国", "#e6373f", "#8a1264"],
-  research: ["#026c7f", "#5cd0ea", "研究", "#0ca3b4", "#006398"],
+  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#211e42"],
+  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#2e193a"],
+  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#17271c"],
+  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#381b11"],
+  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#3c161d"],
+  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#022b33"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
 });
 const C = {
-  bg: Color.dynamic(new Color("#ffffff"), new Color("#121721")),
-  ink: Color.dynamic(new Color("#171d29"), new Color("#eceef3")),
-  sub: Color.dynamic(new Color("#575e6c"), new Color("#a2a8b5")),
-  line: Color.dynamic(new Color("#d7dbe3"), new Color("#333844")),
-  base: Color.dynamic(new Color("#182544"), new Color("#151f38")),
+  bg: Color.dynamic(new Color("#fffbf7"), new Color("#301f23")),
+  ink: Color.dynamic(new Color("#241c1a"), new Color("#f7f1ed")),
+  sub: Color.dynamic(new Color("#6b5e58"), new Color("#bdb0ab")),
+  line: Color.dynamic(new Color("#eaddd5"), new Color("#503c40")),
 };
 const cat = (c) => CATS[c] || CATS.model;
 // 封面左上角的字：平时是分类名，当天有新模型或发布会时直接写明
 const kick = (lead) => lead.model ? "新模型" : lead.special ? "发布会" : cat(lead.cat)[2];
 
-// 封面底色：墨蓝打底，右上角一片分类色的光，上面一律白字，和网页一致
+// 封面底色：整块都是浓的分类色，越往下越亮越暖，和网页一致。白字写在上面浓的部分
 function coverGradient(c) {
-  const s = cat(c)[4] ? cat(c) : CATS.model;
+  const s = cat(c)[6] ? cat(c) : CATS.model;
   const g = new LinearGradient();
-  g.colors = [new Color(s[3]), new Color(s[4]), C.base];
-  g.locations = [0, 0.28, 0.64];
-  g.startPoint = new Point(1, 0);
-  g.endPoint = new Point(0.1, 1);
+  g.colors = [3, 4, 5, 6].map((i) => new Color(s[i]));
+  g.locations = [0, 0.58, 0.88, 1];
+  g.startPoint = new Point(0.3, 0);
+  g.endPoint = new Point(0.7, 1);
   return g;
 }
 
@@ -84,7 +83,7 @@ function text(stack, s, font, color, lines) {
 // 放不下时整体缩小一点，不截断
 const fit = (t, k = 0.8) => { t.minimumScaleFactor = k; return t; };
 
-// 封面：上面一行分类和日期，标题靠下。每一行里加一个弹性空白，否则 Scriptable 的 stack 会缩到内容宽度
+// 封面：从上往下是分类和日期、标题、摘要，底下留给变亮的那一段。每一行里加一个弹性空白，否则 Scriptable 的 stack 会缩到内容宽度
 function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
   const p = parent.addStack();
   p.size = size;
@@ -97,7 +96,7 @@ function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
   top.addSpacer(6);
   fit(text(top, dateLabel, Font.systemFont(13), Color.white(), 1), 0.7);
   top.addSpacer();
-  p.addSpacer();
+  p.addSpacer(6);
   const line = (s, font, lines) => {
     const r = p.addStack();
     r.layoutHorizontally();
@@ -106,6 +105,7 @@ function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
   };
   line(title, Font.semiboldSystemFont(titleSize), summary ? 2 : 5);
   if (summary) { p.addSpacer(4); line(summary, Font.systemFont(13), 2); }
+  p.addSpacer();
   return p;
 }
 
@@ -154,7 +154,9 @@ async function build() {
     return w;
   }
 
-  w.backgroundColor = C.bg;
+  // 深色模式的纸跟着头条的颜色走，和网页一致
+  const night = data && data.lead && cat(data.lead.cat)[7];
+  w.backgroundColor = night ? Color.dynamic(new Color("#fffbf7"), new Color(night)) : C.bg;
   w.setPadding(0, 0, 0, 0);
 
   if (!data) {

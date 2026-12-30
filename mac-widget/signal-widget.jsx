@@ -227,14 +227,14 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[浅色文字, 深色文字, 分类名, 封面光心, 封面过渡]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#025eb8", "#91c1ff", "模型", "#0991ed", "#114cbf"],
-  policy: ["#783eac", "#ceacf7", "政策", "#c165dc", "#5d32b3"],
-  product: ["#027347", "#7dd3a3", "产品", "#0aa66d", "#016569"],
-  biz: ["#a94e00", "#f7a97c", "商业", "#e47c01", "#a21b48"],
-  china: ["#b32130", "#fda19e", "中国", "#e6373f", "#8a1264"],
-  research: ["#026c7f", "#5cd0ea", "研究", "#0ca3b4", "#006398"],
+  model: ["#1957d2", "#9bbeff", "模型", "#0058d4", "#624eef", "#da66d9", "#ffc6a9", "#211e42"],
+  policy: ["#7d2fc8", "#d9abfb", "政策", "#6310d4", "#a617c9", "#fe5c8e", "#ffcd9d", "#2e193a"],
+  product: ["#057743", "#7cdd93", "产品", "#007c60", "#018634", "#85d521", "#ffe06a", "#17271c"],
+  biz: ["#b84402", "#ffab69", "商业", "#c72219", "#ca4b01", "#ff9e14", "#ffe294", "#381b11"],
+  china: ["#c1133a", "#fe9a9a", "中国", "#ab0353", "#d90231", "#fd704a", "#ffcd98", "#3c161d"],
+  research: ["#036e8b", "#5ed9e6", "研究", "#0269ab", "#037d85", "#3de2b9", "#ffeaad", "#022b33"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,21 +268,21 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --bg:#ffffff; --ink:#171d29; --sub:#575e6c; --line:#d7dbe3; --base:#182544; --shadow:rgba(0,0,0,.12);
+.dan { --bg:#fffbf7; --ink:#241c1a; --sub:#6b5e58; --line:#eaddd5; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:#121721; --ink:#eceef3; --sub:#a2a8b5; --line:#333844; --base:#151f38; --shadow:rgba(0,0,0,.35); } }
-.dan-pan { flex: none; height: 158px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
-  background: radial-gradient(60% 80% at 106% 6%, var(--a), transparent), radial-gradient(100% 130% at 102% 0%, var(--b), transparent), var(--base); }
+  .dan { --bg:var(--c5, #301f23); --ink:#f7f1ed; --sub:#bdb0ab; --line:#503c40; --shadow:rgba(0,0,0,.35); } }
+.dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
+  background: linear-gradient(158deg, var(--c1), var(--c2) 58%, var(--c3) 88%, var(--c4)); }
 .dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d b { font-weight: 600; margin-right: 6px; color: color-mix(in oklab, var(--a) 42%, #fff); }
-.dan-t { margin-top: auto; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
+.dan-d b { font-weight: 600; margin-right: 6px; }
+.dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-s { margin-top: 4px; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
+.dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-rows { flex: 1; min-height: 0; padding: 8px 16px; display: flex; flex-direction: column; }
 .dan-row { flex: 1; min-height: 0; display: flex; align-items: center; font: 400 15px/1.3 -apple-system, "PingFang SC", sans-serif; }
@@ -292,10 +292,10 @@ const CSS = `
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 封面底色：墨蓝打底，右上角一片分类色的光，和网页一致
+// 封面底色：整块都是浓的分类色，越往下越亮越暖，和网页一致
 const panel = (c) => {
-  const s = cat(c)[4] ? cat(c) : CATS.model;
-  return { "--a": s[3], "--b": s[4] };
+  const s = cat(c)[6] ? cat(c) : CATS.model;
+  return { "--c1": s[3], "--c2": s[4], "--c3": s[5], "--c4": s[6], ...(s[7] ? { "--c5": s[7] } : {}) };
 };
 
 export const render = ({ data, error }) => {
@@ -313,9 +313,9 @@ export const render = ({ data, error }) => {
   const lead = data.lead;
   link = linkFor(data);
   return (
-    <div className="dan" onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
+    <div className="dan" style={panel(lead.cat)} onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="dan-pan" style={panel(lead.cat)}>
+      <div className="dan-pan">
         <span className="dan-d"><b>{kick(lead)}</b>{longDate(data.date) + (isStale(data.date) ? " 还没更新" : "")}</span>
         <div className="dan-t">{lead.model || lead.special ? lead.title : data.headline || lead.title}</div>
         {lead.summary ? <div className="dan-s">{lead.summary}</div> : null}
