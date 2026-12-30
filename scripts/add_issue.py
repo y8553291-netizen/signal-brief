@@ -353,6 +353,23 @@ def _brief(it):
     return {"cat": it["cat"], "title": it["title"], "tier": it["tier"]}
 
 
+def _clip(text, n):
+    """太长时停在 n 字以内的最后一个停顿处，读起来是完整的话。"""
+    if len(text) <= n:
+        return text
+    cut = max(text.rfind(c, 0, n) for c in "。；，、")
+    return text[:cut] + "。" if cut > n // 3 else text[:n - 1] + "…"
+
+
+def _day_cat(issue, specials):
+    """往期小封面的颜色，和当天封面一致：有专题用专题的，平时用头条的，只有模型卡的日子是 model。"""
+    if specials:
+        return specials[0]["cat"]
+    if issue and issue["items"]:
+        return next((it for it in issue["items"] if it["tier"] == "lead"), issue["items"][0])["cat"]
+    return "model"
+
+
 def rebuild():
     issues = {x["date"]: x for x in load_all()}          # 每天一期
     specials, models = load_specials(), load_models()
@@ -374,6 +391,7 @@ def rebuild():
         stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
                       "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
+                      "cat": _day_cat(x, sps),
                       "updatedAt": max(stamps),
                       "count": len(x["items"]) if x else 0,
                       "specials": [{"slug": sp["slug"], "title": sp["title"]} for sp in sps],
@@ -415,8 +433,8 @@ def rebuild():
             "updatedAt": max([last_sp["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(items) + len(last_sp["highlights"]),
             "lead": {"cat": last_sp["cat"], "title": last_sp["title"],
-                     "summary": summ[:48] + ("…" if len(summ) > 48 else ""), "special": last_sp["slug"]},
-            "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:2]] +
+                     "summary": _clip(summ, 48), "special": last_sp["slug"]},
+            "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:max(2, 5 - len(items))]] +
                       [_brief(it) for it in items])[:5],
         }
     elif issues:

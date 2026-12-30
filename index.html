@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Signal</title>
 <meta name="description" content="Signal：每日精选 AI 与前沿科技要闻。">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f1f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Signal">
@@ -14,312 +14,298 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-/* 设计规则：所有尺寸只取下面这些档位，新增样式也只用这些变量。
-   字号 7 档（色块大字是装饰，单列）；字重 400/600/700；行高 1.2/1.4/1.6；
-   间距取 4 的倍数；圆角 3 档（支持连续圆角的浏览器用苹果式超椭圆）；分类色只表示分类。 */
+/* 版面：头条的标题和正文放在同一片分类色上（封面），从上往下读；其余新闻排在压上来的一张白纸上，只靠字号、细线和留白分块。
+   设计规则：尺寸只取下面这些档位，新增样式也只用这些变量，说明见 README「设计规则」。 */
 :root{
-  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --link:#0066cc; --faint:#aeaeb2;
+  --ground:#f1f1f2; --sheet:#ffffff; --ink:#17181a; --sub:#5f6368; --line:#dfe0e3; --link:#0066cc; --faint:#a9abb0; --hit:#ffe58a;
+  /* 分类色：k 给圆点和文字（深色模式换亮色），p 是封面底色，g 是封面上的光（取深色模式那列） */
   --k-model:#0071e3; --k-policy:#8944ab; --k-product:#1a8a4a; --k-biz:#d45a00; --k-china:#d70015; --k-research:#00809a;
-  /* 上面放白字的底色：深浅色模式都用这组深色，亮色只给小圆点和文字 */
   --p-model:#0071e3; --p-policy:#8944ab; --p-product:#1a8a4a; --p-biz:#d45a00; --p-china:#d70015; --p-research:#00809a;
+  --g-model:#2997ff; --g-policy:#bf5af2; --g-product:#30d158; --g-biz:#ff9f0a; --g-china:#ff453a; --g-research:#40c8e0;
+  /* 封面明暗：上沿和下沿各压暗多少、右上角的光有多亮；「怎么用」底色染多少分类色 */
+  --d-top:14%; --d-end:34%; --glow:74%; --tint:9%;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
-  --t-cap:12px; --t-foot:14px; --t-body:16px; --t-h3:18px; --t-h2:22px; --t-h1:28px; --t-xl:40px;
-  --lh-tight:1.2; --lh-title:1.4; --lh-body:1.6;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px;
-  --r-s:8px; --r-m:16px; --r-l:24px;
+  /* 字号用 rem：浏览器里把字调大，整页一起变大。对应 13 / 14 / 16 / 17 / 20 / 23，封面标题 36–44 */
+  --t-cap:.8125rem; --t-foot:.875rem; --t-body:1rem; --t-lead:1.0625rem; --t-h3:1.25rem; --t-h2:1.4375rem; --t-cover:clamp(2.25rem,10.4vw,2.75rem);
+  --lh-cover:1.22; --lh-title:1.4; --lh-body:1.65;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s16:64px;
+  --gut:var(--s6);
+  --r-s:12px; --r-m:16px; --r-l:28px;
   --hair:1px; --ease:cubic-bezier(.2,.8,.2,1); --dur:.2s;
   color-scheme:light;
 }
 @media (min-resolution:2dppx){:root{--hair:.5px}}
 /* 苹果式连续圆角：同样半径看起来更小，所以数值放大；不支持的浏览器显示普通圆角 */
-@supports (corner-shape:squircle){:root{--r-s:10px;--r-m:22px;--r-l:30px}}
+@supports (corner-shape:squircle){:root{--r-s:14px;--r-m:20px;--r-l:34px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --faint:#636366;
+  --ground:#0b0b0c; --sheet:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --link:#4aa8ff; --faint:#6c6e74; --hit:#6b5600;
   --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
+  --d-top:36%; --d-end:60%; --glow:46%; --tint:24%;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --link:#2997ff; --faint:#636366;
+  --ground:#0b0b0c; --sheet:#151517; --ink:#f3f3f5; --sub:#a3a5ab; --line:#36373b; --link:#4aa8ff; --faint:#6c6e74; --hit:#6b5600;
   --k-model:#2997ff; --k-policy:#bf5af2; --k-product:#30d158; --k-biz:#ff9f0a; --k-china:#ff453a; --k-research:#40c8e0;
+  --d-top:36%; --d-end:60%; --glow:46%; --tint:24%;
   color-scheme:dark}
 
-*{box-sizing:border-box;corner-shape:squircle;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-body)/var(--lh-body) var(--sans);-webkit-font-smoothing:antialiased;
-  text-autospace:normal;text-spacing-trim:normal;
-  padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--t-body)/var(--lh-body) var(--sans);-webkit-font-smoothing:antialiased;
+  text-autospace:normal;text-spacing-trim:normal;overflow-x:clip}
 [hidden]{display:none!important}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
 a,button,summary{transition:opacity var(--dur) var(--ease),background-color var(--dur) var(--ease)}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:var(--r-s)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.cov:focus-visible,.cov :focus-visible{outline-color:#fff}
+.tile:focus-visible{outline-color:var(--link);border-radius:var(--r-m)}
 /* 断行：避免一个字单独掉到最后一行；日期和界面元素不加中英间距，保持「12月20日」紧凑 */
-p,li,.t,.up-t,.arch .h{text-wrap:pretty}
-.nav,.meta,.arch .d,.up-d,.md-eyebrow,.sp-eyebrow,.md-foot,.scan,.stale{text-autospace:no-autospace}
+p,li,.t,.up-t{text-wrap:pretty}
+h2{text-wrap:balance}h3{text-wrap:pretty}
+.nav,.kick,.d,.up-d,.scan,.stale,.tile small{text-autospace:no-autospace}
 
-.wrap{max-width:980px;margin:0 auto;padding-inline:var(--s5);padding-block:var(--s6) 56px;display:flex;flex-direction:column;gap:var(--s8)}
-#main{display:flex;flex-direction:column;gap:var(--s8)}
+/* 封面底色：分类色从上到下压暗，右上角一片光，上面一律白字。大封面、专题、往期小封面都用它 */
+.cov{--ink:#fff;--sub:rgba(255,255,255,.84);--link:#fff;--faint:rgba(255,255,255,.6);color:#fff;background:var(--p);
+  --c1:color-mix(in oklab,var(--p),black var(--d-top));--c2:color-mix(in oklab,var(--p),black var(--d-end));
+  --lit:color-mix(in oklab,color-mix(in oklab,var(--g),var(--p) 25%) var(--glow),transparent)}
+@supports (color:color-mix(in oklab,red,blue)){
+  .cov{background:radial-gradient(70% 76% at 100% 4%,var(--lit),transparent),linear-gradient(200deg,var(--c1),var(--c2) 70%)}
+}
 
-.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
-.brand{margin:0;display:inline-flex;align-items:center;gap:.34em;font:700 var(--t-h2)/1 var(--display)}
-/* 标志：三个从大到小的点，对应头条、必看、其余动态 */
-.mark{display:inline-flex;align-items:center;gap:.16em}
-.mark i{display:block;border-radius:50%;corner-shape:round}
-.mark i:nth-child(1){width:.46em;height:.46em;background:var(--k-model)}
-.mark i:nth-child(2){width:.3em;height:.3em;background:var(--k-policy)}
-.mark i:nth-child(3){width:.18em;height:.18em;background:var(--k-biz)}
-.nav{display:flex;align-items:center;gap:2px;font:600 var(--t-foot)/1 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums}
-/* 日期切换箭头和列表箭头是同一种线条 */
-.nav button{border:0;background:none;width:32px;height:32px;border-radius:50%;corner-shape:round;color:var(--link);cursor:pointer;font-size:0;display:grid;place-items:center}
-.nav button::before{content:"";width:9px;height:9px;border-left:1.75px solid currentColor;border-bottom:1.75px solid currentColor;margin-top:3px;transform:translateX(2px) rotate(45deg)}
+/* 顶栏 */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
+.logo{display:inline-flex;align-items:center;gap:7px;font:700 1.1875rem/1 var(--sans);letter-spacing:-.01em}
+/* 标志：三个从大到小的点，对应头条、必看、其余动态。封面上用白色，免得和底色打架 */
+.mark{display:inline-flex;align-items:center;gap:3px}
+.mark i{display:block;border-radius:50%;background:currentColor;width:9px;height:9px}
+.mark i:nth-child(2){width:6px;height:6px}
+.mark i:nth-child(3){width:3.5px;height:3.5px}
+.nav{display:flex;align-items:center;font:600 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:calc(var(--s3)*-1)}
+.nav button{width:36px;height:44px;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.nav button::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:translateX(2px) rotate(45deg)}
 #next::before{transform:translateX(-2px) rotate(-135deg)}
-.nav button:disabled{color:var(--faint);cursor:default}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav #find{width:40px}
+.nav #find::before{width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;transform:translate(-2px,-2px)}
+.nav #find::after{content:"";position:absolute;width:6px;height:1.6px;background:currentColor;left:calc(50% + 2px);top:calc(50% + 4px);transform:rotate(45deg)}
+.stale{margin-left:6px;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.28);font-weight:600;font-size:var(--t-cap)}
 
-.head{display:flex;flex-direction:column;gap:var(--s2)}
-.head h2{margin:0;font:700 var(--t-h1)/var(--lh-tight) var(--display);text-wrap:balance}
-.sub{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
-.meta{font-size:var(--t-cap);line-height:1.5;color:var(--sub)}
-.stale{display:inline-block;margin-left:var(--s2);padding:2px var(--s2);border-radius:var(--r-s);background:var(--line);color:var(--ink);font-weight:600}
+/* 封面 */
+.cover{position:relative;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) 0}
+.page{min-height:100vh}
+.page.on{background:var(--sheet)}
+.page.on .cover{padding-bottom:58px;--k:#fff}
+/* 下拉回弹时露出的那一截也用封面色；上沿压暗一点让日期看得清，细颗粒防止大面积渐变出现色带 */
+.page.on .cover::before{content:"";position:absolute;inset:-60vh 0 auto;height:60vh;background:var(--c1)}
+.page.on .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.15) 56px,transparent 150px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+.cover > *{position:relative;z-index:1}
+.kick{display:block;margin-top:clamp(52px,13vh,116px);font:600 var(--t-foot)/1.4 var(--sans)}
+.back + .kick{margin-top:var(--s8)}
+#head h2{margin-top:var(--s2);font:600 var(--t-cover)/var(--lh-cover) var(--sans);letter-spacing:-.015em}
+/* 标题特别长时小一号 */
+#head h2.long{font-size:calc(var(--t-cover)*.8)}
+.txt{margin-top:var(--s5)}
+.txt > p{font-size:var(--t-lead)}
+.txt > p + p,.txt > .src{margin-top:var(--s3)}
+.txt > .use{margin-top:var(--s4);background:rgba(255,255,255,.13)}
+.back{height:44px;font-size:var(--t-foot)}
+@property --p{syntax:"<color>";inherits:true;initial-value:#5f6368}
+@property --g{syntax:"<color>";inherits:true;initial-value:#a9abb0}
+.page.on{transition:--p .4s var(--ease),--g .4s var(--ease)}
 
-/* 区块标题：所有区块同一种，放在卡片外面 */
-.sec{display:flex;flex-direction:column;gap:var(--s3)}
-.sec > h3{margin:0;font:700 var(--t-h2)/var(--lh-tight) var(--display)}
+/* 白纸：先是必看，黑线以下是随手翻的 */
+.page.on .body{position:relative;z-index:1;margin-top:-28px;padding:34px var(--gut) calc(var(--s10) + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s10);
+  background:var(--sheet);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:squircle}
+.musts > * + *{margin-top:var(--s8);padding-top:28px;border-top:var(--hair) solid var(--line)}
+.low{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s10);border-top:1px solid var(--ink);padding-top:28px}
+.low:first-child{border-top:0;padding-top:0}
+.sec > h3{font:600 var(--t-h3)/var(--lh-title) var(--sans);margin-bottom:var(--s2)}
 
-.grid{display:grid;grid-template-columns:1fr;gap:var(--s3)}
-.card{background:var(--card);border-radius:var(--r-m);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.panel{position:relative;aspect-ratio:16/5;background:var(--p);color:#fff;display:flex;align-items:flex-end;padding:var(--s4) var(--s5);overflow:hidden}
-.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,transparent 40%,rgba(0,0,0,.18))}
-.panel span{position:relative;font:700 var(--t-xl)/1 var(--display);letter-spacing:.02em}
-.card .body{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
-.card h4{margin:0;font:600 var(--t-h3)/var(--lh-title) var(--display);text-wrap:balance}
-.card p{margin:0;color:var(--sub)}
-.card.lead .panel{aspect-ratio:16/6}
-.card.lead .panel span{font-size:56px}
-.card.lead h4{font:700 var(--t-h2)/var(--lh-title) var(--display)}
-/* 影响解读：只有部分头条和必看有，正文下一条细线，分类色小字「影响」接正文色解读 */
-.card p.imp{margin-top:var(--s1);padding-top:var(--s3);border-top:var(--hair) solid var(--line);color:var(--ink)}
-.card p.imp b{color:var(--k);font-weight:600;margin-right:var(--s2)}
-
-.src{font-size:var(--t-cap);line-height:1.5;color:var(--sub)}
+/* 一条新闻 */
+.cat{font:600 var(--t-foot)/1.4 var(--sans);color:var(--k)}
+.story > h3{margin-top:var(--s1);font:600 var(--t-h2)/var(--lh-title) var(--sans)}
+.story > p{margin-top:var(--s3)}
+.imp b,.use b{font-weight:600;color:var(--k);margin-right:.6em}
+/* 「怎么用」是读完能照着做的部分，只有它有底色 */
+.use{padding:14px var(--s4);border-radius:var(--r-m);corner-shape:squircle;background:color-mix(in oklab,var(--p) var(--tint),transparent)}
+.story > .use{margin-top:var(--s4)}
+.use b{display:block;font-size:var(--t-foot);margin:0 0 2px}
+.src{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
+.story > .src{margin-top:var(--s3)}
 .src a{color:inherit;text-decoration:none}
 .src a:hover{color:var(--link)}
 .src a + a::before{content:"·";margin-inline:6px;color:var(--faint)}
 
-.list{background:var(--card);border-radius:var(--r-m);padding-inline:var(--s5)}
-.list details + details{border-top:var(--hair) solid var(--line)}
-.list summary{list-style:none;display:flex;align-items:baseline;gap:var(--s3);padding-block:var(--s4);cursor:pointer}
-.list summary::-webkit-details-marker{display:none}
-.list summary .t{flex:1;min-width:0;line-height:var(--lh-title)}
-.list summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.75px solid var(--faint);border-bottom:1.75px solid var(--faint);transform:translateY(-2px) rotate(45deg);transition:transform var(--dur) var(--ease)}
-.list details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.list .more{display:flex;flex-direction:column;gap:var(--s2);padding:0 0 var(--s4) var(--s5)}
-.list .more p{margin:0;font-size:var(--t-foot);color:var(--sub)}
-.dot{width:8px;height:8px;border-radius:50%;corner-shape:round;background:var(--k);flex:none;transform:translateY(-1px)}
+/* 可展开的一行：更多动态、搜索结果 */
+.row summary{list-style:none;display:flex;gap:var(--s3);padding-block:10px;cursor:pointer;line-height:1.5}
+.row summary::-webkit-details-marker{display:none}
+/* 分类写成字，不只靠颜色认 */
+.row .cat{flex:none;line-height:1.5rem}
+.row .t{flex:1}
+.row .more{padding:0 0 var(--s3) calc(var(--t-foot)*2 + var(--s3));display:flex;flex-direction:column;gap:var(--s2)}
+.row .more p{color:var(--sub)}
+.row .more .imp{color:var(--ink)}
+.more .use{color:var(--ink)}
 
-.watch{display:flex;flex-direction:column;gap:var(--s3)}
-.watch h3{margin:0;font:700 var(--t-h2)/var(--lh-tight) var(--display)}
-.watch ul{margin:0;list-style:none;background:var(--card);border-radius:var(--r-m);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
-
-.scan{font-size:var(--t-cap);line-height:1.5;color:var(--sub)}
-/* 功能更新：Claude、ChatGPT、Gemini 里用户能直接感觉到的变化，放在今日必看下面。三组：Claude（含 Claude Code）、ChatGPT（含 Codex）、Gemini（含 Gemini Notebook）。
-   层次：产品组标题 → 一句话 → 小灰日期；同组同一天只写一次日期；三天以前的条目整行变灰。整行点开官方来源 */
-.up{background:var(--card);border-radius:var(--r-m);padding-inline:var(--s5);display:flex;flex-direction:column}
-.up-g{display:flex;flex-direction:column;padding-block:var(--s4) var(--s2)}
-.up-g + .up-g{border-top:var(--hair) solid var(--line)}
-.up-p{font:600 var(--t-h3)/var(--lh-title) var(--display);color:var(--ink);padding-bottom:var(--s1)}
-.up-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s3);padding-block:var(--s2);color:inherit;text-decoration:none}
-.up-t{min-width:0;color:var(--ink)}
+/* 功能更新：三组 Claude、ChatGPT、Gemini；同组同一天只写一次日期；三天以前的整行变灰。整行点开官方来源 */
+.up-g + .up-g{margin-top:var(--s6)}
+.up-p{display:block;font-weight:600}
+.up-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s4);padding-block:6px;color:inherit;text-decoration:none}
 .up-s{font:600 var(--t-cap)/1 var(--sans);color:var(--sub);margin-right:var(--s2)}
 .up-d{font-size:var(--t-cap);line-height:1.5;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 .up-row.old .up-t{color:var(--sub)}
 a.up-row:hover .up-t{color:var(--link)}
-.empty{background:var(--card);border-radius:var(--r-m);padding:var(--s8) var(--s5);text-align:center;color:var(--sub);display:flex;flex-direction:column;gap:var(--s2)}
-.empty strong{color:var(--ink);font:600 var(--t-h3)/var(--lh-title) var(--display)}
-/* 加载中：和版面同形状的灰色占位 */
-.skel{display:flex;flex-direction:column;gap:var(--s3)}
-.skel i{display:block;background:var(--card);border-radius:var(--r-m);animation:skel 1.2s var(--ease) infinite alternate}
-.skel .h{height:68px;width:78%;background:var(--line);opacity:.5;border-radius:var(--r-s)}
-.skel .c{height:340px}
-.skel .c2{height:180px}
-@keyframes skel{to{opacity:.55}}
-/* 点按反馈：手机上所有能点的地方统一变淡 */
-@media (hover:none){.card:active,.list summary:active,.arch button:active,.up-row:active,.chips button:active,.sp-card:active,.md-card:active{opacity:.6}}
+.watch li + li{margin-top:var(--s3)}
+.scan{font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
 
-/* 搜索：盖在当天页面上的一层，没输入时是按月排的全部往期。黄色底只表示命中的词 */
-:root{--hit:#ffe58a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hit:#6b5600}}
-:root[data-theme="dark"]{--hit:#6b5600}
-.nav #find::before{width:11px;height:11px;border:1.75px solid currentColor;border-radius:50%;corner-shape:round;margin:0;transform:translate(-2px,-2px)}
-.nav #find{position:relative;margin-left:var(--s1);margin-right:-8px}
-.nav #find::after{content:"";position:absolute;width:6px;height:1.75px;background:currentColor;left:18px;top:20px;transform:rotate(45deg)}
-#search{display:flex;flex-direction:column;gap:var(--s6);width:100%;max-width:820px;margin-inline:auto}
-.q{display:flex;align-items:center;gap:var(--s3)}
-.q label{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:var(--r-m);height:48px;padding-inline:var(--s4)}
-.q label:focus-within{outline:2px solid var(--link);outline-offset:-2px}
-.q input{flex:1;min-width:0;border:0;background:none;color:inherit;font:400 var(--t-body)/1.4 var(--sans);padding:0;height:100%;outline:0;appearance:none}
-.q input::placeholder{color:var(--sub);opacity:1}
-.q input::-webkit-search-cancel-button{display:none}
-.q button{border:0;background:none;color:var(--link);cursor:pointer;height:44px;padding:0 var(--s1);font-size:var(--t-body);flex:none}
-.q .clr{color:var(--sub);font-size:var(--t-foot);margin-right:-4px}
-.chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:calc(var(--s3)*-1) calc(var(--s5)*-1) 0;padding-inline:var(--s5)}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:var(--r-s);background:var(--card);height:36px;padding-inline:var(--s3);font:600 var(--t-foot)/1 var(--sans);cursor:pointer;font-variant-numeric:tabular-nums}
-.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.chips button small{font:400 var(--t-cap)/1 var(--sans);opacity:.7}
-.chips .dot{transform:none}
-.res{display:flex;flex-direction:column;gap:var(--s8)}
-.res .note{margin:0;font-size:var(--t-foot);color:var(--sub)}
-.res h3 small{font:400 var(--t-cap)/1 var(--sans);color:var(--sub);margin-left:var(--s2)}
-.res summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 8px;row-gap:var(--s1)}
-.res .x{grid-row:2;grid-column:2/-1;font-size:var(--t-foot);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res details[open] .x{display:none}
-.res .more p{white-space:pre-line}
-.res .more .imp{color:var(--ink)}
-.res .more .imp b{color:var(--k);font-weight:600;margin-right:var(--s2)}
-.res mark{background:var(--hit);color:var(--ink);border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.lnk{align-self:flex-start;border:0;background:none;cursor:pointer;color:var(--link);font:400 var(--t-foot)/1 var(--sans);padding:var(--s2) 0}
-.arch .lnk{padding:var(--s3) var(--s5)}
-.arch .lnk:hover{background:none}
-.res .arch{gap:0;background:var(--card);border-radius:var(--r-m);overflow:hidden}
-.res .arch button{border-radius:0;padding:var(--s4) var(--s5)}
-.res .arch button + button{border-top:var(--hair) solid var(--line)}
-.res .arch .h{font-size:var(--t-body)}
-.bar.off .nav{visibility:hidden}
-.sp-back.back{position:sticky;top:calc(var(--s3) + env(safe-area-inset-top,0px));z-index:2;margin-bottom:calc(var(--s4)*-1);background:var(--card);border:var(--hair) solid var(--line);border-radius:var(--r-s);padding:var(--s3)}
-/* 从搜索结果跳过来时，对应那条闪一下 */
-@keyframes spot{from{background:var(--hit)}}
-.spot{animation:spot 1.6s var(--ease)}
-@media (min-width:720px){
-  .wrap{padding-inline:var(--s10);padding-block:var(--s10) 72px}
-  .head h2{font-size:var(--t-xl)}
-  /* 电脑宽度：所有必看都做成横向卡片、单列往下排；正文限宽，中文每行 40 字左右 */
-  .card{flex-direction:row}
-  .card p{max-width:40em}
-  .card .panel{aspect-ratio:auto;flex:0 0 220px;min-height:150px}
-  .card .body{padding:var(--s6);justify-content:center}
-  .card.lead .panel{flex:0 0 42%;min-height:280px}
-  .card.lead .panel span{font-size:64px}
-  .card.lead .body{padding:var(--s8);gap:var(--s3)}
-  .card.lead h4{font-size:var(--t-h1)}
-  .list,.up{padding-inline:var(--s6)}
-}
-/* 版面：窄屏单列；宽屏（≥1200）左边头条和必看，右边一栏放更多动态、接下来、往期 */
-.cols{display:flex;flex-direction:column;gap:var(--s8)}
-.mainc,.side{display:contents}
-.cols .scan{order:10}
-.cols .arch{order:11}
-.arch{display:flex;flex-direction:column}
-.arch h3{margin:0 0 var(--s3);font:700 var(--t-h2)/var(--lh-tight) var(--display)}
-.arch button{border:0;background:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s5);border-radius:var(--r-m)}
-.arch button:hover,.arch button[aria-current="date"]{background:var(--card)}
-.arch .d{font:600 var(--t-cap)/1 var(--sans);color:var(--sub)}
-.arch button[aria-current="date"] .d{color:var(--link)}
-.arch .h{font-size:var(--t-foot);line-height:var(--lh-title);color:var(--ink)}
-@media (min-width:1200px){
-  .wrap{max-width:1440px}
-  .cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s10);align-items:start}
-  .mainc,.side{display:flex;flex-direction:column;gap:var(--s8);min-width:0}
-  .side{position:sticky;top:var(--s6);max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:none}
-  .side::-webkit-scrollbar{display:none}
-  .cols .scan,.cols .arch{order:0}
-}
-/* 发布会专题：当天页面最上方一张横幅，点开是完整总结 */
-.sp-card{position:relative;display:flex;flex-direction:column;gap:var(--s3);width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--r-l);padding:var(--s6);color:#fff;background:var(--p);overflow:hidden;font:inherit}
-.sp-card::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.3),transparent 55%),linear-gradient(160deg,transparent 30%,rgba(0,0,0,.28))}
-.sp-card > *{position:relative}
-.sp-eyebrow{display:flex;align-items:center;gap:var(--s2);font:600 var(--t-cap)/1 var(--sans);opacity:.9}
-.sp-eyebrow b{padding:var(--s1) var(--s2);border-radius:var(--r-s);background:rgba(255,255,255,.22);font-weight:700}
-.sp-card h3{margin:0;font:700 var(--t-h1)/var(--lh-tight) var(--display);text-wrap:balance}
-.sp-card p{margin:0;opacity:.92;max-width:40em}
-.sp-go{font:600 var(--t-foot)/1 var(--sans);margin-top:var(--s1)}
-.sp-card:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-.sp-back{align-self:flex-start;border:0;background:none;cursor:pointer;color:var(--link);font:400 var(--t-foot)/1 var(--sans);padding:0}
-.sp-head{display:flex;flex-direction:column;gap:var(--s3)}
-.sp-head .sp-eyebrow{color:var(--k);opacity:1}
-.sp-head .sp-eyebrow b{background:var(--p);color:#fff}
-.sp-head h2{margin:0;font:700 var(--t-xl)/var(--lh-tight) var(--display);text-wrap:balance}
-.sp-head .lede{margin:0;font-size:var(--t-h3);line-height:var(--lh-body);max-width:40em}
-.sp-list{display:flex;flex-direction:column;gap:var(--s3);margin:0;padding:0;list-style:none;counter-reset:hl}
-.sp-list li{background:var(--card);border-radius:var(--r-m);padding:var(--s5) var(--s5) var(--s5) 60px;position:relative;counter-increment:hl}
-.sp-list li::before{content:counter(hl);position:absolute;left:var(--s5);top:var(--s5);width:24px;height:24px;border-radius:50%;corner-shape:round;background:var(--p);color:#fff;display:grid;place-items:center;font:700 var(--t-cap)/1 var(--sans);font-variant-numeric:tabular-nums}
-.sp-list h4{margin:0 0 var(--s2);font:600 var(--t-h3)/var(--lh-title) var(--display)}
-.sp-list p{margin:0;color:var(--sub)}
-.sp-box{background:var(--card);border-radius:var(--r-m);padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
-.sp-box h3{margin:0;font:600 var(--t-h3)/var(--lh-title) var(--display)}
-.sp-box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-foot);line-height:var(--lh-body)}
+/* 往期：一期一张小封面 */
+.shelf{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:2px var(--gut) var(--s2);scroll-snap-type:x proximity;scroll-padding:var(--gut)}
+.shelf::-webkit-scrollbar{display:none}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2);min-height:168px;padding:13px;border-radius:var(--r-m);corner-shape:squircle;font:600 .9375rem/1.4 var(--sans)}
+.shelf .tile{flex:none;width:8.25rem;scroll-snap-align:start}
+.tile small{font-size:var(--t-cap);font-weight:400}
+.tile span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.lnk{color:var(--link);font-size:var(--t-foot);line-height:44px;align-self:flex-start}
+
+/* 专题：当天页面里是一张横的小封面，点开是它自己的封面和正文 */
+.sp-card{display:flex;flex-direction:column;gap:var(--s2);width:100%;padding:var(--s6);border-radius:var(--r-l);corner-shape:squircle}
+.sp-card h3{font:600 var(--t-h2)/var(--lh-title) var(--sans)}
+.sp-card .go{font-weight:600;font-size:var(--t-foot);margin-top:var(--s2)}
+.sp-box li + li{margin-top:var(--s2)}
 .sp-box .src{display:flex;flex-direction:column;gap:var(--s2)}
 .sp-box .src a + a::before{content:none}
-@media (max-width:719px){.sp-head h2{font-size:var(--t-h1)}}
-/* 新模型卡：主卡写排名和怎么用上，点开是 Arena 文本榜前几名的天梯。
-   蓝色（有品牌色时用品牌色）只表示这款新模型，其他模型都是灰色，上一代是空心。 */
-:root{--md-bg:#1d1d1f;--md-sub:#a1a1a6;--md-rule:rgba(255,255,255,.18);--md-old:#d2d2d7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--md-bg:#2c2c2e;--md-old:#48484a}}
-:root[data-theme="dark"]{--md-bg:#2c2c2e;--md-old:#48484a}
-.md{display:flex;flex-direction:column;gap:var(--s3);--md-acc:var(--k-model);--md-card:var(--md-bg);--md-ink:#fff;--md-sub2:var(--md-sub);--md-rule2:var(--md-rule);--md-badge:var(--p-model)}
-/* 有品牌色时：主卡用这家的主题色，新一代的柱子和点也用它（深色模式下太暗或太亮的颜色自动换成能看清的） */
-.md.brand{--md-acc:var(--md-acc-l);--md-card:var(--md-card-l)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .md.brand{--md-acc:var(--md-acc-d);--md-card:var(--md-card-d)}}
-:root[data-theme="dark"] .md.brand{--md-acc:var(--md-acc-d);--md-card:var(--md-card-d)}
-/* 阴影统一：白卡都不加阴影，只有深色模型卡留很轻的一层，免得在浅灰底上发闷 */
-.md-card{display:flex;flex-direction:column;gap:var(--s4);width:100%;text-align:left;border:0;cursor:pointer;font:inherit;color:var(--md-ink);
-  background:var(--md-card);border-radius:var(--r-l);padding:var(--s5) var(--s5) var(--s4);box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px -12px rgba(0,0,0,.25)}
-.md-eyebrow{display:flex;align-items:center;gap:var(--s2);font:600 var(--t-cap)/1 var(--sans);color:var(--md-sub2)}
-.md-eyebrow b{padding:var(--s1) var(--s2);border-radius:var(--r-s);background:var(--md-badge);color:var(--md-badge-ink,#fff);font-weight:700}
-.md-name{display:flex;flex-direction:column;gap:var(--s2)}
-.md-name h3{margin:0;font:700 var(--t-h1)/var(--lh-tight) var(--display)}
-.md-sum{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
-.md-sum div{display:flex;flex-direction:column;gap:var(--s1);padding:2px var(--s3);border-left:var(--hair) solid var(--md-rule2);min-width:0}
-.md-sum div:first-child{padding-left:0;border-left:0}
-.md-sum small{font-size:var(--t-cap);color:var(--md-sub2)}
-.md-sum strong{font:600 var(--t-h2)/var(--lh-tight) var(--display);white-space:nowrap}
-.md-sum em{font-style:normal;font-size:var(--t-cap);color:var(--md-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md-go{font:600 var(--t-foot)/1 var(--sans);color:var(--md-sub2);display:flex;align-items:center;gap:6px}
-.md-go::after{content:"";width:7px;height:7px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform var(--dur) var(--ease)}
-.md-card[aria-expanded="true"] .md-go::after{transform:translateY(1px) rotate(-135deg)}
-.md-card:hover .md-go{color:var(--md-ink)}
-.md-card:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-.md-box{background:var(--card);border-radius:var(--r-m);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);min-width:0}
-.md-box h4{margin:0;font:600 var(--t-h3)/var(--lh-tight) var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
-.md-box h4 small{font:400 var(--t-cap)/1 var(--sans);color:var(--sub)}
-.md-foot{font-size:var(--t-cap);line-height:1.5;color:var(--sub);display:flex;flex-direction:column;gap:var(--s1);padding-inline:var(--s1)}
-.md-more{display:flex;flex-direction:column;gap:var(--s3)}
-.md-lad{display:grid;grid-template-columns:18px minmax(0,9em) minmax(0,1fr) 26px;gap:var(--s2) var(--s3);align-items:center;font-size:var(--t-foot)}
-.md-lad .r{color:var(--faint);font-variant-numeric:tabular-nums;text-align:right}
-.md-lad .n{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md-lad .bar{height:10px;border-radius:5px;corner-shape:round;background:var(--bg);overflow:hidden}
-.md-lad .bar i{display:block;height:100%;border-radius:5px;corner-shape:round;background:var(--md-old)}
+
+/* 封面上的按钮，点进专题页或模型页 */
+.pill{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s5);padding-inline:var(--s5);border-radius:22px;background:rgba(255,255,255,.18);font:600 var(--t-foot)/1.3 var(--sans)}
+/* 发布会封面：最重要的三项先列出来 */
+.pts{border-top:var(--hair) solid rgba(255,255,255,.4)}
+.pts li{padding-block:11px;border-bottom:var(--hair) solid rgba(255,255,255,.4);font:600 var(--t-lead)/1.45 var(--sans)}
+.txt > p + .pts{margin-top:var(--s5)}
+/* 新模型的参数：排第几、在哪用、什么套餐，用细竖线隔开 */
+.stats{display:flex;flex-wrap:wrap;gap:var(--s3) 0;margin-top:var(--s5)}
+.stats div + div{margin-left:var(--s5);padding-left:var(--s5);border-left:var(--hair) solid rgba(255,255,255,.5)}
+.stats small,.stats em{display:block;font-style:normal;font-size:var(--t-cap);line-height:1.5;color:var(--sub);text-autospace:no-autospace}
+.stats strong{display:block;font:600 var(--t-h3)/var(--lh-title) var(--sans)}
+#head .stats strong{font-size:var(--t-h2)}
+
+/* 模型页：Arena 文本榜的天梯。品牌色只用在这款新模型的条上，其他模型灰色，上一代空心 */
+.md{--md-acc:var(--k-model);--md-old:var(--line)}
+.md.brand{--md-acc:var(--md-l)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .md.brand{--md-acc:var(--md-d)}}
+:root[data-theme="dark"] .md.brand{--md-acc:var(--md-d)}
+.md > h3{font:600 var(--t-h2)/var(--lh-title) var(--sans)}
+.md > p{color:var(--sub)}
+.md-lad{display:grid;grid-template-columns:1.2rem minmax(0,9.4em) minmax(0,1fr) 2.6rem;gap:var(--s3);align-items:center;margin-top:var(--s5)}
+.md-lad .r{color:var(--sub);font-variant-numeric:tabular-nums;text-align:right}
+.md-lad .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-lad .track i{display:block;height:10px;border-radius:5px;background:var(--md-old)}
 .md-lad .s{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
 .md-lad .me{color:var(--ink);font-weight:600}
-.md-lad .bar.me i{background:var(--md-acc)}
-.md-lad .bar.sib i{background:var(--md-acc);opacity:.4}
-.md-lad .bar.pv i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--md-old)}
+.md-lad .track.me i{background:var(--md-acc)}
+.md-lad .track.sib i{background:var(--md-acc);opacity:.4}
+.md-lad .track.pv i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint)}
 .md-lad .gap{grid-column:1/-1;height:var(--hair);background:var(--line);margin-block:2px}
-@media (max-width:420px){.md-lad{grid-template-columns:14px minmax(0,9.2em) minmax(0,1fr) 22px;gap:var(--s2);font-size:var(--t-cap)}}
-@media (min-width:720px){
-  .sp-card{padding:var(--s8)}
-  .sp-card h3{font-size:34px}
-  .md-card{padding:var(--s6) var(--s6) var(--s5)}
-  .md-name h3{font-size:34px}
-  .md-sum strong{font-size:var(--t-h1)}
+.md-foot{margin-top:var(--s4);font-size:var(--t-cap);line-height:1.6;color:var(--sub)}
+.md .src{margin-top:var(--s1)}
+
+/* 空、出错、加载中 */
+.empty{padding:var(--s16) var(--gut);text-align:center;color:var(--sub)}
+.empty strong{display:block;color:var(--ink);font:600 var(--t-h3)/var(--lh-title) var(--sans)}
+.skel{padding:18vh var(--gut) 0;display:grid;gap:var(--s3)}
+.skel i{display:block;height:38px;border-radius:var(--r-s);background:var(--line);animation:skel 1.2s var(--ease) infinite alternate}
+.skel i:nth-child(2){width:62%}
+.skel i:nth-child(3){height:44vh;margin-top:var(--s8);border-radius:var(--r-l);opacity:.6}
+@keyframes skel{to{opacity:.4}}
+
+/* 搜索：代替当天页面的一层，没输入时按月排出全部往期的小封面。黄色底只表示命中的词 */
+#search{display:flex;flex-direction:column;gap:var(--s4);max-width:860px;margin-inline:auto;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) var(--s16)}
+.q{display:flex;align-items:center;gap:var(--s3)}
+.q label{flex:1;display:flex;align-items:center;background:var(--sheet);border-radius:var(--r-m);corner-shape:squircle;height:48px;padding-inline:var(--s4)}
+.q label:focus-within{outline:2px solid var(--link);outline-offset:-2px}
+.q input{flex:1;border:0;background:none;color:inherit;font:400 var(--t-body)/1.4 var(--sans);padding:0;height:100%;outline:0;appearance:none}
+.q input::placeholder{color:var(--sub);opacity:1}
+.q input::-webkit-search-cancel-button{display:none}
+.q button{color:var(--link);height:44px;padding:0 var(--s1);flex:none}
+.q .clr{color:var(--sub);font-size:var(--t-foot);margin-right:-4px}
+.chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;border-radius:var(--r-s);corner-shape:squircle;background:var(--sheet);min-height:40px;padding-inline:var(--s3);font:600 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.chips button small{font:400 var(--t-cap)/1 var(--sans);opacity:.75}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.res{display:flex;flex-direction:column;gap:var(--s10);padding-top:var(--s4)}
+.res .note{font-size:var(--t-foot);color:var(--sub)}
+.res h3 small{font:400 var(--t-cap)/1 var(--sans);color:var(--sub);margin-left:var(--s2)}
+.res .list{background:var(--sheet);border-radius:var(--r-l);corner-shape:squircle;padding:var(--s2) var(--s4)}
+.res .row + .row{border-top:var(--hair) solid var(--line)}
+.res .row summary{padding-block:var(--s3)}
+.res .x{display:block;font-size:var(--t-foot);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res details[open] .x{display:none}
+.res .more p{white-space:pre-line}
+.res mark{background:var(--hit);color:var(--ink);border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.res .sec{content-visibility:auto;contain-intrinsic-size:auto 700px}
+/* 从搜索结果跳过来：底部一个返回按钮，对应那条闪一下 */
+.toback{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--s4) + env(safe-area-inset-bottom,0px));height:44px;padding-inline:var(--s6);border-radius:22px;background:var(--ink);color:var(--ground);font:600 var(--t-foot)/1 var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+@keyframes spot{from{background-color:var(--hit)}}
+.spot{animation:spot 1.6s var(--ease)}
+
+/* 反应：按下变淡，换日期时内容轻轻浮上来，展开时顺着高度打开。只用这三种，不加装饰性动画 */
+button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
+.tile,.sp-card{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.tile:active,.sp-card:active{opacity:1!important;transform:scale(.97)}
+@media (hover:hover){.row summary:hover .t{color:var(--link)}.nav button:not(:disabled):hover{opacity:.7}}
+@supports (interpolate-size:allow-keywords){
+  .row{interpolate-size:allow-keywords}
+  .row::details-content{height:0;overflow:clip;transition:height .26s var(--ease),content-visibility .26s allow-discrete}
+  .row[open]::details-content{height:auto}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rise #head > *,.rise .body > *{animation:rise .32s var(--ease)}
+
+@media (min-width:900px){
+  :root{--t-lead:1.125rem;--t-h2:1.5625rem;--t-cover:clamp(3.125rem,5.4vw,5rem);--lh-cover:1.14;--gut:max(48px,calc((100vw - 1240px)/2))}
+  #search{--gut:var(--s10)}
+  .cover{padding-top:20px}
+  .page.on .cover{padding-bottom:84px}
+  .kick{font-size:var(--t-lead);margin-top:clamp(48px,11vh,124px)}
+  #head h2{max-width:14em}
+  /* 封面正文两栏：左边发生了什么，右边怎么用或影响 */
+  .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 56px;align-items:start;margin-top:28px}
+  .txt > p,.txt > p + p,.txt > .use,.txt > p + .pts{margin-top:0}
+  .stats{margin-top:28px}.stats div + div{margin-left:var(--s8);padding-left:var(--s8)}
+  .txt > .src{grid-column:1/-1;margin-top:0;font-size:var(--t-foot)}
+  .page.on .body{padding-top:52px;padding-bottom:64px;gap:52px}
+  .musts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px}
+  .musts > * + *{margin-top:0;padding-top:0;border-top:0}
+  .musts > :only-child{max-width:44rem}
+  .low{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px;padding-top:36px}
+  .shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .shelf .tile{width:auto}
+}
+@media (min-width:900px) and (max-width:1199px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,.page.on{transition:none!important;animation:none!important}.row::details-content{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="bar">
-    <h1 class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Signal</h1>
-    <div class="nav">
-      <button type="button" id="prev" aria-label="前一天" disabled>‹</button>
-      <span id="date">　</span>
-      <button type="button" id="next" aria-label="后一天" disabled>›</button>
-      <button type="button" id="find" aria-label="搜索往期">搜索</button>
+<div class="page" id="page">
+  <header class="cover" id="cover">
+    <div class="bar">
+      <h1 class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Signal</h1>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="前一天" disabled>‹</button>
+        <span id="date">　</span>
+        <button type="button" id="next" aria-label="后一天" disabled>›</button>
+        <button type="button" id="find" aria-label="搜索往期">搜索</button>
+      </div>
     </div>
-  </div>
-  <section id="search" aria-label="搜索往期" hidden></section>
-  <main id="main">
-    <div class="skel" aria-label="正在加载"><i class="h"></i><i class="c"></i><i class="c2"></i></div>
+    <div id="head"></div>
+  </header>
+  <main id="main" class="body">
+    <div class="skel" aria-label="正在加载"><i></i><i></i><i></i></div>
   </main>
 </div>
+<section id="search" aria-label="搜索往期" hidden></section>
 
 <script>
 const CATS={model:["模型","模型发布","--k-model"],policy:["政策","政策治理","--k-policy"],product:["产品","产品动态","--k-product"],biz:["商业","融资商业","--k-biz"],china:["中国","中国 AI","--k-china"],research:["研究","研究突破","--k-research"]};
@@ -331,7 +317,9 @@ let backTo=null; // 从搜索结果跳进某一天时，页面顶上显示「返
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-const kv=c=>{const k=(CATS[c]||CATS.model)[2];return `--k:var(${k});--p:var(${k.replace("--k-","--p-")})`};
+const kv=c=>{const k=(CATS[c]||CATS.model)[2];return `--k:var(${k});--p:var(${k.replace("--k-","--p-")});--g:var(${k.replace("--k-","--g-")})`};
+const catName=c=>(CATS[c]||CATS.model)[0];
+const $=id=>document.getElementById(id);
 function dateCN(d){
   const [,month,day]=d.split("-").map(Number);
   const weekday=weekdayFormatter.format(new Date(d+"T00:00:00+09:00"));
@@ -342,16 +330,45 @@ function hhmm(iso){const t=Date.parse(iso);if(isNaN(t))return"";const d=new Date
 function src(list){const ok=(list||[]).filter(s=>/^https?:\/\//.test(s.url||""));return ok.length?h("div",{class:"src"},ok.map(s=>h("a",{href:s.url,target:"_blank",rel:"noopener"},s.name||"来源"))):null}
 function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])||((b.score||0)-(a.score||0)))}
 
-function card(it,lead){
-  return h("article",{class:"card"+(lead?" lead":""),style:kv(it.cat)},
-    h("div",{class:"panel","aria-hidden":"true"},h("span",{},(CATS[it.cat]||CATS.model)[0])),
-    h("div",{class:"body"},h("h4",{},it.title),h("p",{},it.body),it.use?h("p",{class:"imp"},h("b",{},"怎么用"),it.use):it.impact?h("p",{class:"imp"},h("b",{},"影响"),it.impact):null,src(it.sources)));
+// 一条新闻的正文、怎么用（或影响）和来源
+const extra=(it,wrap=x=>x)=>it.use?h("p",{class:"use"},h("b",{},"怎么用"),wrap(it.use)):it.impact?h("p",{class:"imp"},h("b",{},"影响"),wrap(it.impact)):null;
+function story(it){
+  return h("article",{class:"story must",style:kv(it.cat)},
+    h("span",{class:"cat"},catName(it.cat)),h("h3",{},it.title),h("p",{},it.body),extra(it),src(it.sources));
 }
 function row(it){
-  return h("details",{style:kv(it.cat)},
-    h("summary",{},h("span",{class:"dot","aria-label":(CATS[it.cat]||CATS.model)[1]}),h("span",{class:"t"},it.title)),
+  return h("details",{class:"row",style:kv(it.cat)},
+    h("summary",{},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},it.title)),
     h("div",{class:"more"},h("p",{},it.body),src(it.sources)));
 }
+// 封面：当天的头条，或者一场专题。没有内容可放时（出错、空）收成一条普通顶栏
+function setCover(c){
+  const page=$("page");
+  page.classList.toggle("on",!!c);$("cover").classList.toggle("cov",!!c);
+  page.setAttribute("style",c?kv(c.cat):"");
+  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:c.title.length>22?"long":""},c.title),c.stats,h("div",{class:"txt"},c.txt),c.more].filter(Boolean):[]));
+  if(!S.on)barColor(!!c&&c.cat); // 搜索开着时状态栏保持搜索页的颜色
+  // 换了一期才浮现一次；回到页面后台刷新同一期时不闪
+  const now=[selDate,selSpecial,selModel].join();
+  if(now!==shown){page.classList.remove("rise");void page.offsetWidth;page.classList.add("rise");shown=now}
+}
+// 浏览器状态栏跟着封面上沿的颜色走。颜色由 color-mix 算出，用画布换成普通色值
+let baseBar=null,shown="";
+function barColor(cat){
+  const metas=[...document.querySelectorAll('meta[name="theme-color"]')];
+  baseBar=baseBar||metas.map(m=>m.content);
+  let c="";
+  if(cat)try{
+    const css=getComputedStyle(document.documentElement),x=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
+    x.fillStyle="#010203";x.fillStyle=`color-mix(in oklab,${css.getPropertyValue("--p-"+cat)||css.getPropertyValue("--p-model")},black ${css.getPropertyValue("--d-top")})`;
+    x.fillRect(0,0,1,1);
+    const d=x.getImageData(0,0,1,1).data;
+    if(x.fillStyle!=="#010203")c=`rgb(${d[0]},${d[1]},${d[2]})`;
+  }catch(e){}
+  metas.forEach((m,i)=>{m.content=c||baseBar[i]});
+}
+// 往期的小封面，颜色取那一期头条的分类
+const tile=(d,onclick)=>h("button",{type:"button",class:"tile cov",style:kv((dateInfo[d]||{}).cat),onclick},h("small",{},md(d)),h("span",{},((dateInfo[d]||{}).specials||[])[0]?.title||(dateInfo[d]||{}).headline||""));
 // 功能更新：按产品分三组（Claude、ChatGPT、Gemini），组的先后按各组最新一条的日期；子产品（Claude Code、Codex、Gemini Notebook）在句子前带灰色小字
 function updatesBlock(day,issueDate){
   const ups=day.flatMap(x=>Array.isArray(x.updates)?x.updates:[]);
@@ -374,7 +391,7 @@ function updatesBlock(day,issueDate){
     return s?h("a",{class:cls,href:s.url,target:"_blank",rel:"noopener"},kids):h("div",{class:cls},kids);
   };
   return h("section",{class:"sec"},h("h3",{},"功能更新"),
-    h("div",{class:"up"},ordered.map(([f,g])=>h("div",{class:"up-g"},h("span",{class:"up-p"},f),g.map((u,i)=>row(u,g[i-1],f))))));
+    h("div",{},ordered.map(([f,g])=>h("div",{class:"up-g"},h("span",{class:"up-p"},f),g.map((u,i)=>row(u,g[i-1],f))))));
 }
 function scanNote(day){
   const scans=day.map(x=>x.scan).filter(Boolean);
@@ -382,7 +399,7 @@ function scanNote(day){
   const checked=new Set(scans.flatMap(s=>s.checked||[])).size;
   const cand=scans.reduce((n,s)=>n+(s.candidates||0),0);
   const kept=day.reduce((n,x)=>n+(x.items||[]).length,0);
-  return h("div",{class:"scan"},`本日检查 ${checked} 个来源 · 看了 ${cand} 条候选 · 收录 ${kept} 条`);
+  return h("p",{class:"scan"},`${hhmm(day[0].createdAt)} 更新，检查 ${checked} 个来源，看了 ${cand} 条候选，收录 ${kept} 条`);
 }
 // 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），就算落后。返回落后几天
 function staleDays(last){
@@ -391,7 +408,7 @@ function staleDays(last){
   return Math.max(0,Math.round((due-Date.parse(last+"T00:00:00Z"))/864e5));
 }
 
-function go(d,sp){backTo=null;selDate=d;selSpecial=sp||null;selModel=null;history.replaceState(null,"","?d="+d+(sp?"&s="+sp:""));show();window.scrollTo({top:0})}
+function go(d,sp,m){backTo=null;selDate=d;selSpecial=sp||null;selModel=m||null;hist("replaceState",null,"?d="+d+(sp?"&s="+sp:m?"&m="+m:""));show();window.scrollTo({top:0})}
 
 async function fetchDay(date,fresh){
   if(!fresh&&dayCache[date])return dayCache[date];
@@ -402,60 +419,60 @@ async function fetchDay(date,fresh){
 }
 async function show(fresh){
   const main=document.getElementById("main");
-  if(!dates.length){main.replaceChildren(h("div",{class:"empty"},h("strong",{},"还没有内容"),"每天东京时间 8 点前更新。"));return}
+  document.querySelector(".toback")?.remove();
+  if(!dates.length){setCover(null);main.replaceChildren(h("div",{class:"empty"},h("strong",{},"还没有内容"),"每天东京时间 8 点前更新。"));return}
   if(!selDate||!dates.includes(selDate))selDate=dates[dates.length-1];
   const di=dates.indexOf(selDate);
   document.getElementById("prev").disabled=di<=0;
   document.getElementById("next").disabled=di>=dates.length-1;
-  document.getElementById("date").textContent=dateCN(selDate);
+  const late=di===dates.length-1?staleDays(selDate):0;
+  document.getElementById("date").replaceChildren(late?md(selDate):dateCN(selDate),late?h("span",{class:"stale"},`${late} 天未更新`):"");
   const want=selDate;
   try{
     const day=await fetchDay(want,fresh);
     if(want===selDate){
       const sp=selSpecial&&day.specials.find(x=>x.slug===selSpecial);
-      if(sp)renderSpecial(sp);else render(day);
-      if(backTo)main.prepend(h("button",{type:"button",class:"sp-back back",onclick:backToSearch},"‹ 返回搜索结果"));
+      const m=!sp&&selModel&&day.models.find(x=>x.slug===selModel);
+      if(sp)renderSpecial(sp);else if(m)renderModel(m,day);else render(day);
+      if(backTo)main.append(h("button",{type:"button",class:"toback",onclick:backToSearch},"返回搜索结果"));
     }
     const near=[dates[di-1],dates[di+1]].filter(Boolean); // 顺手预取前后一天，翻页更快
     near.forEach(d=>fetchDay(d).catch(()=>{}));
   }catch(e){
-    if(want===selDate)main.replaceChildren(h("div",{class:"empty"},h("strong",{},"这一天没加载出来"),"检查网络后刷新页面。"));
+    if(want===selDate&&!(fresh&&dayCache[want]&&$("page").classList.contains("on"))){setCover(null);main.replaceChildren(h("div",{class:"empty"},h("strong",{},"这一天没加载出来"),h("p",{},"可能是网络断了。"),h("button",{type:"button",class:"lnk",onclick:()=>show(true)},"再试一次")))}
   }
 }
 function specialCard(sp){
-  return h("button",{type:"button",class:"sp-card",style:kv(sp.cat),onclick:()=>go(sp.date,sp.slug)},
-    h("span",{class:"sp-eyebrow"},h("b",{},"专题"),sp.org+(sp.eventTime?" · "+sp.eventTime:"")),
-    h("h3",{},sp.title),
-    h("p",{},sp.summary),
-    h("span",{class:"sp-go"},`${sp.highlights.length} 项发布 · 查看完整总结`));
+  return h("button",{type:"button",class:"sp-card cov",style:kv(sp.cat),onclick:()=>go(sp.date,sp.slug)},
+    h("small",{},`发布会 · ${sp.org}`),h("h3",{},sp.title),h("p",{},sp.summary),
+    h("span",{class:"go"},`看完整总结，共 ${sp.highlights.length} 项`));
 }
-// 新模型卡：排第几、怎么用上。名次由 scripts/add_issue.py 算好，这里只负责画
-// 品牌色：主卡底色用它；文字在这个底色上看不清就换成深色；在深色模式里太暗的颜色换成浅色，保证柱子看得见
+// 新模型：排第几、怎么用上。名次由 scripts/add_issue.py 算好，这里只负责画
+// 品牌色只给天梯里这款模型的条。太浅的颜色在白纸上、太深的颜色在深色模式里看不清，换成黑或白
 function lum(hex){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function brandVars(hex){
   if(!/^#[0-9a-fA-F]{6}$/.test(hex||""))return "";
-  const L=lum(hex),white=1.05/(L+.05)>=3;
-  const ink=white?"#fff":"#1d1d1f",sub=white?"rgba(255,255,255,.8)":"rgba(0,0,0,.62)",rule=white?"rgba(255,255,255,.3)":"rgba(0,0,0,.15)";
-  return [`--md-card-l:${hex}`,`--md-card-d:${L<.03?"#2c2c2e":hex}`,`--md-acc-l:${L>.7?"#1d1d1f":hex}`,`--md-acc-d:${L<.06?"#f5f5f7":hex}`,
-    `--md-ink:${ink}`,`--md-sub2:${sub}`,`--md-rule2:${rule}`,`--md-badge:${white?"rgba(255,255,255,.24)":"rgba(0,0,0,.08)"}`,`--md-badge-ink:${ink}`].join(";");
+  const L=lum(hex);
+  return `--md-l:${L>.7?"#17181a":hex};--md-d:${L<.06?"#f3f3f5":hex}`;
 }
-function modelBlock(md,open){
-  const id="md-"+md.slug, b=md.board;
-  const sum=[{k:"排名",v:md.rankText},...(md.use||[]).map(u=>({k:u.where,v:u.value,e:u.note}))];
-  const more=h("div",{class:"md-more",id},ladderBox(md),
-    h("div",{class:"md-foot"},src(md.sources)));
-  more.hidden=!open;
-  const go=h("span",{class:"md-go"},open?"收起":"查看排名");
-  const card=h("button",{type:"button",class:"md-card","aria-expanded":String(open),"aria-controls":id,onclick:()=>{
-      const now=more.hidden;
-      more.hidden=!now;card.setAttribute("aria-expanded",String(now));go.textContent=now?"收起":"查看排名";
-      selModel=now?md.slug:null;
-      history.replaceState(null,"","?d="+selDate+(now?"&m="+md.slug:""));}},
-    h("span",{class:"md-eyebrow"},h("b",{},"新模型"),`${md.org} · ${md.date.slice(5).split("-").map(Number).join("月")}日发布`),
-    h("span",{class:"md-name"},h("h3",{},md.name)),
-    h("span",{class:"md-sum",style:"--n:"+sum.length},sum.map(s=>h("div",{},h("small",{},s.k),h("strong",{},s.v),s.e?h("em",{},s.e):null))),
-    go);
-  return h("section",{class:"md"+(md.color?" brand":""),style:brandVars(md.color),"aria-label":md.name+" 排名"},card,more);
+const stats=m=>h("div",{class:"stats"},[{k:"Arena 排名",v:m.rankText},...(m.use||[]).map(u=>({k:u.where,v:u.value,e:u.note}))]
+  .map(x=>h("div",{},h("small",{},x.k),h("strong",{},x.v),x.e?h("em",{},x.e):null)));
+const pill=(t,onclick)=>h("button",{type:"button",class:"pill",onclick},t);
+const about=(it,m)=>!!it&&norm(it.title).s.includes(norm(m.name).s); // 这条新闻说的就是这款模型
+// 头条说的是别的事时，新模型在白纸最上面放一张小封面
+function modelCard(m){
+  return h("button",{type:"button",class:"sp-card cov",style:kv("model"),onclick:()=>go(m.date,null,m.slug)},
+    h("small",{},`新模型 · ${m.org}`),h("h3",{},m.name),stats(m),h("span",{class:"go"},"看完整排名"));
+}
+// 模型页：封面是名字和参数，下面是排名和当天对它的报道
+function renderModel(m,day,only){
+  const news=sorted(day.issues.flatMap(x=>x.items||[])).filter(it=>about(it,m)).slice(0,2);
+  setCover({cat:"model",kick:["新模型",m.org,only?"":md(m.date)].filter(Boolean).join(" · "),title:m.name,stats:stats(m),
+    back:only?null:h("button",{type:"button",class:"back",onclick:()=>go(m.date)},`‹ 返回 ${dateCN(m.date)}`)});
+  $("main").replaceChildren(...[
+    h("div",{class:"musts"},h("section",{class:"md"+(m.color?" brand":""),style:kv("model")+";"+brandVars(m.color)},
+      h("h3",{},"真人盲测排名"),h("p",{},"同一个问题，两个不署名的回答，大家选更好的那个，票数累积成分数。"),ladderBox(m),src(m.sources)),news.map(story)),
+    only?shelf():null].filter(Boolean));
 }
 function ladderBox(md){
   const b=md.board, pv=b.prev, sc=b.rows.map(x=>x.score).concat(pv?[pv.score]:[]);
@@ -463,65 +480,55 @@ function ladderBox(md){
   const cells=[];
   b.rows.forEach(x=>{const me=x.name===md.self, sib=x.name===md.sibling;
     cells.push(h("span",{class:"r"},x.rank),h("span",{class:"n"+(me?" me":"")},x.name),
-      h("div",{class:"bar"+(me?" me":sib?" sib":""),"aria-hidden":"true"},h("i",{style:`width:${w(x.score)}%`})),
+      h("div",{class:"track"+(me?" me":sib?" sib":""),"aria-hidden":"true"},h("i",{style:`width:${w(x.score)}%`})),
       h("span",{class:"s"+(me?" me":"")},x.score))});
   if(pv)cells.push(h("span",{class:"gap"}),h("span",{class:"r"},""),h("span",{class:"n"},pv.name),
-    h("div",{class:"bar pv","aria-hidden":"true"},h("i",{style:`width:${w(pv.score)}%`})),h("span",{class:"s"},pv.score));
+    h("div",{class:"track pv","aria-hidden":"true"},h("i",{style:`width:${w(pv.score)}%`})),h("span",{class:"s"},pv.score));
   const m=b.asof.slice(5).split("-").map(Number);
-  return h("section",{class:"md-box"},
-    h("h4",{},"排名",h("small",{},`Arena 文本榜 · 前 ${b.rows.length}`)),
-    h("div",{class:"md-lad"},cells),
-    h("div",{class:"md-foot",style:"padding:0"},`${b.source} · ${m[0]}月${m[1]}日取数 · 同一模型取最高档`+(pv?" · 空心是上一代":"")));
+  return h("div",{},h("div",{class:"md-lad"},cells),
+    h("p",{class:"md-foot"},`${b.source}，${m[0]}月${m[1]}日取数，同一模型取最高档`+(md.sibling?"，浅色是同时发布的另一款":"")+(pv?"，空心是上一代":"")));
 }
 function renderSpecial(sp){
-  const main=document.getElementById("main");
   const ok=(sp.sources||[]).filter(x=>/^https?:\/\//.test(x.url||""));
-  main.replaceChildren(h("div",{class:"cols",style:kv(sp.cat)},
-    h("div",{class:"mainc"},
-      h("button",{type:"button",class:"sp-back",onclick:()=>go(sp.date)},`‹ 返回 ${dateCN(sp.date)}`),
-      h("div",{class:"sp-head"},
-        h("span",{class:"sp-eyebrow"},h("b",{},"专题"),sp.org+(sp.eventTime?" · "+sp.eventTime:"")),
-        h("h2",{},sp.title),
-        h("p",{class:"lede"},sp.summary),
-        h("span",{class:"meta"},`${hhmm(sp.createdAt)} 整理 · 共 ${sp.highlights.length} 项`)),
-      h("section",{class:"sec"},h("h3",{},"发布了什么"),
-        h("ol",{class:"sp-list"},sp.highlights.map(x=>h("li",{},h("h4",{},x.title),h("p",{},x.body)))))),
-    h("aside",{class:"side"},
-      (sp.forYou||[]).length?h("section",{class:"sp-box"},h("h3",{},"和你有关"),h("ul",{},sp.forYou.map(t=>h("li",{},t)))):null,
-      (sp.availability||[]).length?h("section",{class:"sp-box"},h("h3",{},"上线与价格"),h("ul",{},sp.availability.map(t=>h("li",{},t)))):null,
-      ok.length?h("section",{class:"sp-box"},h("h3",{},"来源"),h("div",{class:"src"},ok.map(x=>h("a",{href:x.url,target:"_blank",rel:"noopener"},x.name||"来源")))):null)
-  ));
+  const box=(t,list)=>(list||[]).length?h("section",{class:"sec sp-box"},h("h3",{},t),h("ul",{},list.map(x=>h("li",{},x)))):null;
+  setCover({cat:sp.cat,title:sp.title,txt:h("p",{},sp.summary),kick:["发布会",sp.org,sp.eventTime].filter(Boolean).join(" · "),
+    back:h("button",{type:"button",class:"back",onclick:()=>go(sp.date)},`‹ 返回 ${dateCN(sp.date)}`)});
+  $("main").replaceChildren(
+    h("div",{class:"musts",style:kv(sp.cat)},sp.highlights.map(x=>h("article",{class:"story"},h("h3",{},x.title),h("p",{},x.body)))),
+    h("div",{class:"low",style:kv(sp.cat)},box("和你有关",sp.forYou),box("上线与价格",sp.availability),
+      ok.length?h("section",{class:"sec sp-box"},h("h3",{},"来源"),src(ok)):null),
+    h("p",{class:"scan"},`${hhmm(sp.createdAt)} 整理，共 ${sp.highlights.length} 项`));
+}
+function shelf(){
+  const archive=[...dates].reverse().filter(d=>d!==selDate).slice(0,8);
+  return archive.length?h("nav",{class:"sec","aria-label":"往期"},h("h3",{},"往期"),h("div",{class:"shelf"},archive.map(d=>tile(d,()=>go(d)))),
+    dates.length>archive.length+1?h("button",{type:"button",class:"lnk",onclick:()=>openSearch()},`全部 ${dates.length} 期`):null):null;
 }
 function render(dayObj){
-  const main=document.getElementById("main");
-  const day=dayObj.issues, specials=dayObj.specials||[], models=dayObj.models||[];
-  const md0=models[0];
-  const issue=day[0]||
-    (specials[0]?{headline:specials[0].title,createdAt:specials[0].createdAt}:md0?{headline:md0.name+" 发布",createdAt:md0.createdAt}:{headline:""});
+  const day=dayObj.issues, specials=dayObj.specials||[], models=dayObj.models||[], sp0=specials[0], md0=models[0];
   const items=sorted(day.flatMap(x=>x.items||[]));
-  const lead=items.find(it=>it.tier==="lead");
-  const top=[...(lead?[lead]:[]),...items.filter(it=>it.tier==="must")];
-  const rest=items.filter(it=>it.tier==="brief");
+  // 没有头条的日子，最重要的那条上封面
+  const lead=items[0], must=items.filter(it=>it!==lead&&it.tier!=="brief"), rest=items.filter(it=>it!==lead&&it.tier==="brief");
+  // 封面：有发布会专题的日子放发布会，头条退到白纸第一条；平时放头条，头条就是新模型时把它的参数一起放上来
+  const cat=(lead||{}).cat,mine=sp0?null:models.find(m=>about(lead,m));
+  if(!day.length&&!sp0&&md0){renderModel(md0,dayObj,true);return}
+  if(sp0)setCover({cat:sp0.cat,kick:"发布会 · "+sp0.org,title:sp0.title,txt:[h("p",{},sp0.summary),h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
+    more:pill(`看完整总结，共 ${sp0.highlights.length} 项`,()=>go(sp0.date,sp0.slug))});
+  else if(day.length)setCover({cat,kick:mine?"新模型 · "+mine.org:catName(cat),title:day[0].headline||(lead||{}).title||"",
+    stats:mine&&stats(mine),txt:lead?[h("p",{},lead.body),extra(lead),src(lead.sources)]:null,more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
+  else setCover(null);
   const watch=[...new Set(day.flatMap(x=>Array.isArray(x.watch)?x.watch:[]))];
-  const archive=[...dates].reverse().slice(0,7);
-  main.replaceChildren(h("div",{class:"cols"},
-    h("div",{class:"mainc"},
-      h("div",{class:"head"},
-        h("h2",{},issue.headline||""),
-        h("div",{class:"sub"},h("span",{class:"meta"},`${hhmm(issue.createdAt)} 更新`,
-          selDate===dates[dates.length-1]&&staleDays(selDate)?h("span",{class:"stale"},`${staleDays(selDate)} 天未更新`):null))),
-      models.map(md=>modelBlock(md,selModel===md.slug||(!day.length&&!specials.length))),
-      specials.map(specialCard),
-      top.length?h("section",{class:"sec"},h("h3",{},"今日必看"),h("div",{class:"grid"},top.map((it,i)=>card(it,it===lead)))):null,
-      updatesBlock(day,selDate),
-      scanNote(day)),
-    h("aside",{class:"side"},
-      rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),h("div",{class:"list"},rest.map(row))):null,
-      watch.length?h("section",{class:"watch"},h("h3",{},"接下来"),h("ul",{},watch.map(w=>h("li",{},w)))):null,
-      archive.length>1?h("nav",{class:"arch","aria-label":"往期"},h("h3",{},"往期"),archive.map(d=>h("button",{type:"button",...(d===selDate?{"aria-current":"date"}:{}),onclick:()=>go(d)},
-        h("span",{class:"d"},dateCN(d)),h("span",{class:"h"},(dateInfo[d]||{}).headline||""))),
-        dates.length>archive.length?h("button",{type:"button",class:"lnk",onclick:()=>openSearch()},`全部 ${dates.length} 期`):null):null)
-  ));
+  const low=[
+    rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),rest.map(row)):null,
+    updatesBlock(day,selDate),
+    watch.length?h("section",{class:"sec watch"},h("h3",{},"接下来"),h("ul",{},watch.map(w=>h("li",{},w)))):null].filter(Boolean);
+  const top=(sp0&&lead?[lead,...must]:must).map(story);
+  $("main").replaceChildren(...[
+    ...specials.slice(1).map(specialCard),...models.filter(m=>m!==mine).map(modelCard),
+    top.length?h("div",{class:"musts"},top):null,
+    low.length?h("div",{class:"low"},low):null,
+    shelf(),
+    scanNote(day)].filter(Boolean));
 }
 
 document.getElementById("prev").onclick=()=>{const i=dates.indexOf(selDate);if(i>0)go(dates[i-1])};
@@ -541,7 +548,7 @@ function applyCats(cats){
   const v=(i,p="k")=>Object.entries(cats).map(([k,c])=>`--${p}-${k}:${c[i]}`).join(";");
   let el=document.getElementById("cat-colors");
   if(!el){el=document.createElement("style");el.id="cat-colors";document.head.appendChild(el)}
-  el.textContent=`:root{${v(0)};${v(0,"p")}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${v(1)}}}:root[data-theme="dark"]{${v(1)}}`;
+  el.textContent=`:root{${v(0)};${v(0,"p")};${v(1,"g")}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${v(1)}}}:root[data-theme="dark"]{${v(1)}}`;
   for(const [k,c] of Object.entries(cats))if(CATS[k])CATS[k][0]=c[2];
 }
 /* ---------- 搜索 ----------
@@ -624,15 +631,15 @@ function monthName(m){const [y,x]=m.split("-").map(Number);return y===+dates[dat
 function byMonth(list,get){const g=new Map();for(const x of list){const m=get(x).slice(0,7);if(!g.has(m))g.set(m,[]);g.get(m).push(x)}return [...g]}
 
 function resultRow(e,terms){
-  const cat=FILTERS.find(f=>f[0]===e.c),tag=e.k==="special"?"专题":e.k==="model"?"新模型卡":e.p;
-  const open={special:"看完整专题",model:"看模型卡"}[e.k]||`看 ${md(e.d)}这一期`;
-  return h("details",{style:e.c==="up"?"--k:var(--faint)":kv(e.c)},
-    h("summary",{},h("span",{class:"dot",role:"img","aria-label":cat?cat[1]:""}),
-      h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms)),
-      h("span",{class:"up-d"},md(e.d)),snippet(e,terms)),
+  const cat=FILTERS.find(f=>f[0]===e.c),tag=e.k==="special"?"发布会":e.k==="model"?"新模型":e.p;
+  const open={special:"看完整总结",model:"看完整排名"}[e.k]||`看 ${md(e.d)}这一期`;
+  return h("details",{class:"row",style:e.c==="up"?"--k:var(--sub);--p:var(--sub)":kv(e.c)},
+    h("summary",{},
+      h("span",{class:"cat"},e.c==="up"?"更新":cat?cat[1]:""),
+      h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms),snippet(e,terms)),
+      h("span",{class:"up-d"},md(e.d))),
     h("div",{class:"more"},e.b?h("p",{},marks(e.b,terms)):null,
-      e.u?h("p",{class:"imp"},h("b",{},"怎么用"),marks(e.u,terms)):null,
-      e.i?h("p",{class:"imp"},h("b",{},"影响"),marks(e.i,terms)):null,
+      extra({use:e.u,impact:e.i},t=>marks(t,terms)),
       src((e.s||[]).map(([name,url])=>({name,url}))),
       h("button",{type:"button",class:"lnk",onclick:()=>jump(e)},open)));
 }
@@ -661,7 +668,7 @@ function drawResults(){
   const list=S.cat?found.filter(e=>e.c===S.cat):found;
   if(!terms.length&&!S.cat){ // 还没输入：按月列出全部往期
     res.replaceChildren(...byMonth([...dates].reverse(),d=>d).map(([m,ds])=>h("section",{class:"sec"},h("h3",{},monthName(m),h("small",{},`${ds.length} 期`)),
-      h("div",{class:"arch"},ds.map(d=>h("button",{type:"button",onclick:()=>jump({d,k:"day"})},h("span",{class:"d"},dateCN(d)),h("span",{class:"h"},(dateInfo[d]||{}).headline||"")))))));
+      h("div",{class:"wall"},ds.map(d=>tile(d,()=>jump({d,k:"day"})))))));
     return;
   }
   const shown=list.slice(0,S.limit),total=new Map(byMonth(list,e=>e.d).map(([m,x])=>[m,x.length]));
@@ -699,12 +706,13 @@ function buildSearch(){
   S.el={input,clr,chips,res};
   document.getElementById("search").replaceChildren(h("div",{class:"q"},h("label",{},input,clr),h("button",{type:"button",onclick:closeSearch},"取消")),chips,res);
 }
+const dayCat=()=>(/--p:var\(--p-(\w+)\)/.exec($("page").getAttribute("style")||"")||[])[1];
 function toggle(on){
   S.on=on;
-  if(on)document.querySelector(".back")?.remove(); // 回到搜索后再取消，那天的页面上不该还留着「返回搜索结果」
+  if(on)document.querySelector(".toback")?.remove(); // 回到搜索后再取消，那天的页面上不该还留着「返回搜索结果」
   document.getElementById("search").hidden=!on;
-  document.getElementById("main").hidden=on;
-  document.querySelector(".bar").classList.toggle("off",on); // 只隐藏不收起，标题栏高度不跳
+  document.getElementById("page").hidden=on;
+  if(on)barColor(null);else if($("page").classList.contains("on")&&dayCat())barColor(dayCat());
 }
 // keep：回到刚才的结果，不清空；direct：网址里直接带着搜索词打开，不多加一条历史记录
 function openSearch(q="",cat="",keep,direct){
@@ -735,9 +743,9 @@ async function jump(e){
   toggle(false);window.scrollTo({top:0});
   await show();
   if(e.k!=="item"&&e.k!=="up"||S.on||selDate!==e.d)return;
-  const el=[...document.querySelectorAll("#main .card h4,#main .list .t,#main .up-t")].find(x=>x.textContent.endsWith(e.t));
-  if(!el)return;
-  const box=el.closest(".card,details,.up-row");
+  const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>x.textContent.endsWith(e.t));
+  if(!el)return; // 头条就在封面上，停在页面顶部即可
+  const box=el.closest(".must,details,.up-row");
   if(box.tagName==="DETAILS")box.open=true;
   box.scrollIntoView({block:"center"});box.classList.add("spot");
 }
@@ -750,7 +758,7 @@ window.addEventListener("popstate",()=>{ // 浏览器后退、iPhone 侧滑返�
     backTo=null;openSearch("","",true);
     return;
   }
-  const d=p.get("d")||dates[dates.length-1],changed=d!==selDate||p.get("s")!==selSpecial||backTo;
+  const d=p.get("d")||dates[dates.length-1],changed=d!==selDate||p.get("s")!==selSpecial||p.get("m")!==selModel||backTo;
   backTo=history.state&&history.state.hit?true:null;
   selDate=d;selSpecial=p.get("s");selModel=p.get("m");
   if(S.on)toggle(false);

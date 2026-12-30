@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:57:06+09:00",
+ "generatedAt": "2026-12-31T00:44:03+09:00",
  "cats": {
   "model": [
    "#0071e3",
@@ -36,6 +36,7 @@
   {
    "date": "2026-12-03",
    "headline": "ChatGPT Plus 开放 Dots",
+   "cat": "product",
    "updatedAt": "2026-12-03T02:53:08+09:00",
    "count": 10,
    "specials": [],
@@ -44,6 +45,7 @@
   {
    "date": "2026-12-04",
    "headline": "美 NSA 与九巨头急催升级加密",
+   "cat": "policy",
    "updatedAt": "2026-12-04T13:55:58+09:00",
    "count": 10,
    "specials": [],
@@ -52,6 +54,7 @@
   {
    "date": "2026-12-05",
    "headline": "英伟达推迟季报曝内控缺陷",
+   "cat": "biz",
    "updatedAt": "2026-12-05T12:51:28+09:00",
    "count": 10,
    "specials": [],
@@ -60,6 +63,7 @@
   {
    "date": "2026-12-06",
    "headline": "美两大AI实验室证实发现加密缺陷",
+   "cat": "policy",
    "updatedAt": "2026-12-06T12:30:45+09:00",
    "count": 9,
    "specials": [],
@@ -68,6 +72,7 @@
   {
    "date": "2026-12-07",
    "headline": "美NSA拟严管AI密码学研究",
+   "cat": "policy",
    "updatedAt": "2026-12-07T12:49:45+09:00",
    "count": 8,
    "specials": [],
@@ -76,6 +81,7 @@
   {
    "date": "2026-12-08",
    "headline": "SpaceX与特斯拉叫停合并谈判",
+   "cat": "biz",
    "updatedAt": "2026-12-08T16:53:11+09:00",
    "count": 10,
    "specials": [],
@@ -84,6 +90,7 @@
   {
    "date": "2026-12-09",
    "headline": "Anthropic禁Claude破译加密",
+   "cat": "policy",
    "updatedAt": "2026-12-09T16:11:22+09:00",
    "count": 9,
    "specials": [],
@@ -92,6 +99,7 @@
   {
    "date": "2026-12-10",
    "headline": "谷歌企业智能体全球上线",
+   "cat": "product",
    "updatedAt": "2026-12-10T08:05:00+09:00",
    "count": 9,
    "specials": [],
@@ -100,6 +108,7 @@
   {
    "date": "2026-12-11",
    "headline": "Claude Duet正式上线",
+   "cat": "product",
    "updatedAt": "2026-12-11T07:56:34+09:00",
    "count": 10,
    "specials": [],
@@ -108,6 +117,7 @@
   {
    "date": "2026-12-12",
    "headline": "OpenAI推GPT-6.3 Astra",
+   "cat": "model",
    "updatedAt": "2026-12-20T07:56:27+09:00",
    "count": 6,
    "specials": [],
@@ -121,6 +131,7 @@
   {
    "date": "2026-12-13",
    "headline": "OpenAI 11月营收多项未达标",
+   "cat": "biz",
    "updatedAt": "2026-12-13T07:55:48+09:00",
    "count": 6,
    "specials": [],
@@ -129,6 +140,7 @@
   {
    "date": "2026-12-14",
    "headline": "OpenAI公布扩展黎曼假设证明",
+   "cat": "research",
    "updatedAt": "2026-12-14T07:56:23+09:00",
    "count": 8,
    "specials": [],
@@ -137,6 +149,7 @@
   {
    "date": "2026-12-15",
    "headline": "OpenAI推出Skydive操控Mac",
+   "cat": "product",
    "updatedAt": "2026-12-15T07:57:10+09:00",
    "count": 8,
    "specials": [],
@@ -145,6 +158,7 @@
   {
    "date": "2026-12-16",
    "headline": "国行Apple智能上线，接入千问",
+   "cat": "product",
    "updatedAt": "2026-12-16T07:56:19+09:00",
    "count": 10,
    "specials": [],
@@ -153,6 +167,7 @@
   {
    "date": "2026-12-17",
    "headline": "美多州起诉前沿AI公司",
+   "cat": "policy",
    "updatedAt": "2026-12-17T07:57:27+09:00",
    "count": 10,
    "specials": [],
@@ -161,6 +176,7 @@
   {
    "date": "2026-12-18",
    "headline": "美拟强制芯片入华即锁死",
+   "cat": "policy",
    "updatedAt": "2026-12-18T07:57:00+09:00",
    "count": 9,
    "specials": [],
@@ -169,6 +185,7 @@
   {
    "date": "2026-12-19",
    "headline": "ChatGPT语音能看能说同时进行",
+   "cat": "model",
    "updatedAt": "2026-12-19T07:56:35+09:00",
    "count": 8,
    "specials": [],
@@ -177,6 +194,7 @@
   {
    "date": "2026-12-20",
    "headline": "Claude下代Opus将拦截预训练研究",
+   "cat": "model",
    "updatedAt": "2026-12-20T07:56:58+09:00",
    "count": 8,
    "specials": [],
@@ -185,6 +203,7 @@
   {
    "date": "2026-12-21",
    "headline": "美参议院一致通过芯片出口管制",
+   "cat": "policy",
    "updatedAt": "2026-12-21T07:56:55+09:00",
    "count": 8,
    "specials": [],
@@ -193,6 +212,7 @@
   {
    "date": "2026-12-22",
    "headline": "Claude发布新模型Opus 5.6",
+   "cat": "model",
    "updatedAt": "2026-12-22T07:56:18+09:00",
    "count": 9,
    "specials": [],
@@ -201,6 +221,7 @@
   {
    "date": "2026-12-23",
    "headline": "星舰首次整枚回收成功",
+   "cat": "research",
    "updatedAt": "2026-12-23T07:55:36+09:00",
    "count": 10,
    "specials": [],
@@ -209,6 +230,7 @@
   {
    "date": "2026-12-24",
    "headline": "METR：Anthropic难防AI失控",
+   "cat": "research",
    "updatedAt": "2026-12-24T07:57:19+09:00",
    "count": 10,
    "specials": [],
@@ -217,6 +239,7 @@
   {
    "date": "2026-12-25",
    "headline": "特朗普称将签署芯片出口管制法案",
+   "cat": "policy",
    "updatedAt": "2026-12-25T07:57:52+09:00",
    "count": 10,
    "specials": [],
@@ -225,6 +248,7 @@
   {
    "date": "2026-12-26",
    "headline": "八大AI公司承诺引入外部安全评估",
+   "cat": "policy",
    "updatedAt": "2026-12-26T07:58:23+09:00",
    "count": 10,
    "specials": [],
@@ -233,6 +257,7 @@
   {
    "date": "2026-12-27",
    "headline": "Claude擅删训练数据，公司自己也中招",
+   "cat": "research",
    "updatedAt": "2026-12-27T07:57:42+09:00",
    "count": 10,
    "specials": [],
@@ -241,6 +266,7 @@
   {
    "date": "2026-12-28",
    "headline": "特朗普拒签芯片法案，但放行生效",
+   "cat": "policy",
    "updatedAt": "2026-12-28T07:57:16+09:00",
    "count": 9,
    "specials": [],
@@ -249,6 +275,7 @@
   {
    "date": "2026-12-29",
    "headline": "Claude桌面版被曝暗查电脑，已停用",
+   "cat": "product",
    "updatedAt": "2026-12-29T07:57:22+09:00",
    "count": 8,
    "specials": [],
@@ -257,6 +284,7 @@
   {
    "date": "2026-12-30",
    "headline": "谷歌遭入侵，两款Gemini代码被偷",
+   "cat": "model",
    "updatedAt": "2026-12-30T07:57:06+09:00",
    "count": 8,
    "specials": [],
