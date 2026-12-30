@@ -117,6 +117,20 @@ class PublishTests(DataTestCase):
         self.assertIn("[接下来] 法案待签署", out)
         self.assertNotIn("https://", out)
 
+    def test_pending_is_kept_for_next_run(self):
+        self.publish({**self.issue, "pending": ["新模型还没上榜"]})
+        self.assertIn("[待跟进] 新模型还没上榜", self.run_main("--recent", "1"))
+        self.assertNotIn("新模型还没上榜", (self.data / "search" / f"{self.day[:7]}.json").read_text(encoding="utf-8"))
+
+    def test_watch_items_stay_short(self):
+        self.publish({**self.issue, "watch": ["事" * 60]})
+        self.assert_rejected({**self.issue, "watch": ["事" * 61]}, "--force")
+        self.assert_rejected({**self.issue, "watch": [{"text": "事"}]}, "--force")
+
+    def test_latin_letters_count_half(self):
+        self.publish({**self.issue, "headline": "标" * 15 + "Claude 5.6"})
+        self.assert_rejected({**self.issue, "headline": "标" * 16 + "Claude 5.6"}, "--force")
+
     def test_exists_flag(self):
         self.publish()
         with self.assertRaises(SystemExit) as cm:
