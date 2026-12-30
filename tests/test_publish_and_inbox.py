@@ -224,8 +224,8 @@ class CardTests(DataTestCase):
         self.assertEqual([r["rank"] for r in card["board"]["rows"]], [1, 2, 2, 4, 5, 6])
         latest = self.read_json(self.data / "latest.json")
         self.assertEqual(latest["lead"]["model"], "new-model")
-        self.assertEqual(latest["lead"]["title"], "New：Arena 排名并列第 2")
-        self.assertEqual(latest["lead"]["summary"], "App Pro 起（$20 / 月）")
+        self.assertEqual(latest["lead"]["title"], "New：网友投票并列第 2 名")
+        self.assertEqual(latest["lead"]["summary"], "App Pro 起可用（$20 / 月）")
 
     def test_model_outside_top5_is_rejected(self):
         rows = [{"name": n, "score": s} for n, s in

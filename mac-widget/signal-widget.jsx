@@ -1,5 +1,5 @@
 // Signal · Mac 桌面小组件（Übersicht）
-// 读网站上的同一份数据，设计和手机上的大号小组件一致。每 30 分钟刷新一次。
+// 读网站上的同一份数据，设计和网页、手机大号小组件一致：上面是头条的封面，下面四条只用细线隔开。每 30 分钟刷新一次。
 // 轻点：在默认浏览器里打开网站。按住 ⌥ Option 再拖：移动位置，松手后吸附到旁边的原生小组件并记住。
 // 位置锁定：不按 ⌥ 拖不动；摆好之后也不会再自己挪。
 //
@@ -227,20 +227,22 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[浅色（色块在深浅色模式都用它）, 深色模式的圆点颜色, 色块大字]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#0071e3", "#2997ff", "模型"],
-  policy: ["#8944ab", "#bf5af2", "政策"],
-  product: ["#1a8a4a", "#30d158", "产品"],
-  biz: ["#d45a00", "#ff9f0a", "商业"],
-  china: ["#d70015", "#ff453a", "中国"],
-  research: ["#00809a", "#40c8e0", "研究"],
+  model: ["#2a55f3", "#a6baff", "模型", "#0042d6", "#2a55f3", "#5097ff", "#cbe0fe", "#bfd7fe", "#0b3880"],
+  policy: ["#6f38da", "#c9b0ff", "政策", "#5019c0", "#6f38da", "#ac77fa", "#e3d6fe", "#dcccfe", "#482776"],
+  product: ["#007a45", "#7fdca2", "产品", "#006b45", "#008048", "#35bd6d", "#bcecc8", "#ace6c1", "#024a29"],
+  biz: ["#bf4400", "#ffb27a", "商业", "#bb3300", "#cc4a00", "#f49329", "#fed6ad", "#ffca9d", "#5b3101"],
+  china: ["#c91a3c", "#ff9da6", "中国", "#a30035", "#d01c3f", "#f66e60", "#ffd2cb", "#fec5c7", "#721025"],
+  research: ["#007392", "#6fd6e8", "研究", "#00678c", "#007a99", "#24bfc8", "#a6edf0", "#a7e1ee", "#024550"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
 });
 const cat = (c) => CATS[c] || CATS.model;
-// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「未更新」
+// 封面左上角的字：平时是分类名，当天有新模型或发布会时直接写明
+const kick = (l) => (l.model ? "新模型" : l.special ? "发布会" : cat(l.cat)[2]);
+// 断更提示：东京时间 9 点后还没有今天这一期（9 点前看昨天那期），日期后面标「还没更新」
 const isStale = (d) => {
   const now = new Date(Date.now() + 9 * 36e5);
   const due = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - (now.getUTCHours() < 9 ? 864e5 : 0);
@@ -266,51 +268,35 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --bg:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e5e5ea; --shadow:rgba(0,0,0,.12);
+.dan { --bg:#fff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
-.dan .k-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:#38383a; --shadow:rgba(0,0,0,.35); }
-  .dan .k-light { display: none; }
-  .dan .dan-dot.k-dark { display: block; } }
-.dan-pan { flex: none; position: relative; height: 100px; padding: 12px 16px; display: flex; flex-direction: column;
-  justify-content: space-between; color: #fff; overflow: hidden; }
-.dan-pan::before { content: ""; position: absolute; inset: 0;
-  background: radial-gradient(120% 90% at 90% 0%, rgba(255,255,255,.3), transparent 60%),
-              linear-gradient(160deg, transparent 40%, rgba(0,0,0,.2)); }
-.dan-pan > * { position: relative; }
-.dan-d { font: 600 11px/1 -apple-system, sans-serif; opacity: .92; text-autospace: no-autospace; }
-.dan-k { font: 700 40px/1 -apple-system, "PingFang SC", sans-serif; letter-spacing: .02em; }
-.dan-b { flex: 1; min-height: 0; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
-.dan-t { flex: none; font: 700 17px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
+  .dan { --bg:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --shadow:rgba(0,0,0,.35); } }
+.dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
+  background: linear-gradient(158deg, var(--c1), var(--c2) 62%, var(--c3) 112%); }
+.dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
+.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: var(--c2); background: #fff; }
+.dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-s { flex: none; font: 400 13px/1.6 -apple-system, "PingFang SC", sans-serif; color: var(--sub); display: -webkit-box;
-  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-rows { flex: none; margin-top: auto; padding-top: 8px; border-top: .5px solid var(--line); display: flex;
-  flex-direction: column; gap: 8px; }
-.dan-row { display: flex; align-items: center; gap: 8px; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; min-width: 0; }
-.dan-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
-.dan-row span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dan-rows { flex: 1; min-height: 0; padding: 8px 16px; display: flex; flex-direction: column; }
+.dan-row { flex: 1; min-height: 0; display: flex; align-items: center; font: 400 15px/1.3 -apple-system, "PingFang SC", sans-serif; }
+.dan-row + .dan-row { border-top: .5px solid var(--line); }
+.dan-row span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-empty { padding: 16px; font: 400 13px/1.6 -apple-system, "PingFang SC", sans-serif; color: var(--sub); }
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 圆点颜色随深浅色切换：两份都画出来，用 CSS 显示其中一份。色块上是白字，深浅色都用较深的那份
-const Dot = ({ c }) => (
-  <span style={{ position: "relative", width: 6, height: 6, flex: "none" }}>
-    <span className="dan-dot k-light" style={{ position: "absolute", inset: 0, background: cat(c)[0] }} />
-    <span className="dan-dot k-dark" style={{ position: "absolute", inset: 0, background: cat(c)[1] }} />
-  </span>
-);
-const Panel = ({ c, children }) => (
-  <div className="dan-pan" style={{ background: cat(c)[0] }}>
-    {children}
-  </div>
-);
+// 封面底色：当天头条的分类色，和网页一致
+const panel = (c) => {
+  const s = cat(c)[5] ? cat(c) : CATS.model;
+  return { "--c1": s[3], "--c2": s[4], "--c3": s[5] };
+};
 
 export const render = ({ data, error }) => {
   if (!data || !data.lead) {
@@ -319,7 +305,7 @@ export const render = ({ data, error }) => {
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
         <div className="dan-empty">
           <b>Signal</b>
-          {error ? "暂时连不上网站，联网后会自动刷新。" : "正在加载…"}
+          {error ? "现在连不上网，连上后会自己更新。" : "正在打开…"}
         </div>
       </div>
     );
@@ -327,23 +313,17 @@ export const render = ({ data, error }) => {
   const lead = data.lead;
   link = linkFor(data);
   return (
-    <div className="dan" onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可移动位置">
+    <div className="dan" style={panel(lead.cat)} onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <Panel c={lead.cat}>
-        <span className="dan-d">{longDate(data.date) + (isStale(data.date) ? " · 未更新" : "")}</span>
-        <span className="dan-k">{cat(lead.cat)[2]}</span>
-      </Panel>
-      <div className="dan-b">
-        <div className="dan-t">{lead.title}</div>
+      <div className="dan-pan">
+        <span className="dan-d"><b>{kick(lead)}</b>{longDate(data.date) + (isStale(data.date) ? " 还没更新" : "")}</span>
+        <div className="dan-t">{lead.model || lead.special ? lead.title : data.headline || lead.title}</div>
         {lead.summary ? <div className="dan-s">{lead.summary}</div> : null}
-        <div className="dan-rows">
-          {(data.items || []).slice(0, 4).map((it, i) => (
-            <div className="dan-row" key={i}>
-              <Dot c={it.cat} />
-              <span>{it.title}</span>
-            </div>
-          ))}
-        </div>
+      </div>
+      <div className="dan-rows">
+        {(data.items || []).slice(0, 4).map((it, i) => (
+          <div className="dan-row" key={i}><span>{it.title}</span></div>
+        ))}
       </div>
     </div>
   );

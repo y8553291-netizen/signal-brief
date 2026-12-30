@@ -61,14 +61,15 @@ MODELS = ROOT / "data" / "models"
 # 新模型卡：只有在 Arena 文本榜上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# 分类颜色的唯一来源：[浅色, 深色, 标签]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+# 分类颜色的唯一来源：[浅色文字, 深色文字, 标签名, 封面渐变三段, 封面上的 Signal 字样, 标签底, 标签字]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+# 当天头条的颜色占大面积，白字写在渐变的前两段上（对比度至少 4.5）；别的分类只出现在小标签上，标签底全是同一档浅而亮的颜色，轻重一样才不打架。
 CAT_STYLE = {
-    "model":    ["#0071e3", "#2997ff", "模型"],
-    "policy":   ["#8944ab", "#bf5af2", "政策"],
-    "product":  ["#1a8a4a", "#30d158", "产品"],
-    "biz":      ["#d45a00", "#ff9f0a", "商业"],
-    "china":    ["#d70015", "#ff453a", "中国"],
-    "research": ["#00809a", "#40c8e0", "研究"],
+    "model":    ["#2a55f3", "#a6baff", "模型", "#0042d6", "#2a55f3", "#5097ff", "#cbe0fe", "#bfd7fe", "#0b3880"],
+    "policy":   ["#6f38da", "#c9b0ff", "政策", "#5019c0", "#6f38da", "#ac77fa", "#e3d6fe", "#dcccfe", "#482776"],
+    "product":  ["#007a45", "#7fdca2", "产品", "#006b45", "#008048", "#35bd6d", "#bcecc8", "#ace6c1", "#024a29"],
+    "biz":      ["#bf4400", "#ffb27a", "商业", "#bb3300", "#cc4a00", "#f49329", "#fed6ad", "#ffca9d", "#5b3101"],
+    "china":    ["#c91a3c", "#ff9da6", "中国", "#a30035", "#d01c3f", "#f66e60", "#ffd2cb", "#fec5c7", "#721025"],
+    "research": ["#007392", "#6fd6e8", "研究", "#00678c", "#007a99", "#24bfc8", "#a6edf0", "#a7e1ee", "#024550"],
 }
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
@@ -367,6 +368,23 @@ def _brief(it):
     return {"cat": it["cat"], "title": it["title"], "tier": it["tier"]}
 
 
+def _clip(text, n):
+    """太长时停在 n 字以内的最后一个停顿处，读起来是完整的话。"""
+    if len(text) <= n:
+        return text
+    cut = max(text.rfind(c, 0, n) for c in "。；，、")
+    return text[:cut] + "。" if cut > n // 3 else text[:n - 1] + "…"
+
+
+def _day_cat(issue, specials):
+    """往期小封面的颜色，和当天封面一致：有专题用专题的，平时用头条的，只有模型卡的日子是 model。"""
+    if specials:
+        return specials[0]["cat"]
+    if issue and issue["items"]:
+        return next((it for it in issue["items"] if it["tier"] == "lead"), issue["items"][0])["cat"]
+    return "model"
+
+
 def rebuild():
     issues = {x["date"]: x for x in load_all()}          # 每天一期
     specials, models = load_specials(), load_models()
@@ -388,6 +406,7 @@ def rebuild():
         stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
                       "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
+                      "cat": _day_cat(x, sps),
                       "updatedAt": max(stamps),
                       "count": len(x["items"]) if x else 0,
                       "specials": [{"slug": sp["slug"], "title": sp["title"]} for sp in sps],
@@ -413,8 +432,8 @@ def rebuild():
             "headline": x["headline"] if x else f'{last_md["name"]} 发布',
             "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(x["items"]) if x else 0,
-            "lead": {"cat": "model", "title": f'{last_md["name"]}：Arena 排名{last_md["rankText"]}',
-                     "summary": f'{u["where"]} {u["value"]}' + (f'（{u["note"]}）' if u.get("note") else ""),
+            "lead": {"cat": "model", "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
+                     "summary": f'{u["where"]} {u["value"]}可用' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
             "items": [_brief(it) for it in (x["items"] if x else [])][:5],
         }
@@ -429,8 +448,8 @@ def rebuild():
             "updatedAt": max([last_sp["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(items) + len(last_sp["highlights"]),
             "lead": {"cat": last_sp["cat"], "title": last_sp["title"],
-                     "summary": summ[:48] + ("…" if len(summ) > 48 else ""), "special": last_sp["slug"]},
-            "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:2]] +
+                     "summary": _clip(summ, 48), "special": last_sp["slug"]},
+            "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:max(2, 5 - len(items))]] +
                       [_brief(it) for it in items])[:5],
         }
     elif issues:
