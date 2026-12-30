@@ -17,7 +17,7 @@
 每条新闻必须有：
   cat    model | policy | product | biz | china | research
   title  标题（30 字以内）
-  body   1–3 句说明（150 字以内）
+  body   正文，头条和必看通常 100–140 字，更多动态 80–120 字，最多 150 字（怎么写见 README「写法」）
   score  重要度 1–10（打分标准见 README）
   tier   lead（头条，恰好 1 条）| must（必看，0–3 条）| brief（其余）
   summary 仅头条需要：一句话摘要（40 字以内），小组件大号显示
@@ -25,6 +25,9 @@
   impact  可选，「影响」解读（80 字以内）：只给头条和必看，每期最多 2 条；何时写、写什么见 README「影响解读」
   use     可选，「怎么用」（80 字以内）：读者能照着做的事，只给头条和必看；和 impact 二选一，见 README「怎么用」
 每期通常 5–8 条。少于 5 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 5 条时 short 会被丢弃。
+每期可以有 watch（「接下来」，可省略）：日期已定、读者会想提前知道的事，字符串数组，每条一件事、60 字以内，见 README「接下来」。
+每期可以有 pending（可省略）：还没有结果、下一期要继续查的事，字符串数组。网页不显示，--recent 会列出来。
+字数按中文算，英文字母、数字和半角符号算半个字。
 每期可以有 updates（「功能更新」板块，可省略）：关注产品中可直接感知的能力变化，不放后端和工程细节。
   [{"product": "Claude Code", "text": "一句话说明可感知的变化（80 字以内）", "date": "2026-10-16", "sources": [{"name": "...", "url": "..."}]}]
   product 是产品名（14 字以内，例如 ChatGPT、Codex、Claude Code、Claude、Gemini）；date 是官方发布日期（可省略）；sources 至少 1 个官方来源；最多 8 条，不打分、不分档。
@@ -72,6 +75,7 @@ CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
 IMPACT_MAX, IMPACT_PER_ISSUE = 80, 2   # 影响解读：只给头条和必看里经过别的环节才起作用的新闻（见 README）
+WATCH_MAX = 60   # 「接下来」每条只写一件事，写长了多半是几件事并在一起
 MIN_ITEMS, SHORT_MAX = 5, 60   # 条数下限：少于 5 条必须在 short 里写明原因（见 README）
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 跳转地址过一阵就失效，不能当出处
@@ -82,6 +86,11 @@ UPDATE_REPEAT_DAYS = 14   # 功能更新和最近几天里写过的不能重复
 def fail(msg):
     print(f"错误：{msg}", file=sys.stderr)
     sys.exit(2)
+
+
+def size(text):
+    """字数：英文字母、数字和半角符号算半个字，否则名字里有英文的句子会被迫压缩。"""
+    return math.ceil(sum(0.5 if ch.isascii() else 1 for ch in str(text)))
 
 
 def check_sources(sources, where):
@@ -113,6 +122,7 @@ def brief_text(d):
     rows += ["[%s·%s] %s｜%s" % (i["tier"], i["cat"], i["title"], i["body"]) for i in d["items"]]
     rows += ["[功能更新] %s %s：%s" % (u.get("date", ""), u["product"], u["text"]) for u in d.get("updates") or []]
     rows += ["[接下来] %s" % w for w in d.get("watch") or []]
+    rows += ["[待跟进] %s" % w for w in d.get("pending") or []]
     return "\n".join(rows)
 
 
@@ -143,8 +153,8 @@ def normalize(d):
     if d["key"] != expect:
         fail(f'key 应为 {expect}，实际是 {d["key"]}')
     d["createdAt"] = normalize_created_at(d["createdAt"])
-    if not d["headline"] or len(d["headline"]) > HEADLINE_MAX:
-        fail(f"headline 要在 {HEADLINE_MAX} 字以内，现在是 {len(d['headline'])} 字")
+    if not d["headline"] or size(d["headline"]) > HEADLINE_MAX:
+        fail(f"headline 要在 {HEADLINE_MAX} 字以内，现在是 {size(d['headline'])} 字")
     items = d["items"]
     if not isinstance(items, list) or not items:
         fail("items 必须是非空数组")
@@ -152,10 +162,10 @@ def normalize(d):
         for f in ("cat", "title", "body", "score", "tier"):
             if it.get(f) in (None, ""):
                 fail(f"items[{i}] 缺少 {f}")
-        if len(it["title"]) > TITLE_MAX:
-            fail(f"items[{i}].title 有 {len(it['title'])} 字，请压到 {TITLE_MAX} 字以内")
-        if len(it["body"]) > BODY_MAX:
-            fail(f"items[{i}].body 有 {len(it['body'])} 字，请压到 {BODY_MAX} 字以内：只留发生了什么和为什么重要，删掉背景和细节")
+        if size(it["title"]) > TITLE_MAX:
+            fail(f"items[{i}].title 有 {size(it['title'])} 字，上限 {TITLE_MAX} 字：换个更简单的说法，仍要是一句完整的话")
+        if size(it["body"]) > BODY_MAX:
+            fail(f"items[{i}].body 有 {size(it['body'])} 字，上限 {BODY_MAX} 字：删掉一两个次要的事实，不要把句子压短")
         if it["cat"] not in CATS:
             fail(f'items[{i}].cat 只能是 {sorted(CATS)}，实际是 {it["cat"]}')
         if it["tier"] not in TIERS:
@@ -172,8 +182,8 @@ def normalize(d):
                 it.pop("impact")
             elif it["tier"] == "brief":
                 fail(f"items[{i}] 是 brief，不写 impact：影响解读只给头条和必看")
-            elif len(imp) > IMPACT_MAX:
-                fail(f"items[{i}].impact 有 {len(imp)} 字，请压到 {IMPACT_MAX} 字以内：只写落到谁身上、变什么，以及在什么条件下")
+            elif size(imp) > IMPACT_MAX:
+                fail(f"items[{i}].impact 有 {size(imp)} 字，上限 {IMPACT_MAX} 字：只写落到谁身上、变什么，以及在什么条件下")
             else:
                 it["impact"] = imp
         if "use" in it:
@@ -184,14 +194,14 @@ def normalize(d):
                 fail(f"items[{i}] 是 brief，不写 use：真能用上的条目应放进必看")
             elif it.get("impact"):
                 fail(f"items[{i}] 同时写了 use 和 impact，只留一个：能照着做的写 use")
-            elif len(use) > IMPACT_MAX:
-                fail(f"items[{i}].use 有 {len(use)} 字，请压到 {IMPACT_MAX} 字以内：只写做什么、在哪做")
+            elif size(use) > IMPACT_MAX:
+                fail(f"items[{i}].use 有 {size(use)} 字，上限 {IMPACT_MAX} 字：步骤多就只写第一步")
             else:
                 it["use"] = use
     leads = [it for it in items if it["tier"] == "lead"]
     musts = [it for it in items if it["tier"] == "must"]
     for it in leads:
-        if not it.get("summary") or len(it["summary"]) > 45:
+        if not it.get("summary") or size(it["summary"]) > 45:
             fail("头条需要 summary（一句话摘要，40 字以内）")
     if len(leads) != 1:
         fail(f"头条（lead）必须恰好 1 条，现在是 {len(leads)} 条")
@@ -209,8 +219,12 @@ def normalize(d):
             fail(f"short 要在 {SHORT_MAX} 字以内")
         d["short"] = short
     items.sort(key=lambda it: (TIERS[it["tier"]], -it["score"]))
-    if "watch" in d and not isinstance(d["watch"], list):
-        fail("watch 必须是数组")
+    for f in ("watch", "pending"):
+        if f in d and not (isinstance(d[f], list) and all(isinstance(x, str) for x in d[f])):
+            fail(f"{f} 必须是字符串数组")
+    for i, w in enumerate(d.get("watch") or []):
+        if size(w) > WATCH_MAX:
+            fail(f"watch[{i}] 有 {size(w)} 字，上限 {WATCH_MAX} 字：一条只写一件事；还没有结果、只是要继续查的放进 pending")
     ups = d.get("updates")
     if ups is not None:
         if not isinstance(ups, list) or len(ups) > 8:
@@ -218,7 +232,7 @@ def normalize(d):
         for i, u in enumerate(ups):
             if not u.get("product") or len(u["product"]) > 14:
                 fail(f"updates[{i}] 需要 product（产品名，14 字以内，例如 ChatGPT、Claude Code）")
-            if not u.get("text") or len(u["text"]) > 80:
+            if not u.get("text") or size(u["text"]) > 80:
                 fail(f"updates[{i}] 需要 text（一句话，80 字以内）")
             if u.get("date") and not DATE_RE.match(str(u["date"])):
                 fail(f"updates[{i}].date 格式应为 YYYY-MM-DD")
