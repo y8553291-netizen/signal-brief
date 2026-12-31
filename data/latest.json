@@ -1,38 +1,38 @@
 {
- "date": "2026-12-31",
- "headline": "SpaceX被曝用Claude训练Grok",
- "updatedAt": "2026-12-31T07:57:10+09:00",
- "count": 8,
+ "date": "2027-01-01",
+ "headline": "ChatGPT桌面版擅自上传用户本地代码",
+ "updatedAt": "2027-01-01T07:57:38+09:00",
+ "count": 7,
  "lead": {
-  "cat": "biz",
-  "art": "copy",
-  "title": "SpaceX被曝用Claude的回答训练Grok",
-  "summary": "《纽约时报》报道违规做法持续一年多，马斯克称争议已经解决。"
+  "cat": "product",
+  "art": "drift",
+  "title": "ChatGPT桌面版在用户关闭数据收集后仍上传本地代码",
+  "summary": "关掉数据统计和模型训练后，应用仍会上传未提交的代码，OpenAI已停用这一功能。"
  },
  "items": [
   {
-   "cat": "product",
-   "title": "2000多个网站被发现带有iPhone攻击代码",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "美国首次点名因AI发现弱点而须更换的加密算法",
+   "cat": "model",
+   "title": "SpaceX发布Grok 5测试版，综合评测排名第四",
    "tier": "must"
   },
   {
    "cat": "product",
-   "title": "教师用谷歌Pillowfort制作英语学习游戏",
+   "title": "Claude桌面版被指曾向反欺诈公司发送对话标题",
+   "tier": "must"
+  },
+  {
+   "cat": "product",
+   "title": "Mac版Office须在1月底前升级更新程序",
    "tier": "must"
   },
   {
    "cat": "policy",
-   "title": "韩国拟为理工科留学生开通工作签证通道",
+   "title": "美官员称多家AI公司已选定外部安全评估机构",
    "tier": "brief"
   },
   {
-   "cat": "biz",
-   "title": "谷歌自研AI芯片明年产量或追平英伟达",
+   "cat": "policy",
+   "title": "加州要求浏览器提供「拒绝出售个人信息」开关",
    "tier": "brief"
   }
  ],

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T23:07:59+09:00",
+ "generatedAt": "2027-01-01T07:57:38+09:00",
  "cats": {
   "model": [
    "#1546e0",
@@ -361,6 +361,16 @@
    "art": "copy",
    "updatedAt": "2026-12-31T07:57:10+09:00",
    "count": 8,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2027-01-01",
+   "headline": "ChatGPT桌面版擅自上传用户本地代码",
+   "cat": "product",
+   "art": "drift",
+   "updatedAt": "2027-01-01T07:57:38+09:00",
+   "count": 7,
    "specials": [],
    "models": []
   }

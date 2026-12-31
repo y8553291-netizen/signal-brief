@@ -1,0 +1,267 @@
+{
+ "date": "2027-01-01",
+ "issues": [
+  {
+   "key": "2027-01-01-1morning",
+   "edition": "morning",
+   "date": "2027-01-01",
+   "createdAt": "2027-01-01T07:57:38+09:00",
+   "headline": "ChatGPT桌面版擅自上传用户本地代码",
+   "items": [
+    {
+     "cat": "product",
+     "tier": "lead",
+     "score": 8,
+     "art": "drift",
+     "level": "many",
+     "title": "ChatGPT桌面版在用户关闭数据收集后仍上传本地代码",
+     "summary": "关掉数据统计和模型训练后，应用仍会上传未提交的代码，OpenAI已停用这一功能。",
+     "body": "安全公司Mooth 12月31日披露，ChatGPT桌面版会把用户电脑上尚未提交的代码传给OpenAI，即使已关闭数据统计和模型训练也不例外。测试中，在代码项目里只发送一个「hi」，就触发了上传。OpenAI员工Tibo承认，这是6月引入的漏洞所致，相关功能已停用，服务器收到此类数据也会丢弃。他称已收到的代码未被使用。",
+     "use": "敏感项目可改用独立的Codex命令行工具，测试中它没有上传。平时把密钥、配置等文件写进项目的.gitignore，新建的这类文件就不在上传范围内。",
+     "sources": [
+      {
+       "name": "Mooth",
+       "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+      },
+      {
+       "name": "Unite.AI",
+       "url": "https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/"
+      },
+      {
+       "name": "Arageek",
+       "url": "https://www.arageek.com/en/openai-disables-codex-feature-after-app-sent-local-code-changes-despite-analytics-opt-out"
+      }
+     ],
+     "note": "「代码未被使用」为OpenAI单方说法，尚无外部核实"
+    },
+    {
+     "cat": "model",
+     "tier": "must",
+     "score": 7,
+     "art": "layers",
+     "level": "official",
+     "title": "SpaceX发布Grok 5测试版，综合评测排名第四",
+     "body": "SpaceX 12月31日推出新模型Grok 5测试版，主攻编程、工程和知识工作，目前只向每月200美元的Ultra订户和获邀测试者开放。在评测机构Artificial Analysis的综合指数中，它得60分，上一代Grok 4.7为34分，排在Claude Opus 5.6、Claude Fable 5.2和GPT-6.3 Astra之后，比谷歌Gemini 4 Neon高1分。全面开放的日期尚未公布。",
+     "sources": [
+      {
+       "name": "SpaceXSI",
+       "url": "https://spacexsi.com/news/grok-5"
+      },
+      {
+       "name": "Artificial Analysis",
+       "url": "https://artificialanalysis.ai/models/grok-5"
+      },
+      {
+       "name": "9to5Mac",
+       "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/"
+      },
+      {
+       "name": "Trending Topics",
+       "url": "https://www.trendingtopics.eu/grok-5-spacex-new-number-3-ai/"
+      }
+     ],
+     "note": "称工程测试超过所有公开模型，用的是自家题目，外界无法核验"
+    },
+    {
+     "cat": "product",
+     "tier": "must",
+     "score": 7,
+     "art": "louvre",
+     "title": "Claude桌面版被指曾向反欺诈公司发送对话标题",
+     "body": "研究人员David Bellamy 12月31日公布证据称，Claude桌面版曾把对话标题、账号标识和设备信息发给反欺诈服务商Sift，对话正文不在其中。另一名开发者核查后确认，Mac和Windows版均有此情况，但标题已在近期停止发送。Anthropic的供应商名单列有Sift，未说明会传送标题。另有两名用户12月30日就设备检测一事起诉该公司。",
+     "sources": [
+      {
+       "name": "Tom's Hardware",
+       "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+      },
+      {
+       "name": "Arageek",
+       "url": "https://www.arageek.com/en/researcher-says-claude-desktop-sent-private-chat-titles-to-fraud-tracker-sift-science"
+      },
+      {
+       "name": "Tom's Hardware（诉讼）",
+       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27"
+      }
+     ],
+     "note": "由研究者自行公布，另有一名开发者复核，Anthropic尚未回应",
+     "before": "Anthropic此前承认，12月15日至27日在部分Claude账号上测试了未事先告知的设备检测模块。"
+    },
+    {
+     "cat": "product",
+     "tier": "must",
+     "score": 7,
+     "art": "clock",
+     "level": "official",
+     "title": "Mac版Office须在1月底前升级更新程序",
+     "body": "据MacRumors报道，微软提醒Mac用户，须在1月31日前把自动更新程序Microsoft AutoUpdate升级到4.87或更高版本，否则Word等Office应用将收不到后续更新，包括安全修复。原因是苹果将于2月1日停用旧的签名证书，旧版程序不认新证书。逾期后应用仍可打开，也可以再补装新版。从Mac App Store更新的应用不受影响。",
+     "use": "打开Word等任一Office应用，点菜单栏「帮助」里的「检查更新」，把Microsoft AutoUpdate升到4.87或更高版本。",
+     "sources": [
+      {
+       "name": "微软",
+       "url": "https://learn.microsoft.com/en-us/officeupdates/release-history-microsoft-autoupdate"
+      },
+      {
+       "name": "MacRumors",
+       "url": "https://www.macrumors.com/2026/12/31/office-mac-updates-stop-after-january-31/"
+      }
+     ]
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 6,
+     "level": "single",
+     "title": "美官员称多家AI公司已选定外部安全评估机构",
+     "body": "美国国家情报总监Jay Clayton 12月31日对新闻网站Semafor表示，OpenAI、Anthropic、Meta等签署白宫超级智能协议的公司，已按当天的期限选定独立机构监督模型安全，并设立了内部安全团队和董事会级别的独立委员会。协议属自愿性质，没有约束力，何为「安全」的模型也有待各公司界定。报道没有列出评估机构的名称。",
+     "sources": [
+      {
+       "name": "Semafor（Yahoo转载）",
+       "url": "https://www.yahoo.com/news/politics/articles/ai-labs-hire-outside-safety-221949903.html"
+      }
+     ],
+     "note": "消息出自Clayton对Semafor的表态，其他媒体均为转述"
+    },
+    {
+     "cat": "policy",
+     "tier": "brief",
+     "score": 5,
+     "level": "official",
+     "title": "加州要求浏览器提供「拒绝出售个人信息」开关",
+     "body": "美国加州一项法律1月1日起实施，要求浏览器内置一个开关，由用户决定是否自动通知网站不得出售或共享自己的个人信息。Chrome、Safari、Firefox和Edge均已提供，但一般须手动打开。在iPhone上，Safari从27.3版起可在「设置」的「App」中找到Safari，进入「高级」开启。Chrome的开关目前仅对加州用户有效。",
+     "sources": [
+      {
+       "name": "加州隐私保护局",
+       "url": "https://cppa.ca.gov/announcements/2025/20251008_2.html"
+      },
+      {
+       "name": "Engadget",
+       "url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/"
+      }
+     ]
+    },
+    {
+     "cat": "biz",
+     "tier": "brief",
+     "score": 5,
+     "level": "many",
+     "title": "美国批准Starcloud部署8.8万颗太空数据中心卫星",
+     "body": "美国联邦通信委员会12月31日批准初创公司Starcloud部署最多8.8万颗卫星，在太空组建数据中心。这是该机构批准的第二个同类项目，11月获批的SpaceX项目最多100万颗。按要求，Starcloud须在2033年底前发射首颗卫星，2040年底前全部部署完毕。有机构对项目规模和潜在影响表示担忧，建议分阶段审批。",
+     "sources": [
+      {
+       "name": "Via Satellite",
+       "url": "https://www.satellitetoday.com/connectivity/2026/12/31/fcc-approves-starclouds-data-center-in-space-constellation-of-88000-satellites/"
+      },
+      {
+       "name": "GeekWire",
+       "url": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    "瑞典2027年秋季英文硕士1月15日截止申请。第一步是在University Admissions网站注册账号，选择专业并排序。",
+    "芬兰赫尔辛基大学2027年秋季英文硕士1月5日开放申请，1月19日截止，每年只有这一次。",
+    "美国《出口管制现代化法案》定于1月1日成为法律，将禁止向位于中国的企业发放先进AI芯片出口许可。"
+   ],
+   "pending": [
+    "芯片出口管制法案1月1日是否如期成为法律，中国有无反制措施",
+    "Grok 5何时全面开放、是否进入Arena文本榜前5（进则出模型卡）；Claude Opus 5.6更高档位在该榜的名次未查到",
+    "Anthropic对向Sift发送对话标题一事有无回应；OpenAI承诺的数据收集清单和审查结果",
+    "谷歌Gemini代码失窃：模型权重是否被盗尚未说明",
+    "高校体育法案据报1月4日在白宫签署",
+    "WhatsApp 1月起停止支持有漏洞的iOS版本，具体日期未公布",
+    "八大AI公司1月31日前须定出内部最低安全标准"
+   ],
+   "scan": {
+    "checked": [
+     "OpenAI 官网",
+     "ChatGPT 与 Codex 更新日志（OpenAI）",
+     "ChatGPT 发布说明",
+     "Anthropic 新闻页",
+     "Claude 发布说明",
+     "Claude Code 更新日志",
+     "Gemini 发布说明",
+     "Gemini Notebook 官方博客",
+     "Gemini 官方博客",
+     "Google Workspace 更新",
+     "Google DeepMind 博客",
+     "Google AI 栏目",
+     "Google Research 博客",
+     "Meta AI 博客",
+     "Meta 新闻中心",
+     "英伟达博客",
+     "英伟达新闻中心",
+     "xAI 新闻页",
+     "Apple Newsroom",
+     "Apple 开发者版本发布",
+     "Apple 开发者新闻",
+     "MacRumors",
+     "9to5Mac",
+     "SpaceX 官网更新",
+     "SpaceX 发射日程（Launch Library）",
+     "Hugging Face 博客",
+     "Mistral 新闻",
+     "EdSurge",
+     "Inside Higher Ed",
+     "英国签证与移民局（GOV.UK）",
+     "ICEF Monitor",
+     "The PIE News",
+     "雅思官方（IELTS）",
+     "教育部（工作动态）",
+     "教育部（政策答记者问）",
+     "中国教育报",
+     "加拿大移民部（IRCC）",
+     "Jisc 国家 AI 中心（英国高校）",
+     "Larry Ferlazzo（英语教师博客）",
+     "Nik Peachey（英语教学工具）",
+     "Control Alt Achieve（谷歌工具教学用法）",
+     "Ditch That Textbook（课堂工具和做法）",
+     "Sandy Millin（英语教学做法）",
+     "Gianfranco Conti（语言教学法）",
+     "The Learning Scientists（学习方法研究）",
+     "Product Hunt：语言学习新产品",
+     "多邻国公告（Duolingo）",
+     "Speak 官方博客（AI 口语）",
+     "剑桥英语考评部（Cambridge English）",
+     "英国英语培训行业协会（English UK）",
+     "澳大利亚英语培训行业协会（English Australia）",
+     "EL Gazette（英语教学行业媒体）",
+     "TechCrunch AI",
+     "The Verge AI",
+     "Ars Technica AI",
+     "Wired AI",
+     "MIT Technology Review AI",
+     "The Decoder",
+     "量子位",
+     "IEEE Spectrum 机器人",
+     "TechCrunch 机器人",
+     "Waymo 官方博客",
+     "Electrek",
+     "TechCrunch 交通",
+     "The Verge 交通",
+     "IEEE Spectrum 半导体",
+     "IEEE Spectrum 生物医学",
+     "STAT 神经科学",
+     "Techmeme",
+     "Hacker News 首页（≥100 分）",
+     "Hugging Face 每日论文（前 12）",
+     "AI News Radar（中转站）",
+     "Follow Builders（AI 圈人物 X）",
+     "Google 新闻关键词搜索（16 组）",
+     "Mooth",
+     "Artificial Analysis",
+     "Tom's Hardware",
+     "Unite.AI",
+     "微软更新日志",
+     "ICEF Monitor（澳洲转学新规）",
+     "加州隐私保护局",
+     "Via Satellite",
+     "GeekWire"
+    ],
+    "candidates": 741
+   }
+  }
+ ],
+ "specials": [],
+ "models": []
+}
