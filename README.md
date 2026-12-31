@@ -18,6 +18,7 @@ Signal 每天东京时间（JST） 07:53 选编一期 AI 与前沿科技要闻�
 | `scripts/fetch_inbox.py`、`scripts/inbox_config.py` | 抓取逻辑与信源名单（`--list` 查看全部源） |
 | `scripts/inbox_view.py` | 现抓收件箱，去重后按关注清单分组，全部候选写进 `/tmp/signal-inbox/list.txt` |
 | `scripts/read.py` | 按网址或收件箱编号并行读取原文，打不开时列出其他媒体的报道 |
+| `share.jpg` | 把网址发给别人时的预览图，文字和标志是画在图里的，换标志时要重出一张 |
 | `art/` | 封面造型的成图：`造型-分类.webp` 给网页和 Mac 小组件，`w/` 给 iPhone 小组件。平时只读不写 |
 | `art/make.py` | 画造型的脚本，只在加新造型或换颜色时用 |
 | `tasks/morning.md`、`tasks/special.md` | 早间定时任务和手动专题任务的提示词 |
