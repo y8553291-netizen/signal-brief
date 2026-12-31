@@ -24,7 +24,8 @@
        "name": "TechCrunch",
        "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year"
       }
-     ]
+     ],
+     "art": "lock"
     },
     {
      "cat": "research",
@@ -41,7 +42,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses"
       }
-     ]
+     ],
+     "art": "solids"
     },
     {
      "cat": "product",
@@ -62,7 +64,8 @@
        "name": "TechCrunch",
        "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice"
       }
-     ]
+     ],
+     "art": "voice"
     },
     {
      "cat": "model",

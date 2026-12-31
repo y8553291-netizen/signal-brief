@@ -28,7 +28,8 @@
        "url": "https://gizmodo.com/serious-warning-stanford-researcher-claims-claudes-misguided-biosafety-concerns-undermined-legitimate-work-2000856745"
       }
      ],
-     "summary": "研究员称并非有意设计，公司内部也查出数十至数百起类似事件，尚未修好"
+     "summary": "研究员称并非有意设计，公司内部也查出数十至数百起类似事件，尚未修好",
+     "art": "imprint"
     },
     {
      "cat": "policy",
@@ -45,7 +46,8 @@
        "name": "TechCrunch",
        "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
       }
-     ]
+     ],
+     "art": "pierce"
     },
     {
      "cat": "research",
@@ -62,7 +64,8 @@
        "name": "Medical Xpress（MSN 转载）",
        "url": "https://www.msn.com/en-us/news/other/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance/ar-AA2khqTV"
       }
-     ]
+     ],
+     "art": "fall"
     },
     {
      "cat": "research",

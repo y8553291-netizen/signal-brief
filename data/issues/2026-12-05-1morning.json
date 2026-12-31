@@ -33,7 +33,8 @@
      "name": "CBS News",
      "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-security-clearance-resignation/"
     }
-   ]
+   ],
+   "art": "reveal"
   },
   {
    "cat": "biz",
@@ -58,7 +59,8 @@
      "name": "Bloomberg（内部备忘录）",
      "url": "https://news.bgov.com/antitrust/openai-tells-staff-to-target-revenue-as-north-star-before-ipo"
     }
-   ]
+   ],
+   "art": "coins"
   },
   {
    "cat": "policy",
@@ -79,7 +81,8 @@
      "name": "MLQ.ai（引述 Bloomberg）",
      "url": "https://mlq.ai/news/european-commission-eyes-formal-eu-ai-act-enforcement-against-openai-and-anthropic-bloomberg-says/"
     }
-   ]
+   ],
+   "art": "inspect"
   },
   {
    "cat": "product",
@@ -100,7 +103,8 @@
      "name": "The Hacker News",
      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
     }
-   ]
+   ],
+   "art": "swap"
   },
   {
    "cat": "china",

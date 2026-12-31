@@ -36,7 +36,8 @@
        "name": "The Block",
        "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786"
       }
-     ]
+     ],
+     "art": "lock"
     },
     {
      "cat": "policy",
@@ -57,7 +58,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"
       }
-     ]
+     ],
+     "art": "shut"
     },
     {
      "cat": "policy",
@@ -82,7 +84,8 @@
        "name": "TNW（引述 CNBC）",
        "url": "https://thenextweb.com/news/jensen-huang-transcript-house-138-times-do-not-recall"
       }
-     ]
+     ],
+     "art": "balance"
     },
     {
      "cat": "product",
@@ -111,7 +114,8 @@
        "name": "The Next Web（引述《综艺》）",
        "url": "https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection"
       }
-     ]
+     ],
+     "art": "voice"
     },
     {
      "cat": "research",

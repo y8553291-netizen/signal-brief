@@ -1,6 +1,6 @@
 # 发布会专题
 
-大型发布活动（OpenAI DevDay、苹果发布会、Google I/O、Anthropic 发布活动、Meta Connect、英伟达 GTC、阿里云栖大会等）不拆成零散的新闻条目，而是写成一份专题：活动当天的页面拿它当封面，列出最重要的三项，点开是整场活动的总结；当天的头条退到下面的白纸上。
+大型发布活动（OpenAI DevDay、苹果发布会、Google I/O、Anthropic 发布活动、Meta Connect、英伟达 GTC、阿里云栖大会等）不拆成零散的新闻条目，而是写成一份专题：活动当天的页面拿它当封面，列出最重要的三项，点开是整场活动的总结；当天的头条退到重点新闻第一条。
 
 ## 什么时候写专题
 
@@ -29,6 +29,7 @@
   "title": "OpenAI DevDay 2030",         // 24 字以内，活动名本身
   "org": "OpenAI",
   "cat": "model",                        // model / policy / product / biz / china / research，取最主要的一类
+  "art": "together",                     // 可省略：封面造型，从 add_issue.py --art 里挑，默认 together
   "eventTime": "东京时间（JST） 9/30 01:00",     // 可省略
   "createdAt": "2030-09-30T15:00:00+09:00",
   "summary": "一两句话讲清这场活动最重要的变化（90 字以内）",

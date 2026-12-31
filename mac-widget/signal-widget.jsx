@@ -1,5 +1,5 @@
 // Signal · Mac 桌面小组件（Übersicht）
-// 读网站上的同一份数据，设计和网页、手机大号小组件一致：上面是头条的封面，下面四条只用细线隔开。每 30 分钟刷新一次。
+// 读网站上的同一份数据，设计和网页、手机大号小组件一致：上面是头条的封面（分类色的墙和一件白色造型），下面四条只用细线隔开。每 30 分钟刷新一次。
 // 轻点：在默认浏览器里打开网站。按住 ⌥ Option 再拖：移动位置，松手后吸附到旁边的原生小组件并记住。
 // 位置锁定：不按 ⌥ 拖不动；摆好之后也不会再自己挪。
 //
@@ -227,14 +227,14 @@ export const updateState = (event, prev) => {
   return prev;
 };
 
-// 分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 分类：[浅色文字, 深色文字, 分类名, 封面底色]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#2a55f3", "#a6baff", "模型", "#0042d6", "#2a55f3", "#5097ff", "#cbe0fe", "#bfd7fe", "#0b3880"],
-  policy: ["#6f38da", "#c9b0ff", "政策", "#5019c0", "#6f38da", "#ac77fa", "#e3d6fe", "#dcccfe", "#482776"],
-  product: ["#007a45", "#7fdca2", "产品", "#006b45", "#008048", "#35bd6d", "#bcecc8", "#ace6c1", "#024a29"],
-  biz: ["#bf4400", "#ffb27a", "商业", "#bb3300", "#cc4a00", "#f49329", "#fed6ad", "#ffca9d", "#5b3101"],
-  china: ["#c91a3c", "#ff9da6", "中国", "#a30035", "#d01c3f", "#f66e60", "#ffd2cb", "#fec5c7", "#721025"],
-  research: ["#007392", "#6fd6e8", "研究", "#00678c", "#007a99", "#24bfc8", "#a6edf0", "#a7e1ee", "#024550"],
+  model: ["#1546e0", "#8fb0ff", "模型", "#1c45e4"],
+  policy: ["#6a35d8", "#c3a8ff", "政策", "#6a36dc"],
+  product: ["#00784a", "#74d6a0", "产品", "#107e49"],
+  biz: ["#c93600", "#ff9a6e", "商业", "#d5370e"],
+  china: ["#c9183f", "#ff9aa6", "中国", "#d51e3e"],
+  research: ["#007392", "#74cfe4", "研究", "#107695"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
@@ -268,35 +268,34 @@ const linkFor = (data) => {
 const open = () => run(`osascript -e 'tell application "Finder" to activate' >/dev/null 2>&1; sleep 0.15; open "${link}"`);
 
 const CSS = `
-.dan { --bg:#fff; --ink:#1a191c; --sub:#66646b; --line:#e3e2e6; --shadow:rgba(0,0,0,.12);
+.dan { --bg:#fff; --ink:#131821; --sub:#5f636b; --line:#d9dbdf; --shadow:rgba(0,0,0,.12);
   width: 343px; height: 343px; display: flex; flex-direction: column; border-radius: 22px; corner-shape: squircle; overflow: hidden;
   background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px var(--shadow); cursor: grab; user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased; text-autospace: normal; }
 @supports (corner-shape: squircle) { .dan { border-radius: 30px; } }
+.dan-row b { color: var(--l); }
 @media (prefers-color-scheme: dark) {
-  .dan { --bg:#1c1c1c; --ink:#f5f5f5; --sub:#a9a9a9; --line:#393939; --shadow:rgba(0,0,0,.35); } }
-.dan-pan { flex: none; box-sizing: border-box; height: 176px; padding: 16px; display: flex; flex-direction: column; color: #fff; overflow: hidden;
-  background: linear-gradient(158deg, var(--c1), var(--c2) 62%, var(--c3) 112%); }
-.dan-d { font: 400 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
-.dan-d b { display: inline-block; margin-right: 7px; padding: 2px 7px; border-radius: 6px; font: 600 11px/1.35 -apple-system, "PingFang SC", sans-serif; color: var(--c2); background: #fff; }
-.dan-t { margin-top: 6px; font: 600 20px/1.3 -apple-system, "PingFang SC", sans-serif; text-wrap: balance; display: -webkit-box;
-  -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-s { margin-top: 4px; text-wrap: pretty; font: 400 13px/1.4 -apple-system, "PingFang SC", sans-serif; display: -webkit-box;
-  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dan-rows { flex: 1; min-height: 0; padding: 8px 16px; display: flex; flex-direction: column; }
-.dan-row { flex: 1; min-height: 0; display: flex; align-items: center; font: 400 15px/1.3 -apple-system, "PingFang SC", sans-serif; }
+  .dan { --bg:#101318; --ink:#eceef2; --sub:#a0a6b0; --line:#30353e; --shadow:rgba(0,0,0,.35); }
+  .dan-row b { color: var(--d); } }
+.dan-pan { flex: none; box-sizing: border-box; position: relative; height: 164px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; overflow: hidden; background: var(--c); }
+.dan-pan > * { position: relative; }
+.dan-pan > img { position: absolute; right: -44px; top: -22px; width: 252px; height: 199px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%); mask-image: linear-gradient(to right, transparent, #000 12%); }
+.dan-d { font: 700 13px/1.2 -apple-system, "PingFang SC", sans-serif; text-autospace: no-autospace; }
+.dan-t { width: 180px; font: 900 23px/1.27 "Songti SC", "STSong", serif; text-autospace: no-autospace; text-wrap: balance; display: -webkit-box;
+  -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dan-rows { flex: 1; min-height: 0; padding: 6px 16px; display: flex; flex-direction: column; }
+.dan-row { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; font: 600 14px/1.3 -apple-system, "PingFang SC", sans-serif; }
+.dan-row b { flex: none; font-size: 13px; font-weight: 700; }
 .dan-row + .dan-row { border-top: .5px solid var(--line); }
 .dan-row span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .dan-empty { padding: 16px; font: 400 13px/1.6 -apple-system, "PingFang SC", sans-serif; color: var(--sub); }
 .dan-empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
 `;
 
-// 封面底色：当天头条的分类色，和网页一致
-const panel = (c) => {
-  const s = cat(c)[5] ? cat(c) : CATS.model;
-  return { "--c1": s[3], "--c2": s[4], "--c3": s[5] };
-};
+// 头条的画面和网页是同一张；取不到时藏起来，只剩底色
+const artUrl = (l) => `${SITE}art/${/^[a-z]+$/.test(l.art || "") ? l.art : "bowl"}-${CATS[l.cat] ? l.cat : "model"}.webp`;
 
 export const render = ({ data, error }) => {
   if (!data || !data.lead) {
@@ -313,16 +312,16 @@ export const render = ({ data, error }) => {
   const lead = data.lead;
   link = linkFor(data);
   return (
-    <div className="dan" style={panel(lead.cat)} onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
+    <div className="dan" style={{ "--c": cat(lead.cat)[3] }} onMouseDown={onMouseDown} title="点一下打开 Signal，按住 ⌥ 拖动可以换位置">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="dan-pan">
-        <span className="dan-d"><b>{kick(lead)}</b>{longDate(data.date) + (isStale(data.date) ? " 还没更新" : "")}</span>
+        <img key={artUrl(lead)} src={artUrl(lead)} alt="" draggable={false} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+        <span className="dan-d">{kick(lead) + "　" + longDate(data.date) + (isStale(data.date) ? " 还没更新" : "")}</span>
         <div className="dan-t">{lead.model || lead.special ? lead.title : data.headline || lead.title}</div>
-        {lead.summary ? <div className="dan-s">{lead.summary}</div> : null}
       </div>
       <div className="dan-rows">
         {(data.items || []).slice(0, 4).map((it, i) => (
-          <div className="dan-row" key={i}><span>{it.title}</span></div>
+          <div className="dan-row" key={i} style={{ "--l": cat(it.cat)[0], "--d": cat(it.cat)[1] }}><b>{cat(it.cat)[2]}</b><span>{it.title}</span></div>
         ))}
       </div>
     </div>

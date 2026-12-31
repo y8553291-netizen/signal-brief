@@ -29,7 +29,8 @@
      "name": "Los Angeles Times",
      "url": "https://www.latimes.com/business/story/2026-12-07/tesla-spacex-call-off-merger-talks"
     }
-   ]
+   ],
+   "art": "split"
   },
   {
    "cat": "policy",
@@ -50,7 +51,8 @@
      "name": "TNW",
      "url": "https://thenextweb.com/news/nyt-sues-spacexsi-grok-ai-training"
     }
-   ]
+   ],
+   "art": "copy"
   },
   {
    "cat": "policy",
@@ -75,7 +77,8 @@
      "name": "Quartz（引述 Bloomberg）",
      "url": "https://qz.com/anthropic-amodei-ai-pause-china-120726"
     }
-   ]
+   ],
+   "art": "balance"
   },
   {
    "cat": "policy",
@@ -96,7 +99,8 @@
      "name": "Financial Times",
      "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?syn-25a6b1a6=1"
     }
-   ]
+   ],
+   "art": "clock"
   },
   {
    "cat": "biz",

@@ -32,7 +32,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/"
       }
-     ]
+     ],
+     "art": "drift"
     },
     {
      "cat": "policy",
@@ -50,7 +51,8 @@
        "name": "AP（Chicago Tribune）",
        "url": "https://www.chicagotribune.com/2026/12/23/us-china-trade-truce/"
       }
-     ]
+     ],
+     "art": "balance"
     },
     {
      "cat": "policy",
@@ -67,7 +69,8 @@
        "name": "The Verge",
        "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"
       }
-     ]
+     ],
+     "art": "imprint"
     },
     {
      "cat": "biz",
@@ -84,7 +87,8 @@
        "name": "GuruFocus（Yahoo）",
        "url": "https://finance.yahoo.com/technology/ai/articles/spacex-eyes-250-billion-nvidia-211814304.html"
       }
-     ]
+     ],
+     "art": "chip"
     },
     {
      "cat": "model",

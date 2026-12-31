@@ -1,43 +1,32 @@
 // Signal · 桌面小组件（Scriptable）
 // 用法：在 Scriptable 里新建脚本，整段粘贴，命名为「Signal」。
 // 然后长按主屏 → 添加小组件 → Scriptable → 选尺寸 → 编辑小组件 → Script 选「Signal」。
-// 和网页同一套：头条的标题写在分类色的封面上，其余新闻在白纸上只用细线隔开。字号只用 11 / 13 / 15 / 17 / 20，间距取 4 的倍数，日期写成「12月20日」。
-// 小尺寸：头条；中号：左边头条、右边三条；大号：上面头条加一句摘要、下面四条。锁屏也能用。点小组件打开网页。
+// 和网页同一套：头条是一面分类色的墙，墙上一件白色造型，标题写在上面；大号下面的四条在白纸上只用细线隔开。字号只用 11 / 13 / 15 / 17 / 23，日期写成「12月20日」。
+// 小号和中号：头条；大号：上面头条、下面四条。锁屏也能用。点小组件打开网页。
 
 const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
-// 每个分类：[浅色文字, 深色文字, 分类名, 封面从上到下四段, 深色模式的纸]。内置值只是离线兜底，以 latest.json 的 cats 为准
+// 每个分类：[浅色文字, 深色文字, 分类名, 封面底色]。内置值只是离线兜底，以 latest.json 的 cats 为准
 const CATS = {
-  model: ["#2a55f3", "#a6baff", "模型", "#0042d6", "#2a55f3", "#5097ff", "#cbe0fe", "#bfd7fe", "#0b3880"],
-  policy: ["#6f38da", "#c9b0ff", "政策", "#5019c0", "#6f38da", "#ac77fa", "#e3d6fe", "#dcccfe", "#482776"],
-  product: ["#007a45", "#7fdca2", "产品", "#006b45", "#008048", "#35bd6d", "#bcecc8", "#ace6c1", "#024a29"],
-  biz: ["#bf4400", "#ffb27a", "商业", "#bb3300", "#cc4a00", "#f49329", "#fed6ad", "#ffca9d", "#5b3101"],
-  china: ["#c91a3c", "#ff9da6", "中国", "#a30035", "#d01c3f", "#f66e60", "#ffd2cb", "#fec5c7", "#721025"],
-  research: ["#007392", "#6fd6e8", "研究", "#00678c", "#007a99", "#24bfc8", "#a6edf0", "#a7e1ee", "#024550"],
+  model: ["#1546e0", "#8fb0ff", "模型", "#1c45e4"],
+  policy: ["#6a35d8", "#c3a8ff", "政策", "#6a36dc"],
+  product: ["#00784a", "#74d6a0", "产品", "#107e49"],
+  biz: ["#c93600", "#ff9a6e", "商业", "#d5370e"],
+  china: ["#c9183f", "#ff9aa6", "中国", "#d51e3e"],
+  research: ["#007392", "#74cfe4", "研究", "#107695"],
 };
 const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Tokyo", weekday: "long",
 });
 const C = {
-  bg: Color.dynamic(new Color("#ffffff"), new Color("#1c1c1c")),
-  ink: Color.dynamic(new Color("#1a191c"), new Color("#f5f5f5")),
-  sub: Color.dynamic(new Color("#66646b"), new Color("#a9a9a9")),
-  line: Color.dynamic(new Color("#e3e2e6"), new Color("#393939")),
+  bg: Color.dynamic(new Color("#ffffff"), new Color("#101318")),
+  ink: Color.dynamic(new Color("#131821"), new Color("#eceef2")),
+  sub: Color.dynamic(new Color("#5f636b"), new Color("#a0a6b0")),
+  line: Color.dynamic(new Color("#d9dbdf"), new Color("#30353e")),
 };
 const cat = (c) => CATS[c] || CATS.model;
 // 封面左上角的字：平时是分类名，当天有新模型或发布会时直接写明
 const kick = (lead) => lead.model ? "新模型" : lead.special ? "发布会" : cat(lead.cat)[2];
-
-// 封面底色：当天头条的分类色，和网页一致。其余地方全是中性的白、灰、黑，不掺分类色
-function coverGradient(c) {
-  const s = cat(c)[5] ? cat(c) : CATS.model;
-  const g = new LinearGradient();
-  g.colors = [3, 4, 5].map((i) => new Color(s[i]));
-  g.locations = [0, 0.75, 1];
-  g.startPoint = new Point(0.3, 0);
-  g.endPoint = new Point(0.7, 1);
-  return g;
-}
 
 // 取数据：联网失败时用上次缓存
 const fm = FileManager.local();
@@ -52,6 +41,22 @@ async function getData() {
     return data;
   } catch (e) {
     return fm.fileExists(cachePath) ? JSON.parse(fm.readString(cachePath)) : null;
+  }
+}
+// 头条的画面：m 是横的（中号和大号），s 是方的（小号）。下载过的留在缓存里；拿不到就只有底色，字照常显示
+async function getArt(lead, kind) {
+  const name = `${/^[a-z]+$/.test(lead.art || "") ? lead.art : "bowl"}-${CATS[lead.cat] ? lead.cat : "model"}-${kind}.jpg`;
+  const path = fm.joinPath(fm.cacheDirectory(), "signal-art-" + name);
+  try {
+    if (fm.fileExists(path)) return fm.readImage(path);
+    const req = new Request(SITE + "art/w/" + name);
+    req.timeoutInterval = 12;
+    const img = await req.loadImage();
+    if (req.response.statusCode !== 200 || !img) return null;
+    fm.writeImage(path, img);
+    return img;
+  } catch (e) {
+    return null;
   }
 }
 // 日期统一写成「12月20日」，和网页一致
@@ -83,38 +88,31 @@ function text(stack, s, font, color, lines) {
 // 放不下时整体缩小一点，不截断
 const fit = (t, k = 0.8) => { t.minimumScaleFactor = k; return t; };
 
-// 封面：从上往下是分类和日期、标题、摘要，底下留给变亮的那一段。每一行里加一个弹性空白，否则 Scriptable 的 stack 会缩到内容宽度
-function cover(parent, lead, title, dateLabel, size, titleSize, summary) {
+// 封面。横的：左边是分类、日期和标题，右边是画面；方的：画面在上，标题在下
+function cover(parent, lead, title, dateLabel, img, size, square) {
   const p = parent.addStack();
   p.size = size;
-  p.backgroundGradient = coverGradient(lead.cat);
-  p.setPadding(16, 16, 16, 12);
+  // 小号和中号整个小组件就是封面，画面铺在小组件上；大号只铺在上面这一块
+  const box = size.height ? p : parent;
+  box.backgroundColor = new Color(cat(lead.cat)[3]);
+  if (img) box.backgroundImage = img;
+  p.setPadding(14, 16, 14, 14);
   p.layoutVertically();
-  const top = p.addStack();
-  top.layoutHorizontally();
-  top.centerAlignContent();
-  const tag = top.addStack();
-  tag.backgroundColor = Color.white();
-  tag.cornerRadius = 6;
-  tag.setPadding(2, 6, 2, 6);
-  text(tag, kick(lead), Font.semiboldSystemFont(11), new Color(cat(lead.cat)[4]), 1);
-  top.addSpacer(6);
-  fit(text(top, dateLabel, Font.systemFont(13), Color.white(), 1), 0.7);
-  top.addSpacer();
-  p.addSpacer(6);
-  const line = (s, font, color, lines) => {
+  const line = (s, font, lines, width) => {
     const r = p.addStack();
     r.layoutHorizontally();
-    fit(text(r, s, font, color, lines));
+    if (width) r.size = new Size(width, 0);
+    fit(text(r, s, font, Color.white(), lines), 0.7);
     r.addSpacer();
   };
-  line(title, Font.semiboldSystemFont(titleSize), Color.white(), summary ? 2 : 5);
-  if (summary) { p.addSpacer(4); line(summary, Font.systemFont(13), Color.white(), 2); }
-  p.addSpacer();
+  if (square) p.addSpacer();
+  if (!square || dateLabel) line(square ? dateLabel : `${kick(lead)}　${dateLabel}`, Font.boldSystemFont(square ? 11 : 13), 1);
+  if (!square) p.addSpacer();
+  line(title, Font.heavySystemFont(square ? 17 : 23), square ? 3 : 4, square ? 0 : 178);
   return p;
 }
 
-// 其余新闻：只用细线隔开，上下间距平均分
+// 其余新闻：分类名用自己的颜色，只用细线隔开，上下间距平均分
 function rows(parent, items, size) {
   items.forEach((it, i) => {
     if (i) {
@@ -128,7 +126,10 @@ function rows(parent, items, size) {
     }
     const r = parent.addStack();
     r.layoutHorizontally();
-    fit(text(r, it.title, Font.systemFont(size), C.ink, 2), 0.85);
+    const c = cat(it.cat);
+    text(r, c[2], Font.boldSystemFont(size - 2), Color.dynamic(new Color(c[0]), new Color(c[1])), 1);
+    r.addSpacer(10);
+    fit(text(r, it.title, Font.semiboldSystemFont(size), C.ink, 2), 0.85);
     r.addSpacer();
   });
 }
@@ -178,26 +179,19 @@ async function build() {
   if (lead.model) w.url = `${SITE}?d=${lead.date || data.date}&m=${lead.model}`;
   else if (lead.special) w.url = `${SITE}?d=${data.date}&s=${lead.special}`;
 
+  const img = await getArt(lead, fam === "small" ? "s" : "m");
+
   if (fam === "small") {
-    cover(w, lead, title, date, new Size(0, 0), 17);
+    cover(w, lead, title, isStale(data.date) ? date : "", img, new Size(0, 0), true);
     return w;
   }
-
   if (fam === "medium") {
-    const root = w.addStack();
-    root.layoutHorizontally();
-    cover(root, lead, title, date, new Size(156, 0), 17);
-    const r = root.addStack();
-    r.layoutVertically();
-    r.setPadding(14, 16, 14, 16);
-    // 有特别长的标题时少放一条，保证每条都完整显示
-    const three = data.items.slice(0, 3);
-    rows(r, three.some((it) => it.title.length > 24) ? three.slice(0, 2) : three, 13);
+    cover(w, lead, title, date, img, new Size(0, 0));
     return w;
   }
 
   // large / extraLarge
-  cover(w, lead, title, longDate(data.date) + (isStale(data.date) ? " 还没更新" : ""), new Size(0, 158), 20, lead.summary || " ");
+  cover(w, lead, title, longDate(data.date) + (isStale(data.date) ? " 还没更新" : ""), img, new Size(0, 164));
   const b = w.addStack();
   b.layoutVertically();
   b.setPadding(16, 16, 16, 16);

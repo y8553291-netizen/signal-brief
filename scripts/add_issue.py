@@ -6,6 +6,7 @@
   python3 scripts/add_issue.py path/to/issue.json --force  # 覆盖同名一期
   python3 scripts/add_issue.py --exists 2026-09-30-1morning  # 已存在则退出码 0，否则 1
   python3 scripts/add_issue.py --recent 3                  # 列出最近 N 期写过的内容（去重和跟进用，不含链接）
+  python3 scripts/add_issue.py --art                       # 列出全部封面造型、含义和最近哪天用过
   python3 scripts/add_issue.py --rebuild                   # 只重建 data/index.json、data/days/、data/search/ 和 data/latest.json
   python3 scripts/add_issue.py --special path/to/special.json [--force]  # 写入一份发布会专题（格式见 specials.md）
   python3 scripts/add_issue.py --special-exists devday-2026  # 该专题已存在则退出码 0，否则 1
@@ -30,6 +31,7 @@
   note    一句补充（40 字以内），显示在来源旁边：single 和 none 必填，写清消息出自谁、有没有得到证实；其余需要时写
   chart   可选，数据图，只给头条和必看，每期最多 1 张：{"title": "比什么（24 字以内）", "rows": [["名称", "显示的数字", 数值], …]}
           2–4 行，这条新闻说的那个放最后一行（页面用当天的颜色标出）；见 README「数据图」
+  art     头条和必看各写一个：封面造型的名字，用 --art 看有哪些、最近用过哪些，怎么挑见 README「造型」。漏写或写错不会报错，自动用中性的 bowl
 每期通常 5–8 条。少于 5 条时必须写 short：一句话说明为什么不够（60 字以内，不在网页显示）；够 5 条时 short 会被丢弃。
 每期可以有 watch（「接下来」，可省略）：日期已定、读者会想提前知道的事，字符串数组，每条一件事、60 字以内，见 README「接下来」。
 每期可以有 pending（可省略）：还没有结果、下一期要继续查的事，字符串数组。网页不显示，--recent 会列出来。
@@ -67,16 +69,66 @@ MODELS = ROOT / "data" / "models"
 # 新模型卡：只有在 Arena 文本榜上排进前几名（按模型算，并列同名次）才出卡
 CARD_TOP = 5
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# 分类颜色的唯一来源：[浅色文字, 深色文字, 标签名, 封面渐变三段, 封面上的 Signal 字样, 标签底, 标签字]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
-# 当天头条的颜色占大面积，白字写在渐变的前两段上（对比度至少 4.5）；别的分类只出现在小标签上，标签底全是同一档浅而亮的颜色，轻重一样才不打架。
+# 分类颜色的唯一来源：[浅色文字, 深色文字, 分类名, 封面底色]。写进 index.json 和 latest.json，网页和两端小组件读取后覆盖内置默认值。
+# 封面底色就是 art/ 里那一类图的墙色（白字对比度都在 4.5 以上），要改颜色得先用 art/make.py 重出全部图，见 README「设计规则」。
 CAT_STYLE = {
-    "model":    ["#2a55f3", "#a6baff", "模型", "#0042d6", "#2a55f3", "#5097ff", "#cbe0fe", "#bfd7fe", "#0b3880"],
-    "policy":   ["#6f38da", "#c9b0ff", "政策", "#5019c0", "#6f38da", "#ac77fa", "#e3d6fe", "#dcccfe", "#482776"],
-    "product":  ["#007a45", "#7fdca2", "产品", "#006b45", "#008048", "#35bd6d", "#bcecc8", "#ace6c1", "#024a29"],
-    "biz":      ["#bf4400", "#ffb27a", "商业", "#bb3300", "#cc4a00", "#f49329", "#fed6ad", "#ffca9d", "#5b3101"],
-    "china":    ["#c91a3c", "#ff9da6", "中国", "#a30035", "#d01c3f", "#f66e60", "#ffd2cb", "#fec5c7", "#721025"],
-    "research": ["#007392", "#6fd6e8", "研究", "#00678c", "#007a99", "#24bfc8", "#a6edf0", "#a7e1ee", "#024550"],
+    "model":    ["#1546e0", "#8fb0ff", "模型", "#1c45e4"],
+    "policy":   ["#6a35d8", "#c3a8ff", "政策", "#6a36dc"],
+    "product":  ["#00784a", "#74d6a0", "产品", "#107e49"],
+    "biz":      ["#c93600", "#ff9a6e", "商业", "#d5370e"],
+    "china":    ["#c9183f", "#ff9aa6", "中国", "#d51e3e"],
+    "research": ["#007392", "#74cfe4", "研究", "#107695"],
 }
+# 没更新过的旧版 Mac 小组件读第 4 到 6 个值画渐变、要有 9 个值才认，后面补上同一个颜色
+CATS_OUT = {k: v + [v[3], v[3], "#ffffff", v[3], "#ffffff"] for k, v in CAT_STYLE.items()}
+# 封面造型：头条和必看各配一个（字段 art），按「发生了什么」挑，不按公司或产品挑。图在 art/<名字>-<分类>.webp，每个造型六种颜色都有。
+# 只从这里选，不现画。怎么挑见 README「造型」；真要加新的，先用 art/make.py 出图再登记。
+ART = {
+    # 出了什么事
+    "missing":  "十二格缺一格：被偷、泄露、丢失",
+    "copy":     "圆盘和它压出的坑：照着学、抄袭、仿冒、拿别人的数据训练",
+    "louvre":   "百叶拨开一道缝：偷看、监视、收集隐私",
+    "pierce":   "杆子穿透板子：攻破、漏洞、入侵",
+    "drift":    "一颗球离了队：失控、跑偏、擅自行动、意外",
+    "imprint":  "少了几颗球：删除、撤下、停用、裁员",
+    "fall":     "一排板子倒下：下滑、落空、暴跌、连锁反应",
+    "split":    "圆裂成两半：起诉、对立、决裂、分歧",
+    # 规则和决定
+    "gate":     "敞开的拱门：放行、批准、开放使用、开源、开始申请",
+    "shut":     "拱门被封死：禁止、叫停、拒绝、制裁",
+    "narrow":   "框一层层收紧：限制、收紧、配额、降额",
+    "balance":  "天平：审理、裁定、监管、权衡利弊",
+    "check":    "对勾：通过、签署、证实、达标",
+    "inspect":  "放大镜：检查、评估、审计、调查",
+    "clock":    "缺一角的钟面：截止日期、推迟、等待期、倒计时",
+    "together": "八个圆盘：几家联手、共同承诺、联盟、发布会",
+    "reveal":   "揭起一角：公布内情、曝光、披露文件、财报",
+    # 产品和技术
+    "layers":   "一层层叠高：新模型、大版本升级",
+    "rise":     "台阶往上：增长、提速、登顶、价格上涨",
+    "swap":     "方块换成球：更换、替代、迁移、旧的下线",
+    "voice":    "声波：语音、音频、音乐、听写",
+    "talk":     "两个对话框：聊天、口语、对话、表态、谈判",
+    "cursor":   "鼠标箭头：智能体代操作电脑、桌面软件、浏览器",
+    "device":   "手机：手机和随身设备、手机系统",
+    "lens":     "镜头：拍照、看图、生图、视频、智能眼镜",
+    "lock":     "锁眼：加密、密码、账号安全",
+    "build":    "搭起来的积木：做东西、教具、编程、开发工具",
+    "book":     "摊开的书：学习方法、课堂、教育政策",
+    "chip":     "芯片：芯片、半导体出口",
+    "rack":     "机柜：数据中心、算力、云服务、耗电",
+    # 公司和科学
+    "coins":    "三摞硬币：融资、营收、定价、罚款、大额采购",
+    "link":     "两个环扣住：合作、收购、合并、接入",
+    "globe":    "地球：跨国、留学、签证、国际关系",
+    "orbit":    "球沿着轨道走：航天、卫星、天文",
+    "solids":   "方、圆、三角：数学、物理、生命科学等基础研究",
+    # 中性，只有光和影子
+    "bowl":     "一个浅坑：哪个都不贴切时用",
+    "column":   "一根柱子：人物、任命、个人动向，也可作中性用",
+    "horizon":  "一道横线：伤亡、灾难、战争、去世，一律用这个",
+}
+ART_DEFAULT, ART_REPEAT_DAYS = "bowl", 5   # 头条的造型几天内尽量不重复
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
@@ -180,6 +232,39 @@ def check_chart(c, where):
     return {"title": c["title"], "rows": rows}
 
 
+def pick_art(it, where):
+    """封面造型：漏写、写错都不挡发刊，换成中性的，只提醒一句。"""
+    name = str(it.get("art") or "").strip()
+    if name not in ART:
+        print(f"提醒：{where} 的 art「{name}」不在造型库里，先用中性的 {ART_DEFAULT}。想换就从 --art 里挑一个，改好后加 --force 重新写入")
+        name = ART_DEFAULT
+    it["art"] = name
+
+
+def recent_art(before=None):
+    """最近各造型的使用情况：{名字: (最近日期, 是不是头条)}，新的在前。"""
+    seen = {}
+    for d in load_all():
+        if before and d["date"] >= before:
+            continue
+        for it in d["items"]:
+            if it.get("art") and it["art"] not in seen:
+                seen[it["art"]] = (d["date"], it["tier"] == "lead")
+    return seen
+
+
+def check_art_repeats(d):
+    """同一期里撞了，或头条和最近几天的头条撞了，提醒一句，不挡发刊。"""
+    used = [it["art"] for it in d["items"] if it.get("art")]
+    for name in sorted({n for n in used if used.count(n) > 1}):
+        print(f"提醒：这一期有 {used.count(name)} 条都用了造型 {name}，能换就换一个")
+    lead, day = next(it for it in d["items"] if it["tier"] == "lead"), datetime.fromisoformat(d["date"])
+    for old in load_all():
+        gap = (day - datetime.fromisoformat(old["date"])).days
+        if 0 < gap <= ART_REPEAT_DAYS and lead["art"] != "horizon" and any(it["tier"] == "lead" and it.get("art") == lead["art"] for it in old["items"]):
+            print(f"提醒：头条的造型 {lead['art']} 在 {old['date']} 的头条刚用过，有别的贴切的就换一个")
+
+
 def normalize_created_at(value):
     try:
         stamp = datetime.fromisoformat(value)
@@ -231,6 +316,10 @@ def normalize(d):
         check_sources(it["sources"], f"items[{i}]")
         it.pop("must", None)
         check_level(it, f"items[{i}]")
+        if it["tier"] == "brief":
+            it.pop("art", None)
+        else:
+            pick_art(it, f"items[{i}]")
         before = str(it.pop("before", "") or "").strip()
         if size(before) > BEFORE_MAX:
             fail(f"items[{i}].before 有 {size(before)} 字，上限 {BEFORE_MAX} 字：只留看懂这条必需的那一件事")
@@ -349,6 +438,8 @@ def normalize_special(d):
         if k in d and not (isinstance(d[k], list) and all(isinstance(x, str) for x in d[k])):
             fail(f"{k} 必须是字符串数组")
     check_sources(d["sources"], "sources")
+    if d.get("art") not in ART:
+        d["art"] = "together"
     return d
 
 
@@ -455,6 +546,15 @@ def _day_cat(issue, specials):
     return "model"
 
 
+def _day_art(issue, specials):
+    """往期那一格的造型，和当天封面一致。"""
+    if specials:
+        return specials[0].get("art") or "together"
+    if issue and issue["items"]:
+        return next((it for it in issue["items"] if it["tier"] == "lead"), issue["items"][0]).get("art") or ART_DEFAULT
+    return "layers"
+
+
 def rebuild():
     issues = {x["date"]: x for x in load_all()}          # 每天一期
     specials, models = load_specials(), load_models()
@@ -476,14 +576,14 @@ def rebuild():
         stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
                       "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
-                      "cat": _day_cat(x, sps),
+                      "cat": _day_cat(x, sps), "art": _day_art(x, sps),
                       "updatedAt": max(stamps),
                       "count": len(x["items"]) if x else 0,
                       "specials": [{"slug": sp["slug"], "title": sp["title"]} for sp in sps],
                       "models": [{"slug": md["slug"], "name": md["name"]} for md in mds]})
     (ROOT / "data" / "index.json").write_text(
         json.dumps({"generatedAt": datetime.now(JST).isoformat(timespec="seconds"),
-                    "cats": CAT_STYLE, "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+                    "cats": CATS_OUT, "dates": index}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     search_index.build(pages, ROOT / "data" / "search")
 
@@ -502,7 +602,7 @@ def rebuild():
             "headline": x["headline"] if x else f'{last_md["name"]} 发布',
             "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(x["items"]) if x else 0,
-            "lead": {"cat": "model", "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
+            "lead": {"cat": "model", "art": "layers", "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
                      "summary": f'{u["where"]} {u["value"]}可用' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
             "items": [_brief(it) for it in (x["items"] if x else [])][:5],
@@ -517,7 +617,7 @@ def rebuild():
             "headline": last_sp["title"],
             "updatedAt": max([last_sp["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(items) + len(last_sp["highlights"]),
-            "lead": {"cat": last_sp["cat"], "title": last_sp["title"],
+            "lead": {"cat": last_sp["cat"], "art": last_sp.get("art") or "together", "title": last_sp["title"],
                      "summary": _clip(summ, 48), "special": last_sp["slug"]},
             "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:max(2, 5 - len(items))]] +
                       [_brief(it) for it in items])[:5],
@@ -532,11 +632,11 @@ def rebuild():
             "headline": x["headline"],
             "updatedAt": x["createdAt"],
             "count": len(items),
-            "lead": {"cat": lead["cat"], "title": lead["title"],
+            "lead": {"cat": lead["cat"], "art": lead.get("art") or ART_DEFAULT, "title": lead["title"],
                      "summary": lead.get("summary") or (first if len(first) <= 50 else first[:48] + "…")},
             "items": [_brief(it) for it in items if it is not lead][:5],
         }
-    latest["cats"] = CAT_STYLE
+    latest["cats"] = CATS_OUT
     (ROOT / "data" / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"已重建：{len(issues)} 期、{len(specials)} 份专题、{len(models)} 张新模型卡，最新 {latest['date']}")
 
@@ -546,6 +646,11 @@ def main(argv):
         fail(__doc__)
     if argv[0] == "--rebuild":
         return rebuild()
+    if argv[0] == "--art":
+        seen = recent_art()
+        for name, what in ART.items():
+            print(f"{name:<9}{what}" + (f"　［{seen[name][0]} {'头条' if seen[name][1] else '用过'}］" if name in seen else ""))
+        return
     if argv[0] == "--exists":
         sys.exit(0 if (ISSUES / f"{argv[1]}.json").exists() else 1)
     if argv[0] == "--specials":
@@ -588,6 +693,7 @@ def main(argv):
     raw = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     d = normalize(raw)
     check_repeated_updates(d)
+    check_art_repeats(d)
     dest = ISSUES / f'{d["key"]}.json'
     if dest.exists() and "--force" not in argv:
         fail(f'{d["key"]} 已存在（要覆盖请加 --force）')

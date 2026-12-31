@@ -28,7 +28,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time"
       }
-     ]
+     ],
+     "art": "voice"
     },
     {
      "cat": "model",
@@ -49,7 +50,8 @@
        "name": "9to5Google",
        "url": "https://9to5google.com/2026/12/18/gemini-helium"
       }
-     ]
+     ],
+     "art": "layers"
     },
     {
      "cat": "research",
@@ -62,7 +64,8 @@
        "name": "Google Research",
        "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini"
       }
-     ]
+     ],
+     "art": "solids"
     },
     {
      "cat": "model",

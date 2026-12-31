@@ -32,7 +32,8 @@
        "name": "9to5Mac",
        "url": "https://9to5mac.com/2026/12/02/openai-just-made-chatgpt-dots-way-more-affordable-while-vastly-expanding-availability/"
       }
-     ]
+     ],
+     "art": "gate"
     },
     {
      "cat": "model",
@@ -57,7 +58,8 @@
        "name": "Unite.AI",
        "url": "https://www.unite.ai/google-cuts-gemini-4-live-voice-and-translation-latency/"
       }
-     ]
+     ],
+     "art": "voice"
     },
     {
      "cat": "policy",
@@ -82,7 +84,8 @@
        "name": "Forbes",
        "url": "https://www.forbes.com/sites/alisondurkee/2026/12/02/jensen-huang-returns-timeline-of-the-nvidia-scandal-as-he-testifies-to-congress/"
       }
-     ]
+     ],
+     "art": "balance"
     },
     {
      "cat": "biz",
@@ -103,7 +106,8 @@
        "name": "MLQ.ai",
        "url": "https://mlq.ai/news/jeff-deans-discovery-loop-raises-a-12-billion-seed-round/"
       }
-     ]
+     ],
+     "art": "coins"
     },
     {
      "cat": "policy",

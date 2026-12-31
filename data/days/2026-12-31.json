@@ -31,7 +31,8 @@
       }
      ],
      "note": "消息出自《纽约时报》；马斯克未直接否认，称涉及的代码样本极少",
-     "before": "Grok原由马斯克的xAI开发，该公司今年2月并入SpaceX。"
+     "before": "Grok原由马斯克的xAI开发，该公司今年2月并入SpaceX。",
+     "art": "copy"
     },
     {
      "cat": "product",
@@ -51,7 +52,8 @@
        "url": "https://thenextweb.com/news/roll-call-iphone-attack-code-darksword-2000-websites"
       }
      ],
-     "note": "网站数量由ReconX统计，尚不清楚有多少手机中招"
+     "note": "网站数量由ReconX统计，尚不清楚有多少手机中招",
+     "art": "pierce"
     },
     {
      "cat": "policy",
@@ -75,7 +77,8 @@
        "url": "https://www.msn.com/en-us/news/other/after-weeks-of-speculation-nsa-identifies-vulnerable-cryptographic-algorithms/ar-AA2kDW9l"
       }
      ],
-     "before": "12月初，OpenAI和Anthropic证实，其未发布的AI模型帮助发现了常用加密的数学弱点。"
+     "before": "12月初，OpenAI和Anthropic证实，其未发布的AI模型帮助发现了常用加密的数学弱点。",
+     "art": "swap"
     },
     {
      "cat": "product",
@@ -94,7 +97,8 @@
        "url": "https://larryferlazzo.edublogs.org/2026/12/04/google-unveils-pillowfort-an-impressive-easy-way-for-ell-teachers-to-create-language-learning-video-games-for-students/"
       }
      ],
-     "note": "学习效果未经研究检验，推荐出自教师个人试用"
+     "note": "学习效果未经研究检验，推荐出自教师个人试用",
+     "art": "build"
     },
     {
      "cat": "policy",

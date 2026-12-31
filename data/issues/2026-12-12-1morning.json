@@ -26,7 +26,8 @@
      "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode"
     }
    ],
-   "impact": "以前要先转成文字，现在能直接听录音、看视频：比如上传一段课堂录像，问它哪里语气变了、谁在走神。Plus起可用；接下来留意基于它做出的音视频新功能。"
+   "impact": "以前要先转成文字，现在能直接听录音、看视频：比如上传一段课堂录像，问它哪里语气变了、谁在走神。Plus起可用；接下来留意基于它做出的音视频新功能。",
+   "art": "layers"
   },
   {
    "cat": "policy",
@@ -43,7 +44,8 @@
      "name": "The Decoder",
      "url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold"
     }
-   ]
+   ],
+   "art": "clock"
   },
   {
    "cat": "research",

@@ -25,7 +25,8 @@
       }
      ],
      "summary": "轨道级火箭首次整枚回收，两级都将再次飞行。",
-     "impact": "眼下对普通人没有直接变化。若两级能很快复飞，发射成本会明显下降，星链新卫星铺得更快；NASA用它送人登月，还要先验证在轨加注燃料。"
+     "impact": "眼下对普通人没有直接变化。若两级能很快复飞，发射成本会明显下降，星链新卫星铺得更快；NASA用它送人登月，还要先验证在轨加注燃料。",
+     "art": "orbit"
     },
     {
      "cat": "policy",
@@ -43,7 +44,8 @@
        "url": "https://www.cbssports.com/college-football/news/congress-protect-college-sports-act-trump-ncaa/"
       }
      ],
-     "impact": "普通留学申请不受影响。若签署，靠体育特长申请美国大学的学生名额会变少，网球、冰球、男足、女子高尔夫最明显，这些项目一级联盟新生里国际生曾超过三分之一。"
+     "impact": "普通留学申请不受影响。若签署，靠体育特长申请美国大学的学生名额会变少，网球、冰球、男足、女子高尔夫最明显，这些项目一级联盟新生里国际生曾超过三分之一。",
+     "art": "narrow"
     },
     {
      "cat": "model",
@@ -60,7 +62,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work"
       }
-     ]
+     ],
+     "art": "clock"
     },
     {
      "cat": "policy",
@@ -73,7 +76,8 @@
        "name": "纽约时报（GV Wire转载）",
        "url": "https://gvwire.com/2026/12/22/nvidia-chips-powered-iranian-drones-that-attacked-american-forces/"
       }
-     ]
+     ],
+     "art": "chip"
     },
     {
      "cat": "policy",
