@@ -1,8 +1,8 @@
 // Signal · 桌面小组件（Scriptable）
 // 用法：在 Scriptable 里新建脚本，整段粘贴，命名为「Signal」。
 // 然后长按主屏 → 添加小组件 → Scriptable → 选尺寸 → 编辑小组件 → Script 选「Signal」。
-// 和网页同一套：头条是一面分类色的墙，墙上一件白色造型，标题写在上面；大号下面的四条在白纸上只用细线隔开。字号只用 11 / 13 / 15 / 17 / 23，日期写成「12月20日」。
-// 小号和中号：头条；大号：上面头条、下面四条。锁屏也能用。点小组件打开网页。
+// 和网页同一套：头条是一面分类色的墙，墙上一件白色造型，标题写在上面；其余新闻在旁边或下面的白纸上，只用细线隔开。字号只用 11 / 13 / 15 / 17 / 23，日期写成「12月20日」。
+// 小号：头条；中号：左边头条、右边三条；大号：上面头条、下面四条。锁屏也能用。点小组件打开网页。
 
 const SITE = "https://y8553291-netizen.github.io/signal-brief/";
 
@@ -43,7 +43,7 @@ async function getData() {
     return fm.fileExists(cachePath) ? JSON.parse(fm.readString(cachePath)) : null;
   }
 }
-// 头条的画面：m 是横的（中号和大号），s 是方的（小号）。下载过的留在缓存里；拿不到就只有底色，字照常显示
+// 头条的画面：m 是横的（大号），s 是方的（小号和中号）。下载过的留在缓存里；拿不到就只有底色，字照常显示
 async function getArt(lead, kind) {
   const name = `${/^[a-z]+$/.test(lead.art || "") ? lead.art : "bowl"}-${CATS[lead.cat] ? lead.cat : "model"}-${kind}.jpg`;
   const path = fm.joinPath(fm.cacheDirectory(), "signal-art-" + name);
@@ -90,13 +90,15 @@ const fit = (t, k = 0.8) => { t.minimumScaleFactor = k; return t; };
 
 // 封面。横的：左边是分类、日期和标题，右边是画面；方的：画面在上，标题在下
 function cover(parent, lead, title, dateLabel, img, size, square) {
-  const p = parent.addStack();
+  let p = parent.addStack();
   p.size = size;
-  // 小号和中号整个小组件就是封面，画面铺在小组件上；大号只铺在上面这一块
-  const box = size.height ? p : parent;
+  // 小号整个小组件就是封面，画面铺在小组件上；中号和大号只铺在封面这一块
+  const box = size.width || size.height ? p : parent;
   box.backgroundColor = new Color(cat(lead.cat)[3]);
   if (img) box.backgroundImage = img;
-  p.setPadding(14, 16, 14, 14);
+  // 限定了宽度时把留白放在里面一层，免得留白把封面撑宽
+  if (size.width) p = p.addStack();
+  p.setPadding(14, size.width ? 14 : 16, 14, size.width ? 6 : 14);
   p.layoutVertically();
   const line = (s, font, lines, width) => {
     const r = p.addStack();
@@ -108,12 +110,12 @@ function cover(parent, lead, title, dateLabel, img, size, square) {
   if (square) p.addSpacer();
   if (!square || dateLabel) line(square ? dateLabel : `${kick(lead)}　${dateLabel}`, Font.boldSystemFont(square ? 11 : 13), 1);
   if (!square) p.addSpacer();
-  line(title, Font.heavySystemFont(square ? 17 : 23), square ? 3 : 4, square ? 0 : 178);
+  line(title, Font.heavySystemFont(square ? 17 : 23), square && title.length <= 22 ? 3 : 4, square ? 0 : 178);
   return p;
 }
 
-// 其余新闻：分类名用自己的颜色，只用细线隔开，上下间距平均分
-function rows(parent, items, size) {
+// 其余新闻：分类名用自己的颜色，只用细线隔开，上下间距平均分。narrow 是中号右边那一栏，地方窄，分类名换成一个同色的小方块
+function rows(parent, items, size, narrow) {
   items.forEach((it, i) => {
     if (i) {
       parent.addSpacer();
@@ -127,11 +129,45 @@ function rows(parent, items, size) {
     const r = parent.addStack();
     r.layoutHorizontally();
     const c = cat(it.cat);
-    text(r, c[2], Font.boldSystemFont(size - 2), Color.dynamic(new Color(c[0]), new Color(c[1])), 1);
-    r.addSpacer(10);
-    fit(text(r, it.title, Font.semiboldSystemFont(size), C.ink, 2), 0.85);
+    const tint = Color.dynamic(new Color(c[0]), new Color(c[1]));
+    if (narrow) {
+      const m = r.addStack();
+      m.layoutVertically();
+      m.addSpacer(5);
+      const q = m.addStack();
+      q.size = new Size(6, 6);
+      q.backgroundColor = tint;
+      r.addSpacer(7);
+    } else {
+      text(r, c[2], Font.boldSystemFont(size - 2), tint, 1);
+      r.addSpacer(10);
+    }
+    fit(text(r, it.title, Font.semiboldSystemFont(size), C.ink, narrow || 2), 0.85);
     r.addSpacer();
   });
+}
+
+// 中号右边放几条、多大字：先估每条占几行，三条都在两行内就放三条，放不下先小一号，再不行少放一条，标题始终完整
+const COVER = 140;
+function side(items, most) {
+  const s = Device.screenSize(), sw = Math.min(s.width, s.height);
+  // 各种屏幕上中号小组件的宽度（iPad 按最窄的算）
+  const full = sw > 500 ? 305 : sw >= 414 ? 360 : sw >= 390 ? 338 : sw >= 360 ? 321 : 292;
+  const room = full - COVER - 14 - 14 - 13 - 4;
+  // 英文单词和数字不拆开，标点不放行首，按每个字母 0.62 个字宽估
+  const lines = (t, size) => {
+    let n = 1, x = 0;
+    for (const k of t.match(/([\x21-\x7e]+|.)[，。、：；？！）》」”]*/g) || []) {
+      const wide = [...k].reduce((a, ch) => a + (ch.charCodeAt(0) < 127 ? 0.62 : 1), 0);
+      if (x + wide > room / size) { n++; x = 0; }
+      x += wide;
+    }
+    return n;
+  };
+  // [条数, 字号, 行数]，从最想要的往下试
+  const [n, size, limit] = [[most, 13, 2], [most, 12, 2], [2, 13, 3], [2, 12, 3]]
+    .find(([n, z, l]) => items.slice(0, n).every((it) => lines(it.title, z) <= l)) || [1, 13, 5];
+  return [items.slice(0, n), size, limit];
 }
 
 async function build() {
@@ -179,14 +215,26 @@ async function build() {
   if (lead.model) w.url = `${SITE}?d=${lead.date || data.date}&m=${lead.model}`;
   else if (lead.special) w.url = `${SITE}?d=${data.date}&s=${lead.special}`;
 
-  const img = await getArt(lead, fam === "small" ? "s" : "m");
+  const img = await getArt(lead, fam === "small" || fam === "medium" ? "s" : "m");
 
   if (fam === "small") {
     cover(w, lead, title, isStale(data.date) ? date : "", img, new Size(0, 0), true);
     return w;
   }
   if (fam === "medium") {
-    cover(w, lead, title, date, img, new Size(0, 0));
+    const root = w.addStack();
+    root.layoutHorizontally();
+    cover(root, lead, title, "", img, new Size(COVER, 0), true);
+    const b = root.addStack();
+    b.layoutVertically();
+    b.setPadding(14, 14, 14, 14);
+    // 断更提示放在右边最上面，占掉一条新闻的位置，不压画面
+    const stale = isStale(data.date);
+    if (stale) {
+      text(b, date, Font.semiboldSystemFont(11), C.sub, 1);
+      b.addSpacer();
+    }
+    rows(b, ...side(data.items, stale ? 2 : 3));
     return w;
   }
 
