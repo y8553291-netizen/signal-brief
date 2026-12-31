@@ -25,7 +25,8 @@
      "name": "The Verge",
      "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
     }
-   ]
+   ],
+   "art": "cursor"
   },
   {
    "cat": "biz",
@@ -54,7 +55,8 @@
      "name": "Reuters（Zawya转载）",
      "url": "https://www.zawya.com/en/special-coverage/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes-2900937"
     }
-   ]
+   ],
+   "art": "inspect"
   },
   {
    "cat": "policy",
@@ -67,7 +69,8 @@
      "name": "OpenAI 官网",
      "url": "https://openai.com/index/violence-interventions-in-chatgpt"
     }
-   ]
+   ],
+   "art": "talk"
   },
   {
    "cat": "research",
@@ -84,7 +87,8 @@
      "name": "Wired",
      "url": "https://www.wired.com/story/openai-power-users-water-and-energy-use"
     }
-   ]
+   ],
+   "art": "rack"
   },
   {
    "cat": "product",

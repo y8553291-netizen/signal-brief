@@ -21,7 +21,8 @@
      "name": "The Verge",
      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
     }
-   ]
+   ],
+   "art": "split"
   },
   {
    "cat": "policy",
@@ -42,7 +43,8 @@
      "name": "EdSurge",
      "url": "https://www.edsurge.com/news/google-reverses-course-and-will-allow-schools-to-separate-ai-from-search"
     }
-   ]
+   ],
+   "art": "coins"
   },
   {
    "cat": "model",
@@ -59,7 +61,8 @@
      "name": "TechCrunch",
      "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model"
     }
-   ]
+   ],
+   "art": "layers"
   },
   {
    "cat": "model",
@@ -72,7 +75,8 @@
      "name": "Google",
      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
     }
-   ]
+   ],
+   "art": "voice"
   },
   {
    "cat": "research",

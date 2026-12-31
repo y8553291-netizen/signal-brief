@@ -29,7 +29,8 @@
       }
      ],
      "summary": "特朗普三天内再改口：不签芯片出口管制法案，但任其自动成为法律",
-     "impact": "日常用AI暂不受影响。生效后，最先进AI芯片更难卖到中国，并要建立芯片定位机制防走私；若中国按警告反制，全球芯片供应和价格可能受波及。"
+     "impact": "日常用AI暂不受影响。生效后，最先进AI芯片更难卖到中国，并要建立芯片定位机制防走私；若中国按警告反制，全球芯片供应和价格可能受波及。",
+     "art": "gate"
     },
     {
      "cat": "policy",
@@ -46,7 +47,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
       }
-     ]
+     ],
+     "art": "lock"
     },
     {
      "cat": "research",
@@ -63,7 +65,8 @@
        "name": "Startup Fortune",
        "url": "https://startupfortune.com/openai-says-its-ai-proved-the-strong-birch-and-swinnerton-dyer-conjecture/"
       }
-     ]
+     ],
+     "art": "solids"
     },
     {
      "cat": "policy",

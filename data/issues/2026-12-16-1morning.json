@@ -25,7 +25,8 @@
      "name": "Tech Times",
      "url": "https://www.techtimes.com/articles/332605/20261215/apple-intelligence-launches-china-alibaba-qwen-behind-sign-siri-ai-withheld.htm"
     }
-   ]
+   ],
+   "art": "device"
   },
   {
    "cat": "product",
@@ -46,7 +47,8 @@
      "name": "9to5Google",
      "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail"
     }
-   ]
+   ],
+   "art": "cursor"
   },
   {
    "cat": "policy",
@@ -63,7 +65,8 @@
      "name": "Quartz",
      "url": "https://qz.com/openai-federal-ai-agency-global-body-proposal-121526"
     }
-   ]
+   ],
+   "art": "balance"
   },
   {
    "cat": "biz",
@@ -80,7 +83,8 @@
      "name": "The Decoder",
      "url": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china"
     }
-   ]
+   ],
+   "art": "shut"
   },
   {
    "cat": "policy",

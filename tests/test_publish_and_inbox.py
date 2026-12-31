@@ -94,7 +94,8 @@ class PublishTests(DataTestCase):
         self.assertIn("已重建：1 期", self.run_main("--rebuild"))
         index = self.read_json(self.data / "index.json")
         self.assertEqual(index["dates"][0]["date"], self.day)
-        self.assertEqual(index["cats"], add_issue.CAT_STYLE)
+        self.assertEqual({k: v[:4] for k, v in index["cats"].items()}, add_issue.CAT_STYLE)
+        self.assertTrue(all(len(v) == 9 for v in index["cats"].values()))  # 旧版 Mac 小组件要 9 个值才认
         self.assertEqual(self.read_json(self.data / "days" / f"{self.day}.json")["issues"], [issue])
         found = self.read_json(self.data / "search" / f"{self.day[:7]}.json")  # 发刊时搜索数据一起更新
         self.assertEqual([e["t"] for e in found if e["k"] == "item"], [it["title"] for it in issue["items"]])
@@ -102,6 +103,26 @@ class PublishTests(DataTestCase):
         self.assertEqual(latest["lead"]["title"], "量子研究新进展")
         self.assertEqual(latest["items"], [{"cat": "product", "title": "次要动态", "tier": "brief"}])
         self.assertEqual(set(latest["cats"]), add_issue.CATS)
+
+    def test_art_falls_back_and_reaches_widget(self):
+        out = self.publish()                                   # 漏写造型：照常发刊，用中性的
+        self.assertIn("提醒：", out)
+        self.assertEqual(self.read_json(self.issues / f"{self.key}.json")["items"][0]["art"], "bowl")
+        self.assertEqual(self.read_json(self.data / "index.json")["dates"][0]["art"], "bowl")
+        items = [dict(it, art="orbit") for it in self.issue["items"]]
+        self.assertNotIn("提醒：", self.publish({**self.issue, "items": items}, "--force"))
+        issue = self.read_json(self.issues / f"{self.key}.json")
+        self.assertEqual([it.get("art") for it in issue["items"]], ["orbit", None])   # 更多动态不配图
+        self.assertEqual(self.read_json(self.data / "latest.json")["lead"]["art"], "orbit")
+        items = [dict(it, art="不存在") for it in self.issue["items"]]
+        self.assertIn("不在造型库里", self.publish({**self.issue, "items": items}, "--force"))
+
+    def test_every_art_has_pictures_in_all_colors(self):
+        art = Path(add_issue.__file__).resolve().parent.parent / "art"
+        for name in add_issue.ART:
+            for cat in add_issue.CATS:
+                for f in (f"{name}-{cat}.webp", f"w/{name}-{cat}-m.jpg", f"w/{name}-{cat}-s.jpg"):
+                    self.assertTrue((art / f).is_file(), f)
 
     def test_future_created_at_is_clamped_to_now(self):
         before = datetime.now(JST).replace(microsecond=0)

@@ -29,7 +29,8 @@
        "name": "Business Insider",
        "url": "https://www.businessinsider.com/anthropic-claude-desktop-app-test-privacy-backlash-2026-12"
       }
-     ]
+     ],
+     "art": "louvre"
     },
     {
      "cat": "research",
@@ -47,7 +48,8 @@
        "name": "The Brighter Side of News",
        "url": "https://www.thebrighterside.news/post/stand-up-comedy-helps-adult-esl-learners-explore-english-sarcasm-idioms-and-culture/"
       }
-     ]
+     ],
+     "art": "talk"
     },
     {
      "cat": "research",
@@ -61,7 +63,8 @@
        "name": "Larry Ferlazzo",
        "url": "https://larryferlazzo.edublogs.org/2026/12/28/show-say-do-tick-seems-like-a-potentially-useful-exercise-to-regularly-do-in-ell-or-any-classrooms/"
       }
-     ]
+     ],
+     "art": "book"
     },
     {
      "cat": "product",
@@ -79,7 +82,8 @@
        "name": "MacRumors",
        "url": "https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/"
       }
-     ]
+     ],
+     "art": "imprint"
     },
     {
      "cat": "policy",

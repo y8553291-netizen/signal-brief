@@ -25,7 +25,8 @@
        "url": "https://axios.com/2026/12/18/commerce-department-entity-list-nvidia-howard-lutnick"
       }
      ],
-     "impact": "普通用户用AI服务暂不受影响。若众议院通过并签署，英伟达等厂商的先进芯片要带位置追踪，中国企业更难拿到算力，海外数据中心和经销商的合规成本也会上升。"
+     "impact": "普通用户用AI服务暂不受影响。若众议院通过并签署，英伟达等厂商的先进芯片要带位置追踪，中国企业更难拿到算力，海外数据中心和经销商的合规成本也会上升。",
+     "art": "check"
     },
     {
      "cat": "research",
@@ -42,7 +43,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics"
       }
-     ]
+     ],
+     "art": "solids"
     },
     {
      "cat": "policy",

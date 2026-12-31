@@ -29,7 +29,8 @@
        "name": "TechCrunch",
        "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills"
       }
-     ]
+     ],
+     "art": "layers"
     },
     {
      "cat": "policy",
@@ -50,7 +51,8 @@
        "name": "Al Jazeera",
        "url": "https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal"
       }
-     ]
+     ],
+     "art": "check"
     },
     {
      "cat": "research",
@@ -71,7 +73,8 @@
        "name": "TechCrunch",
        "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence"
       }
-     ]
+     ],
+     "art": "drift"
     },
     {
      "cat": "model",
@@ -92,7 +95,8 @@
        "name": "The Decoder",
        "url": "https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models"
       }
-     ]
+     ],
+     "art": "gate"
     },
     {
      "cat": "model",

@@ -29,7 +29,8 @@
      "name": "OpenSSH GitHub",
      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
     }
-   ]
+   ],
+   "art": "narrow"
   },
   {
    "cat": "policy",
@@ -54,7 +55,8 @@
      "name": "Fox Business",
      "url": "https://www.foxbusiness.com/politics/cia-director-pressed-nvidia-ceo-jensen-huangs-security-clearance-china-concerns"
     }
-   ]
+   ],
+   "art": "balance"
   },
   {
    "cat": "policy",
@@ -71,7 +73,8 @@
      "name": "The Korea Times（引述韩联社）",
      "url": "https://www.koreatimes.co.kr/southkorea/education/20261206/govt-to-provide-free-access-to-paid-versions-of-generative-ai-services-for-university-students"
     }
-   ]
+   ],
+   "art": "coins"
   },
   {
    "cat": "policy",
@@ -84,7 +87,8 @@
      "name": "The Guardian",
      "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai"
     }
-   ]
+   ],
+   "art": "shut"
   },
   {
    "cat": "research",

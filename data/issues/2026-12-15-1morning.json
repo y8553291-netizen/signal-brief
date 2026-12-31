@@ -25,7 +25,8 @@
      "name": "The Verge",
      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
     }
-   ]
+   ],
+   "art": "cursor"
   },
   {
    "cat": "product",
@@ -46,7 +47,8 @@
      "name": "Wired",
      "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent"
     }
-   ]
+   ],
+   "art": "gate"
   },
   {
    "cat": "product",
@@ -67,7 +69,8 @@
      "name": "The Verge",
      "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability"
     }
-   ]
+   ],
+   "art": "device"
   },
   {
    "cat": "policy",

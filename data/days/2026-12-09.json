@@ -32,7 +32,8 @@
        "name": "The Guardian",
        "url": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption"
       }
-     ]
+     ],
+     "art": "shut"
     },
     {
      "cat": "policy",
@@ -57,7 +58,8 @@
        "name": "Forbes（引述《纽约时报》）",
        "url": "https://www.forbes.com/sites/saradorn/2026/12/08/megaspeed-executives-were-in-contact-with-chinese-spy-agency-report-says/"
       }
-     ]
+     ],
+     "art": "chip"
     },
     {
      "cat": "policy",
@@ -78,7 +80,8 @@
        "name": "The Guardian",
        "url": "https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith"
       }
-     ]
+     ],
+     "art": "gate"
     },
     {
      "cat": "product",
@@ -99,7 +102,8 @@
        "name": "TNW",
        "url": "https://thenextweb.com/news/google-nano-banana-3-image-model-layers-object-editing"
       }
-     ]
+     ],
+     "art": "lens"
     },
     {
      "cat": "product",

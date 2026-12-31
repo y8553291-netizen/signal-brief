@@ -25,7 +25,8 @@
       }
      ],
      "summary": "前几天还暗示可能否决，签署时间未定；中方称将坚决反制。",
-     "impact": "日常用AI工具不受直接影响。若法案生效后中国真的限制稀土出口，依赖稀土磁体的各类产品会受波及；AMD、博通、ASML的海外销售也可能受损。"
+     "impact": "日常用AI工具不受直接影响。若法案生效后中国真的限制稀土出口，依赖稀土磁体的各类产品会受波及；AMD、博通、ASML的海外销售也可能受损。",
+     "art": "check"
     },
     {
      "cat": "policy",
@@ -43,7 +44,8 @@
        "url": "https://www.macrumors.com/2026/12/24/dutch-court-halts-sales-meta-ray-ban-oakley/"
       }
      ],
-     "impact": "目前只限荷兰，已售出的眼镜不用改。若上诉失败、其他欧洲国家跟进，带摄像头的眼镜可能要换上更醒目的录制提示才能卖，传闻中的苹果眼镜也绕不开。"
+     "impact": "目前只限荷兰，已售出的眼镜不用改。若上诉失败、其他欧洲国家跟进，带摄像头的眼镜可能要换上更醒目的录制提示才能卖，传闻中的苹果眼镜也绕不开。",
+     "art": "lens"
     },
     {
      "cat": "research",
@@ -64,7 +66,8 @@
        "name": "TechXplore（AFP）",
        "url": "https://techxplore.com/news/2026-12-openai-reveals-virtual-agents.html"
       }
-     ]
+     ],
+     "art": "inspect"
     },
     {
      "cat": "policy",
