@@ -78,13 +78,10 @@ h2{text-wrap:balance}h3{text-wrap:pretty}
 
 /* 顶栏 */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
-.logo{display:inline-flex;align-items:center;gap:7px;font:700 1.1875rem/1 var(--sans);letter-spacing:-.01em}
-/* 标志：三个从大到小的点，对应头条、必看、其余动态 */
-.mark{display:inline-flex;align-items:center;gap:3px}
-.mark i{display:block;border-radius:50%;background:currentColor;width:9px;height:9px}
-.cov .logo{color:var(--c4)}
-.mark i:nth-child(2){width:6px;height:6px}
-.mark i:nth-child(3){width:3.5px;height:3.5px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:700 1.1875rem/1 var(--sans);letter-spacing:-.01em}
+/* 标志就是 icon.svg：颜色固定，自带深色底，不随头条变色。细边让它在深色页面上也有轮廓 */
+.mark{display:block;width:28px;height:28px;flex:none}
+.cov .logo{color:#fff}
 .nav{display:flex;align-items:center;font:600 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:calc(var(--s3)*-1)}
 .nav button{width:36px;height:44px;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 .nav button::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:translateX(2px) rotate(45deg)}
@@ -353,7 +350,7 @@ try{if(CSS.supports("-webkit-touch-callout","none")&&!/[?&]q=/.test(location.sea
 <div class="page" id="page">
   <header class="cover" id="cover">
     <div class="bar">
-      <h1 class="logo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Signal</h1>
+      <h1 class="logo"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#131821"/><rect x="5" y="5" width="502" height="502" rx="109" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10"/><circle cx="178" cy="256" r="74" fill="#2997ff"/><circle cx="310" cy="256" r="48" fill="#bf5af2"/><circle cx="398" cy="256" r="29" fill="#ff9f0a"/></svg>Signal</h1>
       <div class="nav">
         <button type="button" id="prev" aria-label="前一天" disabled>‹</button>
         <span id="date">　</span>
