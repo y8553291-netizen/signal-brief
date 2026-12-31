@@ -54,6 +54,9 @@ html{-webkit-text-size-adjust:100%;background:var(--ground)}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--t-body)/var(--lh-body) var(--sans);-webkit-font-smoothing:antialiased;
   text-autospace:normal;text-spacing-trim:normal;overflow-x:clip}
 [hidden]{display:none!important}
+/* iPhone 上 body 的背景是顶部状态栏的颜色，关掉整页回弹，免得滑到底时露出来 */
+@supports (-webkit-touch-callout:none){html{overscroll-behavior-y:none}}
+.strip{position:fixed;inset:0 0 auto;height:16px;z-index:9;pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
 h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
 a,button,summary{transition:opacity var(--dur) var(--ease),background-color var(--dur) var(--ease)}
@@ -258,7 +261,7 @@ a.up-row:hover .up-t{color:var(--link)}
 @keyframes skel{to{opacity:.4}}
 
 /* 搜索：代替当天页面的一层，没输入时按月排出全部往期的小封面。黄色底只表示命中的词 */
-#search{display:flex;flex-direction:column;gap:var(--s4);max-width:860px;margin-inline:auto;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) var(--s16)}
+#search{display:flex;flex-direction:column;gap:var(--s4);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) var(--s16)}
 .q{display:flex;align-items:center;gap:var(--s3)}
 .q label{flex:1;display:flex;align-items:center;background:var(--sheet);border-radius:var(--r-m);corner-shape:squircle;height:48px;padding-inline:var(--s4)}
 .q label:focus-within{outline:2px solid var(--link);outline-offset:-2px}
@@ -308,35 +311,45 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
 .rise #head > *,.rise .body > *{animation:rise .32s var(--ease)}
 
 @media (min-width:900px){
-  :root{--t-lead:1.125rem;--t-h2:1.5625rem;--t-cover:clamp(3.125rem,5.4vw,5rem);--lh-cover:1.14;--gut:max(48px,calc((100vw - 1240px)/2))}
-  #search{--gut:var(--s10)}
+  /* 版面铺满窗口，两边只留 4% 左右。窗口越宽字越大（1280 时 16px，1920 时 19px，2560 时 22px），行就不会太长 */
+  :root{--t-lead:1.125rem;--t-h2:1.5625rem;--t-cover:clamp(3.125rem,5.4vw,5rem);--lh-cover:1.14;--gut:max(48px,4vw);--col:3.5rem}
+  html{font-size:clamp(100%,calc(62.5% + .47vw),150%)}
   .cover{padding-top:20px}
   .cover.cov{background:linear-gradient(150deg,var(--c1),var(--c2) 62%,var(--c3) 112%)}
   .page.on .cover{padding-bottom:100px}
   .kick{font-size:var(--t-body);margin-top:clamp(48px,11vh,124px)}
   #head h2{max-width:14em}
   /* 封面正文两栏：左边发生了什么，右边怎么用、影响或图 */
-  .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) 56px;align-items:start;margin-top:28px}
+  .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--col);align-items:start;margin-top:28px}
+  /* 右边没有内容时，正文自己放宽 */
+  .txt > :only-child{grid-column:1/-1;max-width:46em}
   .txt > div + div{margin-top:0}
+  .wall{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:14px}
+  .res .more p{max-width:46em}
   .stats{margin-top:28px}.stats div + div{margin-left:var(--s8);padding-left:var(--s8)}
   .page.on .body > *{padding-top:52px;padding-bottom:60px}
   .page.on .low{padding-top:44px}
-  .musts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px}
+  .musts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px var(--col)}
   .musts > * + *{margin-top:0;padding-top:0;border-top:0}
-  .musts > :only-child{max-width:44rem}
+  /* 只有一条重点新闻时，标题在左、正文在右，占满一行 */
+  .musts > .story:only-child{columns:2;column-gap:var(--col)}
+  .musts > .story:only-child > h3 + *{break-before:column;margin-top:0}
   .low{gap:52px}
   /* 更多动态左选右看，功能更新按产品分列 */
   .sec .rows{display:none}
-  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col)}
   .picks{margin-left:calc(var(--s3)*-1)}
-  .ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 56px;align-items:start}
+  .ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 var(--col);align-items:start}
+  .ups > :only-child{grid-column:1/-1;columns:2;column-gap:var(--col)}.ups > :only-child > .up-p{column-span:all}.ups > :only-child > .up-row{break-inside:avoid}
   .ups .up-g + .up-g{margin-top:0}
-  .trio{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px 56px}.trio > .end{grid-column:1/-1}
+  .trio{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px var(--col)}.trio > .end{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*,.page.on{transition:none!important;animation:none!important}.row::details-content{transition:none!important}}
 </style>
 </head>
 <body>
+<script>/* 手机顶部状态栏先用上次的颜色，说明见 barColor */
+try{if(CSS.supports("-webkit-touch-callout","none")&&!/[?&]q=/.test(location.search))document.body.style.backgroundColor=localStorage.getItem("bar")||""}catch(e){}</script>
 <div class="page" id="page">
   <header class="cover" id="cover">
     <div class="bar">
@@ -448,13 +461,22 @@ function setCover(c){
   const now=[selDate,selSpecial,selModel].join();
   if(now!==shown){page.classList.remove("rise");void page.offsetWidth;page.classList.add("rise");shown=now}
 }
-// 浏览器状态栏用封面最上面的颜色
+// 手机顶部状态栏和浏览器边框用封面最上面的颜色
+const IOS=CSS.supports("-webkit-touch-callout","none");
 let baseBar=null,shown="";
 function barColor(cat){
   const metas=[...document.querySelectorAll('meta[name="theme-color"]')],css=getComputedStyle(document.documentElement);
   baseBar=baseBar||metas.map(m=>m.content);
   const v=n=>css.getPropertyValue(n).trim(),c=cat&&(v(`--${cat}-1`)||v("--model-1"));
   metas.forEach((m,i)=>{m.content=c||baseBar[i]});
+  if(!IOS)return;
+  // iPhone 和 iPad（系统 26 起）不看 theme-color，顶部那一条取 body 的背景色，而且只在页面打开、或顶上多出或少掉一个固定元素时才重新取。
+  // 所以换颜色时放一条同色的细条，两帧后拿掉。记住颜色，下次一打开就是对的
+  document.body.style.backgroundColor=c||"";
+  try{if(c)localStorage.setItem("bar",c)}catch(e){}
+  const strip=h("div",{class:"strip","aria-hidden":"true",style:"background:"+(c||"var(--ground)")});
+  document.body.append(strip);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>strip.remove()));
 }
 // 封面上的一行小字：第一段是标签，后面跟着公司和日期
 const kick=(s,tag)=>{const [a,...b]=s.split(" · ");return h(tag,{class:tag==="span"?"kick":""},h("b",{class:"tag"},a),b.join(" · "))};
@@ -595,11 +617,13 @@ function render(dayObj){
   const lead=items[0], must=items.filter(it=>it!==lead&&it.tier!=="brief"), rest=items.filter(it=>it!==lead&&it.tier==="brief");
   // 封面：有发布会专题的日子放发布会，头条退到白纸第一条；平时放头条，头条就是新模型时把它的参数一起放上来
   const cat=(lead||{}).cat,mine=sp0?null:models.find(m=>about(lead,m));
+  // 「仅一家报道」带底框，右边空着时放到右边
+  const alone=!!lead&&lead.level==="single"&&!lead.chart&&!extra(lead);
   if(!day.length&&!sp0&&md0){renderModel(md0,dayObj,true);return}
   if(sp0)setCover({cat:sp0.cat,kick:"发布会 · "+sp0.org,title:sp0.title,txt:h("p",{},sp0.summary),side:[h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
     more:pill(`看全部 ${sp0.highlights.length} 项发布`,()=>go(sp0.date,sp0.slug))});
   else if(day.length)setCover({cat,kick:mine?"新模型 · "+mine.org:catName(cat),title:day[0].headline||(lead||{}).title||"",
-    stats:mine&&stats(mine),txt:lead?[pre(lead),h("p",{},lead.body),src(lead.sources,lead)].filter(Boolean):null,side:lead?[chart(lead.chart),extra(lead)].filter(Boolean):null,card:!!(lead&&(lead.chart||lead.use||lead.impact)),more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
+    stats:mine&&stats(mine),txt:lead?[pre(lead),h("p",{},lead.body),alone?null:src(lead.sources,lead)].filter(Boolean):null,side:lead?[chart(lead.chart),extra(lead),alone?src(lead.sources,lead):null].filter(Boolean):null,card:!!(lead&&(lead.chart||lead.use||lead.impact)),more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
   else setCover(null);
   const low=[
     rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),moreBlock(rest)):null,
