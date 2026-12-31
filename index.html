@@ -70,8 +70,9 @@ a,button,summary{transition:opacity var(--dur) var(--ease)}
 .cov :focus-visible,.pane :focus-visible{outline-color:#fff}
 /* 断行：避免一个字单独掉到最后一行；日期和界面元素不加中英间距，保持「12月20日」紧凑 */
 p,li,.t,.up-t{text-wrap:pretty}
-h2,h3,h4{text-wrap:balance}
-.nav,.kick,.cat,.d,.up-d,.scan,.stale,.tile small,#head h2{text-autospace:no-autospace}
+h2,h3,h4,.row:not(.up) .t,.tile span{text-wrap:balance}
+.nav,.kick,.cat,.d,.up-d,.stale,.back,.tile small,#head h2,.res h3{text-autospace:no-autospace}
+.hang{text-indent:-.5em}
 #head h2,.sec > h3,.story h3,.md > h3,.pane h4,.sp-card h3,.res h3{font-family:var(--serif);font-weight:900;line-height:var(--lh-title)}
 
 /* 分类名：纸上用分类色的粗体字，不加底 */
@@ -132,7 +133,7 @@ h2,h3,h4{text-wrap:balance}
 .pic + .tx{margin-top:var(--s4)}
 .story h3{margin-top:2px;font-size:var(--t-h2)}
 .tx > * + p,.tx > * + .chart,.tx > * + .src{margin-top:var(--s3)}
-.use,.imp{padding-top:10px;border-top:3px solid var(--k);font-weight:500}
+.use,.imp{padding-top:10px;border-top:3px solid var(--k)}
 .imp b,.use b{display:block;font-size:var(--t-foot);font-weight:700;color:var(--k)}
 .tx > .use,.tx > .imp{margin-top:var(--s4)}
 /* 前情：没赶上前一条新闻的人先看这一句 */
@@ -158,7 +159,7 @@ h2,h3,h4{text-wrap:balance}
 /* 可展开的一行：更多动态、搜索结果 */
 .row{border-top:1px solid var(--line)}
 .sec .rows > :first-child{border-top:0}
-.row summary{list-style:none;display:flex;gap:var(--s4);padding-block:14px;cursor:pointer;line-height:1.55}
+.row summary{list-style:none;display:flex;align-items:baseline;gap:var(--s4);padding-block:14px;cursor:pointer;line-height:1.55}
 .row summary::-webkit-details-marker{display:none}
 .row .cat{flex:none}
 .row .t{flex:1;font-weight:700}
@@ -225,7 +226,7 @@ a.up-row:hover .up-t{text-decoration:underline;text-underline-offset:3px}
 .md > h3{font-size:var(--t-h2)}
 .md > p{color:var(--sub);margin-top:var(--s1)}
 .md-lad{display:grid;grid-template-columns:1.2rem minmax(0,9.4em) minmax(0,1fr) 2.6rem;gap:var(--s3);align-items:center;margin-top:var(--s5)}
-.md-lad .r{color:var(--sub);font-variant-numeric:tabular-nums;text-align:right}
+.md-lad .r{color:var(--sub);font-variant-numeric:tabular-nums}
 .md-lad .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-lad .track i{display:block;height:12px;background:var(--md-old)}
 .md-lad .s{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -253,8 +254,8 @@ a.up-row:hover .up-t{text-decoration:underline;text-underline-offset:3px}
 .q input{flex:1;border:0;border-radius:0;background:none;color:inherit;font:500 var(--t-lead)/1.4 var(--sans);padding:0;height:100%;outline:0;appearance:none}
 .q input::placeholder{color:var(--sub);opacity:1}
 .q input::-webkit-search-cancel-button{display:none}
-.q button{height:44px;padding:0 var(--s1);flex:none;font-weight:600}
-.q .clr{color:var(--sub);font-size:var(--t-foot);margin-right:-4px}
+.q button{height:44px;padding:0 var(--s1);flex:none;font-weight:600;margin-right:calc(var(--s1)*-1)}
+.q .clr{color:var(--sub);font-weight:400}
 .chips{display:flex;gap:var(--s5);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;color:var(--k);font:700 var(--t-foot)/1 var(--sans);font-variant-numeric:tabular-nums;border-bottom:3px solid transparent}
@@ -356,14 +357,34 @@ let backTo=null; // 从搜索结果跳进某一天时，页面顶上显示「返
 const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-// 大标题只在词和词之间换行，不把「法案」拆成两行：词里面加看不见的连接符，单个字跟着后面的词走，词尾和量词跟着前面走，最多连四个字；浏览器不会分词时照常换行
+// 文字进页面前先理一遍（内容数据不动）：
+// 1. 正文里中文和英文、数字之间统一空一格，约四分之一个字宽，原来有没有手打空格都一样。标题字大，在 words() 里去掉空格，由浏览器加窄一点的间距
+// 2. 数字和后面的单位连在一起，「12月30日」「30亿」不拆成两行，中间也不空开
+// 3. 「iOS 18」「Gemini 4」这样的名字和版本号不拆成两行
+const UNIT="[月号秒万亿倍]|年(?!轻)|日(?!本|常)|时(?!尚|代)|点(?!名)|分(?!别|析|布|享|发)|个(?!人|别)|条(?!件)|名(?!为|叫|单)|岁|次(?!日)|家(?!长|庭)|款(?!式)|项(?!目)|种|台(?!湾|积)|位(?!于|居)";
+const NUM=new RegExp(`\\d(?=${UNIT})|[第年月日时分](?=\\d)`,"g");
+const tidy=s=>!/[一-鿿]/.test(s)||/^https?:/.test(s)?s:
+  s.replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9%]) (?=[一-鿿])/g,"$1").replace(NUM,"$&\u2060")
+   .replace(/([一-鿿])(?=[A-Za-z0-9])/g,"$1 ").replace(/([A-Za-z0-9%])(?=[一-鿿])/g,"$1 ").replace(/([A-Za-z]) (?=\d)/g,"$1\u00a0");
+const tidyAll=x=>typeof x==="string"?tidy(x):Array.isArray(x)?x.map(tidyAll):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,tidyAll(v)])):x;
+const plain=s=>s.replace(/\u2060/g,"").replace(/\u00a0/g," "); // 去掉上面加的看不见的符号
+const bare=s=>s.replace(/[\s\u2060]/g,""); // 连空格也去掉，比对文字和数标题长短时用
+// 标题只在词和词之间换行，不把「法案」拆成两行：词里面加看不见的连接符，单个字跟着后面的词走，词尾和量词跟着前面走，最多连四个字；
+// 浏览器词典不认识的人名公司名列在 NAMES，「GPT-6.3 Astra」这样带版本号的名字也不拆。浏览器不会分词时照常换行
 const segZh=self.Intl&&Intl.Segmenter?new Intl.Segmenter("zh",{granularity:"word"}):null;
-const words=s=>{let run=0;return segZh?[...segZh.segment(s)].map(({segment:x},i,a)=>{
-  const p=i?a[i-1].segment:"",zh=/^[一-鿿]+$/;
-  const join=zh.test(x)&&run+x.length<5&&(p.length===1&&zh.test(p)||/[一-鿿]$/.test(p)&&/^[体者率性化室]$/.test(x)||/\d$/.test(p)&&/^[年月日号个万亿条名岁]/.test(x));
-  run=join?run+x.length:x.length;
-  return (join?"\u2060":"")+(zh.test(x)?[...x].join("\u2060"):x);
-}).join(""):s};
+const NAMES=/英伟达|黄仁勋|马斯克|特朗普|奥特曼|阿莫代伊|阿里巴巴|字节跳动|月之暗面|智谱|台积电|商务部长|司法部长|参议院|众议院/g;
+const glue=x=>[...x].join("\u2060");
+const words=s=>{let run=0;
+  s=plain(s).replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9%]) (?=[一-鿿])/g,"$1").replace(/[A-Za-z0-9.-]+(?: [A-Z0-9][A-Za-z0-9.-]*)+/g,x=>x.length<15&&/\d/.test(x)?x.replace(/ /g,"\u00a0"):x);
+  if(!segZh)return s;
+  return [...segZh.segment(s)].map(({segment:x},i,a)=>{
+    const p=i?a[i-1].segment:"",zh=/^[一-鿿]+$/;
+    const join=zh.test(x)&&run+x.length<5&&(p.length===1&&zh.test(p)||/[一-鿿]$/.test(p)&&/^[体者率性化室院局部署厅会]$/.test(x));
+    run=join?run+x.length:x.length;
+    return (join?"\u2060":"")+(zh.test(x)?glue(x):x);
+  }).join("").replace(new RegExp(NAMES.source.replace(/[一-鿿]+/g,n=>[...n].join("\u2060?")),"g"),x=>glue(plain(x))).replace(NUM,"$&\u2060")};
+// 一段开头是《「（ 时，这些符号左半边是空的，看着像缩进了半个字，往左收回来，和下面几行对齐
+const hang=root=>root.querySelectorAll("h2,h3,h4,p,.t,.up-t").forEach(e=>e.classList.toggle("hang",/^[《「『（【]/.test(e.textContent)));
 // 一块内容的分类色：k 写字，c 做底
 const kv=c=>{const k=CATS[c]?c:"model";return `--k:var(--k-${k});--c:var(--c-${k})`};
 // 画面：art/造型-分类.webp，都是事先画好的，造型的含义见 scripts/add_issue.py 的 ART。没写造型或名字不对时用中性的 bowl；图打不开就只剩底色，不影响读
@@ -377,6 +398,7 @@ function art(n,c,cls){
 // 标题的字体（思源宋体最粗的一档）只取用到的那些字，一页几十 KB。取不到就用系统自带的宋体
 let serifHas="";
 function serif(root){
+  hang(root);
   const now=[...root.querySelectorAll("h2,h3,h4")].map(e=>e.textContent).join("");
   const all=[...new Set(serifHas+now)].filter(c=>/[^\s\u2060]/.test(c)).sort().join("");
   if(all===serifHas)return;
@@ -420,13 +442,13 @@ function story(it){
 }
 function row(it){
   return h("details",{class:"row",style:kv(it.cat)},
-    h("summary",{},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},it.title)),
+    h("summary",{},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},words(it.title))),
     h("div",{class:"more"},pre(it),h("p",{},it.body),src(it.sources,it)));
 }
 // 更多动态。窄屏一条条往下展开；宽屏左边是标题，右边一直显示选中的那条。
 // 右边把每条都叠在同一格里，高度取最长的一条，换着看时页面不会跳
 function moreBlock(items){
-  const tabs=items.map((it,i)=>h("button",{class:"pick",style:kv(it.cat),role:"tab",id:"pk"+i,"aria-controls":"pn"+i,onclick:()=>pick(i)},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},it.title)));
+  const tabs=items.map((it,i)=>h("button",{class:"pick",style:kv(it.cat),role:"tab",id:"pk"+i,"aria-controls":"pn"+i,onclick:()=>pick(i)},h("span",{class:"cat"},catName(it.cat)),h("span",{class:"t"},words(it.title))));
   const panes=items.map((it,i)=>h("article",{class:"pane",style:kv(it.cat).split(";")[1],role:"tabpanel",id:"pn"+i,"aria-labelledby":"pk"+i},h("span",{class:"cat"},catName(it.cat)),h("h4",{},words(it.title)),pre(it),h("p",{},it.body),src(it.sources,it)));
   const pick=n=>{
     if(tabs[n].tabIndex===0&&panes[n].classList.contains("on"))return;
@@ -450,8 +472,8 @@ function setCover(c){
   else if(old&&old.getAttribute("src")===im.getAttribute("src"))im.src=""; // 后台刷新同一期，画面不动
   else{old?.remove();if(!im.complete){im.classList.add("wait");im.onload=()=>im.classList.remove("wait")}cover.append(im)}
   // 字多时画面小一号
-  cover.classList.toggle("much",!!c&&(c.title.length>16?30:0)+(c.txt?c.txt.reduce((n,e)=>n+e.textContent.length,0):0)>260);
-  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:c.title.length>22?"long":""},words(c.title)),c.stats,c.txt&&c.txt.length?h("div",{class:"txt"},c.txt):null,c.more].filter(Boolean):[]));
+  cover.classList.toggle("much",!!c&&(bare(c.title).length>15?30:0)+(c.txt?c.txt.reduce((n,e)=>n+bare(e.textContent).length,0):0)>250);
+  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:bare(c.title).length>21?"long":""},words(c.title)),c.stats,c.txt&&c.txt.length?h("div",{class:"txt"},c.txt):null,c.more].filter(Boolean):[]));
   if(!S.on)barColor(!!c&&c.cat); // 搜索开着时状态栏保持搜索页的颜色
   // 换了一期才浮现一次；回到页面后台刷新同一期时不闪
   const now=[selDate,selSpecial,selModel].join();
@@ -475,7 +497,7 @@ function barColor(cat){
   requestAnimationFrame(()=>requestAnimationFrame(()=>strip.remove()));
 }
 // 往期的一格，颜色和画面取那一期的封面
-const tile=(d,onclick)=>{const x=dateInfo[d]||{};return h("button",{type:"button",class:"tile",style:kv(x.cat),onclick},art(x.art,x.cat,"pic"),h("small",{},`${md(d)}　${catName(x.cat)}`),h("span",{},(x.specials||[])[0]?.title||x.headline||""))};
+const tile=(d,onclick)=>{const x=dateInfo[d]||{};return h("button",{type:"button",class:"tile",style:kv(x.cat),onclick},art(x.art,x.cat,"pic"),h("small",{},`${md(d)}　${catName(x.cat)}`),h("span",{},(x.specials||[])[0]?.title||words(x.headline||"")))};
 // 功能更新：按产品分三组（Claude、ChatGPT、Gemini），组的先后按各组最新一条的日期；子产品（Claude Code、Codex、Gemini Notebook）在句子前带灰色小字
 function updatesBlock(day,issueDate){
   const ups=day.flatMap(x=>Array.isArray(x.updates)?x.updates:[]);
@@ -521,7 +543,7 @@ async function fetchDay(date,fresh){
   if(!fresh&&dayCache[date])return dayCache[date];
   const r=await fetch(`data/days/${date}.json?t=${Date.now()}`,{cache:"no-store"});
   if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
+  const j=tidyAll(await r.json());
   return (dayCache[date]={issues:j.issues||[],specials:j.specials||[],models:j.models||[]});
 }
 async function show(fresh){
@@ -562,7 +584,7 @@ function brandVars(hex){
   const L=lum(hex);
   return `--md-l:${L>.7?"#17181a":hex};--md-d:${L<.06?"#f3f3f5":hex}`;
 }
-const stats=m=>h("div",{class:"stats"},[{k:"网友投票",v:m.rankText+" 名"},...(m.use||[]).map(u=>({k:u.where,v:u.value,e:u.note}))]
+const stats=m=>h("div",{class:"stats"},[{k:"网友投票",v:tidy(m.rankText+"名")},...(m.use||[]).map(u=>({k:u.where,v:u.value,e:u.note}))]
   .map(x=>h("div",{},h("small",{},x.k),h("strong",{},x.v),x.e?h("em",{},x.e):null)));
 const pill=(t,onclick)=>h("button",{type:"button",class:"pill",onclick},t);
 const about=(it,m)=>!!it&&norm(it.title).s.includes(norm(m.name).s); // 这条新闻说的就是这款模型
@@ -656,7 +678,7 @@ const ALIAS=[["谷歌","google"],["英伟达","nvidia"],["苹果","apple"],["微
 const FILTERS=[["","全部"],["model","模型"],["policy","政策"],["product","产品"],["biz","商业"],["china","中国"],["research","研究"],["up","功能更新"]];
 const PAGE=40;
 const S={on:false,q:"",cat:"",months:{},failed:false,loose:false,limit:PAGE,y:0,el:null,pushed:false};
-const SKIP=/[\s\-‐‑–·・]/;
+const SKIP=/[\s\u2060\-‐‑–·・]/;
 const kind=c=>/[a-z]/i.test(c||"")?1:/\d/.test(c||"")?2:0;
 // 归一化：返回比对用的字符串，以及每个字符在原文里的位置（标黄时要用）
 function norm(s){
@@ -716,6 +738,7 @@ function snippet(e,terms){
     let from=Math.max(0,at-10);
     const cut=raw.slice(from,at).search(/[。；，、\n][^。；，、\n]*$/);
     if(from&&cut>=0)from+=cut+1;
+    else while(from&&from<at&&/[A-Za-z0-9.]/.test(raw[from-1])&&/[A-Za-z0-9.]/.test(raw[from]))from++; // 不从英文词的半截开始
     return h("span",{class:"x"},from?"…":"",marks(raw.slice(from,from+90).replace(/\n/g," "),terms));
   }
   return null;
@@ -727,10 +750,10 @@ function byMonth(list,get){const g=new Map();for(const x of list){const m=get(x)
 function resultRow(e,terms){
   const cat=FILTERS.find(f=>f[0]===e.c),tag=e.k==="special"?"发布会":e.k==="model"?"新模型":e.p;
   const open={special:"去看这场发布会",model:"去看排名"}[e.k]||`去看 ${md(e.d)}的简报`;
-  return h("details",{class:"row",style:e.c==="up"?"":kv(e.c)},
+  return h("details",{class:"row"+(e.k==="up"?" up":""),style:e.c==="up"?"":kv(e.c)},
     h("summary",{},
       h("span",{class:"cat"},e.c==="up"?"更新":cat?cat[1]:""),
-      h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.t,terms),snippet(e,terms)),
+      h("span",{class:"t"},tag?h("span",{class:"up-s"},marks(tag,terms)):null,marks(e.k==="up"?e.t:words(e.t),terms),snippet(e,terms)),
       h("span",{class:"up-d"},md(e.d))),
     h("div",{class:"more"},e.b?h("p",{},marks(e.b,terms)):null,
       extra({use:e.u,impact:e.i},t=>marks(t,terms)),
@@ -780,7 +803,7 @@ function drawResults(){
 async function loadMonths(){
   for(const m of [...new Set(dates.map(d=>d.slice(0,7)))].reverse()){ // 从最近的月份开始，先到先显示
     if(S.months[m])continue;
-    try{const r=await fetch(`data/search/${m}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);S.months[m]=await r.json()}
+    try{const r=await fetch(`data/search/${m}.json`,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);S.months[m]=tidyAll(await r.json())}
     catch(e){S.failed=true}
     if(S.on)drawResults();
   }
@@ -838,7 +861,7 @@ async function jump(e){
   toggle(false);window.scrollTo({top:0});
   await show();
   if(e.k!=="item"&&e.k!=="up"||S.on||selDate!==e.d)return;
-  const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>x.textContent.replace(/\u2060/g,"").endsWith(e.t));
+  const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>bare(x.textContent).endsWith(bare(e.t)));
   if(!el)return; // 头条就在封面上，停在页面顶部即可
   let box=el.closest(".must,details,.up-row");
   if(box.tagName==="DETAILS"){
@@ -871,7 +894,7 @@ async function load(){
     const j=await r.json();
     applyCats(j.cats);
     dates=(j.dates||[]).map(x=>x.date).sort();
-    dateInfo=Object.fromEntries((j.dates||[]).map(x=>[x.date,x]));
+    dateInfo=Object.fromEntries(tidyAll(j.dates||[]).map(x=>[x.date,x]));
     if(S.on)drawResults();
     else if(firstLoad&&Q.has("q"))openSearch(Q.get("q"),Q.get("c"),false,true);
     firstLoad=false;
