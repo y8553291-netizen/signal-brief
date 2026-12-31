@@ -358,26 +358,31 @@ const dayCache={}; // 已加载过的日期内容
 
 function h(tag,a,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
 // 文字进页面前先理一遍（内容数据不动）：
-// 1. 中文和英文、数字之间手打的空格去掉，统一交给浏览器加同样宽的间距；老浏览器不会加，就留着原来的
+// 1. 正文里中文和英文、数字之间统一空一格，约四分之一个字宽，原来有没有手打空格都一样。标题字大，在 words() 里去掉空格，由浏览器加窄一点的间距
 // 2. 数字和后面的单位连在一起，「12月30日」「30亿」不拆成两行，中间也不空开
 // 3. 「iOS 18」「Gemini 4」这样的名字和版本号不拆成两行
-const UNIT="年月日号时点分秒万亿个条名岁倍次家款项种台位",GAP=CSS.supports("text-autospace","normal");
-const tidy=s=>{
-  if(!/[一-鿿]/.test(s)||/^https?:/.test(s))return s;
-  if(GAP)s=s.replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9]) (?=[一-鿿])/g,"$1");
-  return s.replace(new RegExp(`(\\d)(?=[${UNIT}])|[第年月日时分](?=\\d)`,"g"),"$&\u2060").replace(/([A-Za-z]) (?=\d)/g,"$1\u00a0");
-};
+const UNIT="[月号秒万亿倍]|年(?!轻)|日(?!本|常)|时(?!尚|代)|点(?!名)|分(?!别|析|布|享|发)|个(?!人|别)|条(?!件)|名(?!为|叫|单)|岁|次(?!日)|家(?!长|庭)|款(?!式)|项(?!目)|种|台(?!湾|积)|位(?!于|居)";
+const NUM=new RegExp(`\\d(?=${UNIT})|[第年月日时分](?=\\d)`,"g");
+const tidy=s=>!/[一-鿿]/.test(s)||/^https?:/.test(s)?s:
+  s.replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9%]) (?=[一-鿿])/g,"$1").replace(NUM,"$&\u2060")
+   .replace(/([一-鿿])(?=[A-Za-z0-9])/g,"$1 ").replace(/([A-Za-z0-9%])(?=[一-鿿])/g,"$1 ").replace(/([A-Za-z]) (?=\d)/g,"$1\u00a0");
 const tidyAll=x=>typeof x==="string"?tidy(x):Array.isArray(x)?x.map(tidyAll):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,tidyAll(v)])):x;
-const plain=s=>s.replace(/\u2060/g,"").replace(/\u00a0/g," "); // 去掉上面加的看不见的符号，比对文字时用
+const plain=s=>s.replace(/\u2060/g,"").replace(/\u00a0/g," "); // 去掉上面加的看不见的符号
+const bare=s=>s.replace(/[\s\u2060]/g,""); // 连空格也去掉，比对文字和数标题长短时用
 // 标题只在词和词之间换行，不把「法案」拆成两行：词里面加看不见的连接符，单个字跟着后面的词走，词尾和量词跟着前面走，最多连四个字；
-// 「Muse Charm」这样连着的英文名也不拆。浏览器不会分词时照常换行
+// 浏览器词典不认识的人名公司名列在 NAMES，「GPT-6.3 Astra」这样带版本号的名字也不拆。浏览器不会分词时照常换行
 const segZh=self.Intl&&Intl.Segmenter?new Intl.Segmenter("zh",{granularity:"word"}):null;
-const words=s=>{let run=0;s=s.replace(/\u2060/g,"").replace(/[A-Za-z0-9.-]+(?: [A-Z0-9][A-Za-z0-9.-]*)+/g,x=>x.length<15?x.replace(/ /g,"\u00a0"):x);return segZh?[...segZh.segment(s)].map(({segment:x},i,a)=>{
-  const p=i?a[i-1].segment:"",zh=/^[一-鿿]+$/,unit=/\d$/.test(p)&&UNIT.includes(x[0])||/[第年月日时分]$/.test(p)&&/^\d/.test(x);
-  const join=unit||zh.test(x)&&run+x.length<5&&(p.length===1&&zh.test(p)||/[一-鿿]$/.test(p)&&/^[体者率性化室院局部署厅会]$/.test(x));
-  run=join?run+x.length:x.length;
-  return (join?"\u2060":"")+(zh.test(x)?[...x].join("\u2060"):x);
-}).join(""):s};
+const NAMES=/英伟达|黄仁勋|马斯克|特朗普|奥特曼|阿莫代伊|阿里巴巴|字节跳动|月之暗面|智谱|台积电|商务部长|司法部长|参议院|众议院/g;
+const glue=x=>[...x].join("\u2060");
+const words=s=>{let run=0;
+  s=plain(s).replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9%]) (?=[一-鿿])/g,"$1").replace(/[A-Za-z0-9.-]+(?: [A-Z0-9][A-Za-z0-9.-]*)+/g,x=>x.length<15&&/\d/.test(x)?x.replace(/ /g,"\u00a0"):x);
+  if(!segZh)return s;
+  return [...segZh.segment(s)].map(({segment:x},i,a)=>{
+    const p=i?a[i-1].segment:"",zh=/^[一-鿿]+$/;
+    const join=zh.test(x)&&run+x.length<5&&(p.length===1&&zh.test(p)||/[一-鿿]$/.test(p)&&/^[体者率性化室院局部署厅会]$/.test(x));
+    run=join?run+x.length:x.length;
+    return (join?"\u2060":"")+(zh.test(x)?glue(x):x);
+  }).join("").replace(new RegExp(NAMES.source.replace(/[一-鿿]+/g,n=>[...n].join("\u2060?")),"g"),x=>glue(plain(x))).replace(NUM,"$&\u2060")};
 // 一段开头是《「（ 时，这些符号左半边是空的，看着像缩进了半个字，往左收回来，和下面几行对齐
 const hang=root=>root.querySelectorAll("h2,h3,h4,p,.t,.up-t").forEach(e=>e.classList.toggle("hang",/^[《「『（【]/.test(e.textContent)));
 // 一块内容的分类色：k 写字，c 做底
@@ -467,8 +472,8 @@ function setCover(c){
   else if(old&&old.getAttribute("src")===im.getAttribute("src"))im.src=""; // 后台刷新同一期，画面不动
   else{old?.remove();if(!im.complete){im.classList.add("wait");im.onload=()=>im.classList.remove("wait")}cover.append(im)}
   // 字多时画面小一号
-  cover.classList.toggle("much",!!c&&(c.title.length>16?30:0)+(c.txt?c.txt.reduce((n,e)=>n+e.textContent.length,0):0)>260);
-  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:plain(c.title).length>22?"long":""},words(c.title)),c.stats,c.txt&&c.txt.length?h("div",{class:"txt"},c.txt):null,c.more].filter(Boolean):[]));
+  cover.classList.toggle("much",!!c&&(bare(c.title).length>15?30:0)+(c.txt?c.txt.reduce((n,e)=>n+bare(e.textContent).length,0):0)>250);
+  $("head").replaceChildren(...(c?[c.back,h("span",{class:"kick"},c.kick),h("h2",{class:bare(c.title).length>21?"long":""},words(c.title)),c.stats,c.txt&&c.txt.length?h("div",{class:"txt"},c.txt):null,c.more].filter(Boolean):[]));
   if(!S.on)barColor(!!c&&c.cat); // 搜索开着时状态栏保持搜索页的颜色
   // 换了一期才浮现一次；回到页面后台刷新同一期时不闪
   const now=[selDate,selSpecial,selModel].join();
@@ -856,7 +861,7 @@ async function jump(e){
   toggle(false);window.scrollTo({top:0});
   await show();
   if(e.k!=="item"&&e.k!=="up"||S.on||selDate!==e.d)return;
-  const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>plain(x.textContent).endsWith(plain(e.t)));
+  const el=[...document.querySelectorAll("#main .must h3,#main .row .t,#main .up-t")].find(x=>bare(x.textContent).endsWith(bare(e.t)));
   if(!el)return; // 头条就在封面上，停在页面顶部即可
   let box=el.closest(".must,details,.up-row");
   if(box.tagName==="DETAILS"){
