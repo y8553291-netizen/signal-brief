@@ -274,6 +274,15 @@ def bowl(m, w):      # 一个浅坑，半明半暗
     b = o.modifiers.new("x", "BOOLEAN"); b.operation, b.object, b.solver = "DIFFERENCE", k, "EXACT"
 
 
+def wall_tile(cat, out=HERE):
+    """Claude 小组件垫在画面下面的一小块纯色墙：主屏幕设成「色调」时，图片保留原色，色块会变成白的。"""
+    import re
+    from PIL import Image
+    src = (HERE.parent / "scripts" / "add_issue.py").read_text(encoding="utf-8")
+    c = re.search(rf'"{cat}":\s*\[(.*?)\]', src).group(1).split(",")[3].strip(' "')
+    Image.new("RGB", (48, 48), c).save(Path(out) / "w" / f"wall-{cat}.jpg", quality=95, subsampling=0)
+
+
 def widget(name, cat, out=HERE):
     """iPhone 小组件不能叠图，先把画面合到底色上：m 横的（画面在右），s 方的（画面在上）。"""
     import re
@@ -289,6 +298,7 @@ def widget(name, cat, out=HERE):
         base.paste(im.resize((w, h), Image.LANCZOS), (x, y), mask)
         (Path(out) / "w").mkdir(exist_ok=True)
         base.save(Path(out) / "w" / f"{name}-{cat}-{k}.jpg", quality=86, optimize=True)
+    wall_tile(cat, out)
 
 
 def make(name, cat, out, width=1520, samples=20):

@@ -123,6 +123,8 @@ class PublishTests(DataTestCase):
             for cat in add_issue.CATS:
                 for f in (f"{name}-{cat}.webp", f"w/{name}-{cat}-m.jpg", f"w/{name}-{cat}-s.jpg"):
                     self.assertTrue((art / f).is_file(), f)
+        for cat in add_issue.CATS:
+            self.assertTrue((art / f"w/wall-{cat}.jpg").is_file(), cat)
 
     def test_future_created_at_is_clamped_to_now(self):
         before = datetime.now(JST).replace(microsecond=0)
