@@ -95,6 +95,11 @@ def ring(x, y, r, t, z0, z1, m): return poly(circ(x, y, r), z0, z1, m, cuts=[(ci
 def wall(m, cuts=()): return poly(rect(-14, -14, 14, 14), -3, 0, m, .012 if cuts else 0, cuts)
 
 
+def zoom(k, dy=0):
+    """整件缩小一点、上下挪一点。小画面按 2:1 裁，造型要落在 -1.7 到 1.8 之间才不会被切到。"""
+    c = bpy.context.scene.camera; c.data.ortho_scale /= k; c.location.y = dy
+
+
 def ball(x, y, z, r, m):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, y, z), segments=128, ring_count=64)
     o = bpy.context.object; o.data.materials.append(m)
@@ -272,6 +277,49 @@ def bowl(m, w):      # 一个浅坑，半明半暗
     o = wall(m)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=2.0, location=(0, 0, 1.0), segments=192, ring_count=96); k = bpy.context.object; k.hide_render = True
     b = o.modifiers.new("x", "BOOLEAN"); b.operation, b.object, b.solver = "DIFFERENCE", k, "EXACT"
+def dawn(m, w):      # 太阳从海平面升起，下面是倒影
+    wall(m); zoom(.95, -.08)
+    poly(circ(0, -.3, 1.6, 0, pi), 0, .62, w)
+    for i, h in enumerate((1.95, 1.4, .95, .5)): poly(rrect(-h, -.62 - .36 * i, h, -.44 - .36 * i, .089), 0, .4 - .07 * i, w)
+def grow(m, w):      # 一颗比一颗大
+    wall(m); x = -2.2
+    for r in (.2, .34, .55, .84): ball(x + r, r - .7, r * .4, r, w); x += 2 * r + .08
+def hatch(m, w):     # 壳打开，里面是一颗新的球
+    wall(m); zoom(.85, .2)
+    e = lambda a0, a1, h: [(1.25 * cos(a0 + (a1 - a0) * i / 96), h * sin(a0 + (a1 - a0) * i / 96)) for i in range(97)]
+    ball(-.1, -.3, .2, .78, w)
+    poly(turn(e(pi, 2 * pi, 1.3), 0, 0, 0, -.1, -.42), 0, .72, w)
+    poly(turn(e(0, pi, 1.5), -32, 1.25, 0, -.02, .2), 0, .42, w)
+def curtain(m, w):   # 幕布拉开，台上一颗球
+    zoom(.93); wall(m, [(rect(-1.95, -1.6, 1.95, 1.5), -1.3)])
+    for s in (-1, 1):
+        def f(u, v, s=s):
+            y = 1.5 - 3.1 * v; q = min(1, v / .68)
+            k = 1.75 - 1.15 * q ** 1.7 + (.35 * ((v - .68) / .32) ** .8 if v > .68 else 0)
+            return s * (2.1 - k * u), y, .32 + .13 * cos(u * 2 * pi * 5.5) * (.55 + .45 * k / 1.75)
+        sheet(f, 0, 1, 0, 1, w, 260, 120)
+        poly(rrect(min(s * 2.18, s * 1.42), -.68, max(s * 2.18, s * 1.42), -.54, .06), .3, .6, w)
+    poly(rect(-2.2, 1.42, 2.2, 1.7), 0, .75, w); poly(rect(-2.2, -1.75, 2.2, -1.58), 0, .6, w)
+    ball(0, -1.03, -.3, .55, w)
+def theater(m, w):   # 半圆看台围着舞台
+    wall(m); c = -1.05
+    for i in range(5):
+        a, b = 2.15 - .31 * i, 1.84 - .31 * i
+        poly(circ(0, c, a, 0, pi) + circ(0, c, b, 0, pi)[::-1], 0, .95 - .19 * i, w)
+    ball(0, c + .12, .3, .32, w)
+def shelf(m, w):     # 格架上一次摆出好几样
+    wall(m)
+    N = [(x, y) for y in (.05, -1.45) for x in (-2.07, -.66, .75)]
+    poly(rect(-2.2, -1.58, 2.2, 1.5), 0, .7, w, cuts=[(rect(x, y, x + 1.32, y + 1.37), -.02) for x, y in N])
+    for i, (x, y) in enumerate(N):
+        c = x + .66
+        if i == 0: ball(c, y + .42, .45, .4, w)
+        if i == 1: poly(rect(c - .35, y, c + .35, y + .75), 0, .6, w)
+        if i == 2: poly([(c - .46, y), (c + .46, y), (c, y + .85)], 0, .55, w)
+        if i == 3: poly(arch(c, y, .36, .95), 0, .55, w)
+        if i == 4: poly(circ(c, y, .5, 0, pi), 0, .6, w)
+        if i == 5:
+            for k in range(3): poly(rect(c - .42 + .14 * k, y + .24 * k, c + .42 - .14 * k, y + .24 * k + .22), 0, .6, w)
 
 
 def wall_tile(cat, out=HERE):
