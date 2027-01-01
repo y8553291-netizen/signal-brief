@@ -124,7 +124,7 @@ h2,h3,h4,.row:not(.up) .t,.tile span{text-wrap:balance}
 .sheet,.low{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s13);padding:28px var(--gut) var(--s13)}
 .low{padding-top:0;padding-bottom:calc(var(--s8) + env(safe-area-inset-bottom,0px))}
 .low:first-child{padding-top:28px}
-.musts{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s13)}
+.musts,.trio{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s13)}
 .sec > h3{padding-top:var(--s3);border-top:6px solid var(--ink);font-size:var(--t-h2);margin-bottom:var(--s3)}
 .end{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);border-top:1px solid var(--line);padding-top:var(--s2)}
 
@@ -138,7 +138,7 @@ h2,h3,h4,.row:not(.up) .t,.tile span{text-wrap:balance}
 .tx > .use,.tx > .imp{margin-top:var(--s4)}
 /* 前情：没赶上前一条新闻的人先看这一句 */
 .pre b{font-weight:700;margin-right:.8em}
-/* 数据图：条的长短就是数字，和模型页的排名同一种画法。最后一条是这条新闻说的那个 */
+/* 数据图：条从 0 画起，长短就是数字。最后一条是这条新闻说的那个 */
 .chart{margin:0;padding-block:10px var(--s1);border-top:1px solid var(--line)}
 .chart figcaption{font-size:var(--t-foot);font-weight:700;line-height:1.5}
 .bar-r{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:var(--s1) var(--s3);margin-top:var(--s2);font-size:var(--t-foot);line-height:1.6}
@@ -204,8 +204,12 @@ a.up-row:hover .up-t{text-decoration:underline;text-underline-offset:3px}
 .sp-card h3{font-size:var(--t-h2);margin-top:2px}
 .sp-card .go{display:block;font-weight:700;font-size:var(--t-foot);margin-top:var(--s3);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .sp-box li + li{margin-top:var(--s2)}
-.sp-box .src{display:flex;flex-direction:column;gap:var(--s2);font-size:var(--t-foot)!important}
-.sp-box .src a::after{content:none!important}
+.sp-box li b{display:block}
+/* 发布会页的其他发布：只有文字，标题小一号 */
+.sec > h3 + .others{margin-top:var(--s5)}
+.others{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+.others .story h3{margin-top:0;font-size:var(--t-h3);line-height:var(--lh-title)}
+.others .story h3 + p{margin-top:var(--s1)}
 
 /* 封面上的按钮，点进专题页或模型页 */
 .pill{display:inline-flex;align-items:center;min-height:46px;margin-top:var(--s5);padding-inline:var(--s5);background:#fff;color:var(--c);font:700 var(--t-foot)/1.3 var(--sans)}
@@ -218,23 +222,26 @@ a.up-row:hover .up-t{text-decoration:underline;text-underline-offset:3px}
 .stats small,.stats em{display:block;font-style:normal;font-size:var(--t-cap);line-height:1.5;color:var(--sub);text-autospace:no-autospace}
 .stats strong{display:block;font:700 var(--t-h3)/var(--lh-title) var(--sans)}
 
-/* 模型页：Arena 文本榜的天梯。品牌色只用在这款新模型的条上，其他模型灰色，上一代空心 */
+/* 模型页：先说和对手比赢几次，再列名次和分数。品牌色只用在这款新模型上 */
 .md{--md-acc:var(--k-model);--md-old:var(--soft)}
 .md.brand{--md-acc:var(--md-l)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .md.brand{--md-acc:var(--md-d)}}
 :root[data-theme="dark"] .md.brand{--md-acc:var(--md-d)}
 .md > h3{font-size:var(--t-h2)}
 .md > p{color:var(--sub);margin-top:var(--s1)}
-.md-lad{display:grid;grid-template-columns:1.2rem minmax(0,9.4em) minmax(0,1fr) 2.6rem;gap:var(--s3);align-items:center;margin-top:var(--s5)}
-.md-lad .r{color:var(--sub);font-variant-numeric:tabular-nums}
-.md-lad .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.md-lad .track i{display:block;height:12px;background:var(--md-old)}
-.md-lad .s{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
-.md-lad .me{color:var(--ink);font-weight:700}
-.md-lad .track.me i{background:var(--md-acc)}
-.md-lad .track.sib i{background:var(--md-acc);opacity:.4}
-.md-lad .track.pv i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sub)}
-.md-lad .gap{grid-column:1/-1;height:1px;background:var(--line);margin-block:2px}
+.duel{margin-top:var(--s5)}
+.vs{height:16px;margin-top:var(--s2);background:var(--md-old)}
+.vs i{display:block;height:100%;background:var(--md-acc)}
+.vs-n{display:flex;justify-content:space-between;gap:var(--s3);margin-top:var(--s1);font-size:var(--t-foot);color:var(--sub);font-variant-numeric:tabular-nums}
+.vs-n b{color:var(--md-acc)}
+.md-lad{list-style:none;margin:var(--s6) 0 0;padding:0}
+.md-lad li{display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;gap:var(--s3);padding-block:8px;border-top:1px solid var(--soft)}
+.md-lad .r,.md-lad .s{color:var(--sub);font-variant-numeric:tabular-nums}
+.md-lad .me{font-weight:700}
+.md-lad .me span{color:var(--md-acc)}
+.md-lad .sib{font-weight:700}
+.md-lad .pv{border-top-color:var(--line);color:var(--sub)}
+.md-lad small{margin-left:var(--s2);font-size:var(--t-cap)}
 .md-foot{font-size:var(--t-cap);line-height:1.6;color:var(--sub);margin-top:var(--s4)}
 .md .src{margin-top:var(--s1)}
 
@@ -326,7 +333,8 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   .ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 var(--col);align-items:start}
   .ups > :only-child{grid-column:1/-1;columns:2;column-gap:var(--col)}.ups > :only-child > .up-p{column-span:all}.ups > :only-child > .up-row{break-inside:avoid}
   .ups .up-g + .up-g{margin-top:0}
-  .trio{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px var(--col)}.trio > .end{grid-column:1/-1}
+  .trio,.others{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px var(--col)}
+  .others{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:36px var(--col)}
   .wall{grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:36px 20px}
   .res .more p{max-width:46em}
 }
@@ -373,6 +381,7 @@ const UNIT="[月号秒万亿倍]|年(?!轻)|日(?!本|常)|时(?!尚|代)|点(?!
 const NUM=new RegExp(`\\d(?=${UNIT})|[第年月日时分](?=\\d)`,"g");
 const tidy=s=>!/[一-鿿]/.test(s)||/^https?:/.test(s)?s:
   s.replace(/([一-鿿]) (?=[A-Za-z0-9])/g,"$1").replace(/([A-Za-z0-9%]) (?=[一-鿿])/g,"$1").replace(NUM,"$&\u2060").replace(/(每[年月日])\u2060/g,"$1") // 「每月 200 美元」不是日期
+   .replace(/日\u2060?(?=\d{1,2}:\d\d)/g,"日\u00a0") // 「9月30日 02:00」日期和钟点之间空开
    .replace(/([一-鿿])(?=[A-Za-z0-9])/g,"$1 ").replace(/([A-Za-z0-9%])(?=[一-鿿])/g,"$1 ").replace(/([A-Za-z]) (?=\d)/g,"$1\u00a0").replace(/([A-Za-z]-)(?=\d)/g,"$1\u2060");
 // 整段话的最后六个字连在一起，末行不会只剩「生效。」两三个字
 const tail=s=>s.length>30&&/。$/.test(s)?s.slice(0,-6)+[...s.slice(-6).replace(/ /g,"\u00a0")].join("\u2060"):s;
@@ -392,7 +401,7 @@ const words=s=>{let run=0;
     const join=zh.test(x)&&run+x.length<5&&(p.length===1&&p!=="版"&&zh.test(p)||/[一-鿿]$/.test(p)&&/^[体者率性化室院局部署厅会]$/.test(x)||x==="版");
     run=join?run+x.length:x.length;
     return (join?"\u2060":"")+(zh.test(x)?glue(x):x);
-  }).join("").replace(new RegExp(NAMES.source.replace(/[一-鿿]+/g,n=>[...n].join("\u2060?")),"g"),x=>glue(plain(x))).replace(NUM,"$&\u2060").replace(/([A-Za-z]-)(?=\d)/g,"$1\u2060")};
+  }).join("").replace(new RegExp(NAMES.source.replace(/[一-鿿]+/g,n=>[...n].join("\u2060?")),"g"),x=>glue(plain(x))).replace(NUM,"$&\u2060").replace(/(每\u2060?[年月日])\u2060(?=\d)/g,"$1").replace(/([A-Za-z]-)(?=\d)/g,"$1\u2060")};
 // 一段开头是《「（ 时，这些符号左半边是空的，看着像缩进了半个字，往左收回来，和下面几行对齐
 const hang=root=>root.querySelectorAll("h2,h3,h4,p,.t,.up-t").forEach(e=>e.classList.toggle("hang",/^[《「『（【]/.test(e.textContent)));
 // 一块内容的分类色：k 写字，c 做底
@@ -446,8 +455,8 @@ function sorted(items){return [...items].sort((a,b)=>(TIER[a.tier]-TIER[b.tier])
 
 // 一条新闻的正文、怎么用（或影响）和来源
 const extra=(it,wrap=x=>x)=>it.use?h("p",{class:"use"},h("b",{},"怎么用"),wrap(it.use)):it.impact?h("p",{class:"imp"},h("b",{},"影响"),wrap(it.impact)):null;
-function story(it){
-  return h("article",{class:"story must",style:kv(it.cat)},art(it.art,it.cat,"pic"),
+function story(it,skip){
+  return h("article",{class:"story must",style:kv(it.cat)},it.art===skip?null:art(it.art,it.cat,"pic"),
     h("div",{class:"tx"},h("span",{class:"cat"},catName(it.cat)),h("h3",{},words(it.title)),pre(it),h("p",{},it.body),chart(it.chart),extra(it),src(it.sources,it)));
 }
 function row(it){
@@ -583,7 +592,7 @@ async function show(fresh){
   }
 }
 function specialCard(sp){
-  return h("button",{type:"button",class:"sp-card cov",style:kv(sp.cat).split(";")[1],onclick:()=>go(sp.date,sp.slug)},art(sp.art||"together",sp.cat,"pic"),
+  return h("button",{type:"button",class:"sp-card cov",style:kv(sp.cat).split(";")[1],onclick:()=>go(sp.date,sp.slug)},art(sp.art||"curtain",sp.cat,"pic"),
     h("div",{class:"tx"},h("span",{class:"cat"},`发布会 · ${sp.org}`),h("h3",{},sp.title),h("p",{},sp.summary),h("span",{class:"go"},`看全部 ${sp.highlights.length} 项发布`)));
 }
 // 新模型：排第几、怎么用上。名次由 scripts/add_issue.py 算好，这里只负责画
@@ -600,41 +609,49 @@ const pill=(t,onclick)=>h("button",{type:"button",class:"pill",onclick},t);
 const about=(it,m)=>!!it&&norm(it.title).s.includes(norm(m.name).s); // 这条新闻说的就是这款模型
 // 头条说的是别的事时，新模型在白纸最上面放一张小封面
 function modelCard(m){
-  return h("button",{type:"button",class:"sp-card cov",style:kv("model").split(";")[1],onclick:()=>go(m.date,null,m.slug)},art("layers","model","pic"),
+  return h("button",{type:"button",class:"sp-card cov",style:kv("model").split(";")[1],onclick:()=>go(m.date,null,m.slug)},art(m.art||"layers","model","pic"),
     h("div",{class:"tx"},h("span",{class:"cat"},`新模型 · ${m.org}`),h("h3",{},m.name),stats(m),h("span",{class:"go"},"看完整排名")));
 }
 // 模型页：封面是名字和参数，下面是排名和当天对它的报道
 function renderModel(m,day,only){
   const news=sorted(day.issues.flatMap(x=>x.items||[])).filter(it=>about(it,m)).slice(0,2);
-  setCover({cat:"model",art:"layers",kick:["新模型",m.org,only?"":md(m.date)].filter(Boolean).join(" · "),title:m.name,stats:stats(m),
+  setCover({cat:"model",art:m.art||"layers",kick:["新模型",m.org,only?"":md(m.date)].filter(Boolean).join(" · "),title:m.name,stats:stats(m),
     back:only?null:h("button",{type:"button",class:"back",onclick:()=>go(m.date)},`‹ 回到 ${md(m.date)}`)});
   $("main").replaceChildren(
     h("div",{class:"sheet"},h("div",{class:"musts"},h("section",{class:"md"+(m.color?" brand":""),style:kv("model")+";"+brandVars(m.color)},
-      h("h3",{},"网友投票排名"),h("p",{},"网友同时看两个模型的回答，不知道是谁写的，选出更好的一个。赢得越多，分数越高。"),ladderBox(m),src(m.sources)),news.map(story))),
+      h("h3",{},"网友投票排名"),h("p",{},"网友同时看两个模型的回答，不知道是谁写的，选出更好的一个。赢得越多，分数越高。"),ladderBox(m),src(m.sources)),news.map(it=>story(it,m.art||"layers")))),
     h("div",{class:"low"},ending()));
 }
-function ladderBox(m){
-  const b=m.board, pv=b.prev, sc=b.rows.map(x=>x.score).concat(pv?[pv.score]:[]);
-  const lo=Math.floor(Math.min(...sc))-4, hi=Math.ceil(Math.max(...sc))+2, w=v=>Math.max(4,(v-lo)/(hi-lo)*100);
-  const cells=[];
-  b.rows.forEach(x=>{const me=x.name===m.self, sib=x.name===m.sibling;
-    cells.push(h("span",{class:"r"},x.rank),h("span",{class:"n"+(me?" me":"")},x.name),
-      h("div",{class:"track"+(me?" me":sib?" sib":""),"aria-hidden":"true"},h("i",{style:`width:${w(x.score)}%`})),
-      h("span",{class:"s"+(me?" me":"")},x.score))});
-  if(pv)cells.push(h("span",{class:"gap"}),h("span",{class:"r"},""),h("span",{class:"n"},pv.name),
-    h("div",{class:"track pv","aria-hidden":"true"},h("i",{style:`width:${w(pv.score)}%`})),h("span",{class:"s"},pv.score));
-  return h("div",{},h("div",{class:"md-lad"},cells),
-    h("p",{class:"md-foot"},`${md(b.asof)}的排名。`+(m.sibling?"浅色的是同时发布的另一款。":"")+(pv?"空心的是上一代。":"")));
+// 分数差换算成对战胜率：Arena 用 Bradley–Terry 模型，400 分制、底数 10，平局算各赢半次（见它开源的 arena-rank）
+const winRate=(a,b)=>Math.round(100/(1+10**((b-a)/400)));
+const verdict=w=>w>=58?"优势明显":w>=52?"略占上风":w>=49?"几乎不分上下":w>=43?"稍逊一筹":"明显落后";
+// 一条总长 100 次的横条，按胜率分成两段，长短就是真实比例。不拿分数画条：从 0 画看不出差别，从中间画又会把差距放大
+function duel(m,a,b){
+  const w=winRate(a.score,b.score);
+  return h("div",{class:"duel"},h("p",{},`和${b.what}比，每 100 次约赢 ${w} 次，${verdict(w)}。`),
+    h("div",{class:"vs","aria-hidden":"true"},h("i",{style:`width:${w}%`})),
+    h("div",{class:"vs-n"},h("b",{},`${m.name} ${w} 次`),h("span",{},`${b.name} ${100-w} 次`)));
 }
+function ladderBox(m){
+  const b=m.board,me=b.rows.find(x=>x.name===m.self),rest=b.rows.filter(x=>x!==me&&x.name!==m.sibling),foe=rest[0];
+  const cells=b.rows.map(x=>h("li",{class:x===me?"me":x.name===m.sibling?"sib":""},h("span",{class:"r"},x.rank),h("span",{},x.name),h("span",{class:"s"},x.score)));
+  if(b.prev)cells.push(h("li",{class:"pv"},h("span",{class:"r"},""),h("span",{},b.prev.name,h("small",{},"上一代")),h("span",{class:"s"},b.prev.score)));
+  return h("div",{},foe?duel(m,me,{...foe,what:foe.rank===me.rank?"并列的对手":`第 ${foe.rank} 名`}):null,b.prev?duel(m,me,{...b.prev,what:"上一代"}):null,
+    h("ol",{class:"md-lad"},cells),
+    h("p",{class:"md-foot"},`${md(b.asof)}的排名，次数按分数差推算，平局各算半次。`));
+}
+// 发布会页：最重要的三项配画面，接着是有什么用、谁能用，其余发布只列文字
 function renderSpecial(sp){
-  const ok=(sp.sources||[]).filter(x=>/^https?:\/\//.test(x.url||""));
-  const box=(t,list)=>(list||[]).length?h("section",{class:"sec sp-box"},h("h3",{},t),h("ul",{},list.map(x=>h("li",{},x)))):null;
-  setCover({cat:sp.cat,art:sp.art||"together",title:sp.title,txt:[h("p",{},sp.summary)],kick:["发布会",sp.org,sp.eventTime].filter(Boolean).join(" · "),
+  const named=x=>{const i=x.indexOf("：");return i>0&&i<=24?[h("b",{},x.slice(0,i)),x.slice(i+1)]:x};
+  const box=(t,list)=>(list||[]).length?h("section",{class:"sec sp-box"},h("h3",{},t),h("ul",{},list.map(x=>h("li",{},named(x))))):null;
+  const item=x=>h("article",{class:"story"},x.art?art(x.art,sp.cat,"pic"):null,h("div",{class:"tx"},h("h3",{},words(x.title)),h("p",{},x.body)));
+  const rest=sp.highlights.slice(3),two=[box("对你有什么用",sp.forYou),box("谁能用、多少钱",sp.availability)].filter(Boolean);
+  setCover({cat:sp.cat,art:sp.art||"curtain",title:sp.title,txt:[h("p",{},sp.summary)],kick:["发布会",sp.org,sp.eventTime].filter(Boolean).join(" · "),
     back:h("button",{type:"button",class:"back",onclick:()=>go(sp.date)},`‹ 回到 ${md(sp.date)}`)});
   $("main").replaceChildren(
-    h("div",{class:"sheet"},h("div",{class:"musts",style:kv(sp.cat)},sp.highlights.map(x=>h("article",{class:"story"},h("div",{class:"tx"},h("h3",{},x.title),h("p",{},x.body)))))),
-    h("div",{class:"low trio"},box("对你有什么用",sp.forYou),box("谁能用、多少钱",sp.availability),
-      ok.length?h("section",{class:"sec sp-box"},h("h3",{},"来源"),src(ok)):null,ending()));
+    h("div",{class:"sheet"},h("div",{class:"musts",style:kv(sp.cat)},sp.highlights.slice(0,3).map(item))),
+    h("div",{class:"low"},two.length?h("div",{class:"trio"},two):null,
+      rest.length?h("section",{class:"sec"},h("h3",{},"其他发布"),h("div",{class:"others"},rest.map(item))):null,src(sp.sources),ending()));
 }
 function render(dayObj){
   const day=dayObj.issues, specials=dayObj.specials||[], models=dayObj.models||[], sp0=specials[0], md0=models[0];
@@ -644,15 +661,15 @@ function render(dayObj){
   // 封面：有发布会专题的日子放发布会，头条退到白纸第一条；平时放头条，头条就是新模型时把它的参数一起放上来
   const cat=(lead||{}).cat,mine=sp0?null:models.find(m=>about(lead,m));
   if(!day.length&&!sp0&&md0){renderModel(md0,dayObj,true);return}
-  if(sp0)setCover({cat:sp0.cat,art:sp0.art||"together",kick:"发布会 · "+sp0.org,title:sp0.title,txt:[h("p",{},sp0.summary),h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
+  if(sp0)setCover({cat:sp0.cat,art:sp0.art||"curtain",kick:"发布会 · "+sp0.org,title:sp0.title,txt:[h("p",{},sp0.summary),h("ul",{class:"pts"},sp0.highlights.slice(0,3).map(x=>h("li",{},x.title)))],
     more:pill(`看全部 ${sp0.highlights.length} 项发布`,()=>go(sp0.date,sp0.slug))});
-  else if(day.length)setCover({cat,art:(lead||{}).art||(mine?"layers":""),kick:mine?"新模型 · "+mine.org:catName(cat),title:day[0].headline||(lead||{}).title||"",
+  else if(day.length)setCover({cat,art:(lead||{}).art||(mine&&mine.art)||"",kick:mine?"新模型 · "+mine.org:catName(cat),title:day[0].headline||(lead||{}).title||"",
     stats:mine&&stats(mine),txt:lead?[pre(lead),h("p",{},lead.body),chart(lead.chart),extra(lead),src(lead.sources,lead)].filter(Boolean):null,more:mine&&pill("看完整排名",()=>go(mine.date,null,mine.slug))});
   else setCover(null);
   const low=[
     rest.length?h("section",{class:"sec"},h("h3",{},"更多动态"),moreBlock(rest)):null,
     updatesBlock(day,selDate),ending(scanText(day))].filter(Boolean);
-  const top=(sp0&&lead?[lead,...must]:must).map(story);
+  const top=(sp0&&lead?[lead,...must]:must).map(it=>story(it,""));
   const sheet=[...specials.slice(1).map(specialCard),...models.filter(m=>m!==mine).map(modelCard),top.length?h("div",{class:"musts"},top):null].filter(Boolean);
   $("main").replaceChildren(...[sheet.length?h("div",{class:"sheet"},sheet):null,h("div",{class:"low"},low)].filter(Boolean));
 }

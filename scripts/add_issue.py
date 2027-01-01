@@ -101,10 +101,16 @@ ART = {
     "check":    "对勾：通过、签署、证实、达标",
     "inspect":  "放大镜：检查、评估、审计、调查",
     "clock":    "缺一角的钟面：截止日期、推迟、等待期、倒计时",
-    "together": "八个圆盘：几家联手、共同承诺、联盟、发布会",
+    "together": "八个圆盘：几家联手、共同承诺、联盟",
+    "curtain":  "幕布拉开：发布会、首次亮相",
+    "theater":  "半圆看台围着舞台：发布会、大会、公开活动",
+    "shelf":    "格架上摆着好几样：发布会、一次公布多项产品",
     "reveal":   "揭起一角：公布内情、曝光、披露文件、财报",
     # 产品和技术
     "layers":   "一层层叠高：新模型、大版本升级",
+    "dawn":     "太阳升起：新模型、全新系列登场",
+    "grow":     "一颗比一颗大：新模型、同系列又进一代",
+    "hatch":    "壳打开露出新的球：新模型、首个同类产品问世",
     "rise":     "台阶往上：增长、提速、登顶、价格上涨",
     "swap":     "方块换成球：更换、替代、迁移、旧的下线",
     "voice":    "声波：语音、音频、音乐、听写",
@@ -129,6 +135,10 @@ ART = {
     "horizon":  "一道横线：伤亡、灾难、战争、去世，一律用这个",
 }
 ART_DEFAULT, ART_REPEAT_DAYS = "bowl", 5   # 头条的造型几天内尽量不重复
+# 新模型和发布会的封面轮着用，写卡、写专题时不填 art 就自动挑最久没用的（rotate_art）
+MODEL_ART = ("layers", "dawn", "grow", "hatch")
+SPECIAL_ART = ("curtain", "theater", "shelf")
+SPECIAL_TOP = 3   # 发布会页最上面几项配画面，其余只有文字
 CATS = set(CAT_STYLE)
 TIERS = {"lead": 0, "must": 1, "brief": 2}
 HEADLINE_MAX, TITLE_MAX, BODY_MAX = 20, 30, 150   # 字数上限：简报要短，写长了直接报错让任务改短
@@ -251,6 +261,22 @@ def recent_art(before=None):
             if it.get("art") and it["art"] not in seen:
                 seen[it["art"]] = (d["date"], it["tier"] == "lead")
     return seen
+
+
+def rotate_art(d, pool, today=()):
+    """新模型和发布会各有几个造型轮着用。写了 art 就照写的；没写就先和当天那条新闻一致，否则挑最久没用的。"""
+    if d.get("art") in ART:
+        return
+    last = {}
+    for x in load_all():
+        for it in x["items"]:
+            if it.get("art"):
+                last[it["art"]] = max(last.get(it["art"], ""), x["date"])
+    for x in load_specials() + load_models():
+        if x["slug"] != d["slug"] and x.get("art"):
+            last[x["art"]] = max(last.get(x["art"], ""), x["date"])
+    d["art"] = next((a for a in today if a in pool), None) or min(pool, key=lambda a: last.get(a, ""))
+    print(f"封面造型：{d['art']}（{ART[d['art']]}）")
 
 
 def check_art_repeats(d):
@@ -438,8 +464,11 @@ def normalize_special(d):
         if k in d and not (isinstance(d[k], list) and all(isinstance(x, str) for x in d[k])):
             fail(f"{k} 必须是字符串数组")
     check_sources(d["sources"], "sources")
-    if d.get("art") not in ART:
-        d["art"] = "together"
+    for i, h in enumerate(hs[:SPECIAL_TOP]):    # 最重要的三项各配一张小画面
+        pick_art(h, f"highlights[{i}]")
+    for h in hs[SPECIAL_TOP:]:
+        h.pop("art", None)
+    rotate_art(d, SPECIAL_ART)
     return d
 
 
@@ -500,6 +529,9 @@ def normalize_model(d, force=False):
         if not u.get("where") or not u.get("value") or len(u["where"]) > 12 or len(u["value"]) > 9 or len(u.get("note", "")) > 14:
             fail(f"use[{i}] 需要 where（在哪用，12 字以内）和 value（要什么订阅，9 字以内），note 可选（14 字以内，例如月费）")
     check_sources(d["sources"], "sources")
+    key = lambda t: re.sub(r"[\s\-]", "", t).lower()
+    rotate_art(d, MODEL_ART, [it.get("art") for x in load_all() if x["date"] == d["date"]
+                              for it in x["items"] if key(d["name"]) in key(it["title"])])
     return d
 
 
@@ -546,13 +578,13 @@ def _day_cat(issue, specials):
     return "model"
 
 
-def _day_art(issue, specials):
+def _day_art(issue, specials, models):
     """往期那一格的造型，和当天封面一致。"""
     if specials:
-        return specials[0].get("art") or "together"
+        return specials[0].get("art") or SPECIAL_ART[0]
     if issue and issue["items"]:
         return next((it for it in issue["items"] if it["tier"] == "lead"), issue["items"][0]).get("art") or ART_DEFAULT
-    return "layers"
+    return models[0].get("art") or MODEL_ART[0]
 
 
 def rebuild():
@@ -576,7 +608,7 @@ def rebuild():
         stamps = [y["createdAt"] for y in day + sps + mds]
         index.append({"date": date,
                       "headline": x["headline"] if x else (sps[0]["title"] if sps else f'{mds[0]["name"]} 发布'),
-                      "cat": _day_cat(x, sps), "art": _day_art(x, sps),
+                      "cat": _day_cat(x, sps), "art": _day_art(x, sps, mds),
                       "updatedAt": max(stamps),
                       "count": len(x["items"]) if x else 0,
                       "specials": [{"slug": sp["slug"], "title": sp["title"]} for sp in sps],
@@ -602,7 +634,7 @@ def rebuild():
             "headline": x["headline"] if x else f'{last_md["name"]} 发布',
             "updatedAt": max([last_md["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(x["items"]) if x else 0,
-            "lead": {"cat": "model", "art": "layers", "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
+            "lead": {"cat": "model", "art": last_md.get("art") or MODEL_ART[0], "title": f'{last_md["name"]}：网友投票{last_md["rankText"]} 名',
                      "summary": f'{u["where"]} {u["value"]}可用' + (f'（{u["note"]}）' if u.get("note") else ""),
                      "model": last_md["slug"], "date": last_md["date"]},
             "items": [_brief(it) for it in (x["items"] if x else [])][:5],
@@ -617,7 +649,7 @@ def rebuild():
             "headline": last_sp["title"],
             "updatedAt": max([last_sp["createdAt"]] + ([x["createdAt"]] if x else [])),
             "count": len(items) + len(last_sp["highlights"]),
-            "lead": {"cat": last_sp["cat"], "art": last_sp.get("art") or "together", "title": last_sp["title"],
+            "lead": {"cat": last_sp["cat"], "art": last_sp.get("art") or SPECIAL_ART[0], "title": last_sp["title"],
                      "summary": _clip(summ, 48), "special": last_sp["slug"]},
             "items": ([{"cat": last_sp["cat"], "title": h["title"], "tier": "must"} for h in last_sp["highlights"][:max(2, 5 - len(items))]] +
                       [_brief(it) for it in items])[:5],

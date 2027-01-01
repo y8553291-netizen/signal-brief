@@ -297,6 +297,16 @@ class CardTests(DataTestCase):
         with self.assertRaises(SystemExit):
             self.run_main("--model", str(self.model(board=board)))
 
+    def test_cover_art_rotates(self):
+        self.publish()
+        arts = []
+        for i in range(5):
+            self.run_main("--model", str(self.model(slug=f"m-{i}", date=f"2030-01-0{i + 1}")))
+            arts.append(self.read_json(self.data / "models" / f"m-{i}.json")["art"])
+        self.assertEqual(sorted(arts[:4]), ["dawn", "grow", "hatch", "layers"])
+        self.assertEqual(arts[4], arts[0])
+        self.assertEqual(self.read_json(self.data / "latest.json")["lead"]["art"], arts[4])
+
     def test_special_becomes_widget_lead(self):
         self.publish()
         sp = {"slug": "dev-day", "date": self.day, "title": "开发者大会", "org": "Lab", "cat": "product",
@@ -306,6 +316,8 @@ class CardTests(DataTestCase):
         self.run_main("--special", str(self.write_json(self.root / "sp.json", sp)))
         saved = self.read_json(self.data / "specials" / "dev-day.json")
         self.assertEqual([h["score"] for h in saved["highlights"]], [9, 7])
+        self.assertIn(saved["art"], ("curtain", "theater", "shelf"))
+        self.assertEqual([h["art"] for h in saved["highlights"]], ["bowl", "bowl"])
         latest = self.read_json(self.data / "latest.json")
         self.assertEqual(latest["lead"]["special"], "dev-day")
         self.assertEqual(self.read_json(self.data / "index.json")["dates"][0]["specials"],
