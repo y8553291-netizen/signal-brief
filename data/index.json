@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T07:57:38+09:00",
+ "generatedAt": "2027-01-02T07:56:57+09:00",
  "cats": {
   "model": [
    "#1546e0",
@@ -371,6 +371,16 @@
    "art": "drift",
    "updatedAt": "2027-01-01T07:57:38+09:00",
    "count": 7,
+   "specials": [],
+   "models": []
+  },
+  {
+   "date": "2027-01-02",
+   "headline": "Anthropic误传Claude对话标题两年半",
+   "cat": "product",
+   "art": "reveal",
+   "updatedAt": "2027-01-02T07:56:56+09:00",
+   "count": 8,
    "specials": [],
    "models": []
   }

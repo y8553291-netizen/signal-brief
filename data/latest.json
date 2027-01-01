@@ -1,38 +1,38 @@
 {
- "date": "2027-01-01",
- "headline": "ChatGPT桌面版擅自上传用户本地代码",
- "updatedAt": "2027-01-01T07:57:38+09:00",
- "count": 7,
+ "date": "2027-01-02",
+ "headline": "Anthropic误传Claude对话标题两年半",
+ "updatedAt": "2027-01-02T07:56:56+09:00",
+ "count": 8,
  "lead": {
   "cat": "product",
-  "art": "drift",
-  "title": "ChatGPT桌面版在用户关闭数据收集后仍上传本地代码",
-  "summary": "关掉数据统计和模型训练后，应用仍会上传未提交的代码，OpenAI已停用这一功能。"
+  "art": "reveal",
+  "title": "Anthropic承认误将Claude对话标题传给外部公司",
+  "summary": "网页版和桌面版的对话标题自2024年6月起传给反欺诈公司Sift，完整对话不在其中。"
  },
  "items": [
   {
-   "cat": "model",
-   "title": "SpaceX发布Grok 5测试版，综合评测排名第四",
+   "cat": "product",
+   "title": "iOS 27旧版本iPhone面临新的网页攻击",
+   "tier": "must"
+  },
+  {
+   "cat": "research",
+   "title": "研究称学区为教师购买AI工具后学生成绩小幅提高",
    "tier": "must"
   },
   {
    "cat": "product",
-   "title": "Claude桌面版被指曾向反欺诈公司发送对话标题",
-   "tier": "must"
-  },
-  {
-   "cat": "product",
-   "title": "Mac版Office须在1月底前升级更新程序",
-   "tier": "must"
-  },
-  {
-   "cat": "policy",
-   "title": "美官员称多家AI公司已选定外部安全评估机构",
+   "title": "AI录音设备商Plaud遭入侵，部分用户录音外泄",
    "tier": "brief"
   },
   {
    "cat": "policy",
-   "title": "加州要求浏览器提供「拒绝出售个人信息」开关",
+   "title": "纽约州AI安全法生效，重大事故须72小时内上报",
+   "tier": "brief"
+  },
+  {
+   "cat": "policy",
+   "title": "美国众议院候任议长呼吁暂停研发先进AI模型",
    "tier": "brief"
   }
  ],

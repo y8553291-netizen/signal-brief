@@ -1,0 +1,267 @@
+{
+ "key": "2027-01-02-1morning",
+ "edition": "morning",
+ "date": "2027-01-02",
+ "createdAt": "2027-01-02T07:56:56+09:00",
+ "headline": "Anthropic误传Claude对话标题两年半",
+ "items": [
+  {
+   "cat": "product",
+   "tier": "lead",
+   "score": 8,
+   "art": "reveal",
+   "level": "official",
+   "title": "Anthropic承认误将Claude对话标题传给外部公司",
+   "summary": "网页版和桌面版的对话标题自2024年6月起传给反欺诈公司Sift，完整对话不在其中。",
+   "body": "Anthropic 1月1日公布，2024年6月至2026年12月，Claude网页版和桌面版误将对话、项目等标题传给Sift，所有订阅类型均受影响。标题多由Claude自动概括，也可能逐字引用用户的提问。少数情况下，手机应用还传出了位置信息。公司称完整对话没有外传，Sift正在配合删除数据，并承诺审查与其他供应商共享的数据。",
+   "use": "手机版Claude升级到1.260709或更高版本；网页版刷新已打开的页面，桌面版重启应用。不需要定位时，可在手机系统设置里关闭Claude的位置权限。",
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+    },
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+     "name": "Business Insider",
+     "url": "https://www.businessinsider.com/anthropic-collected-sent-user-data-to-vendor-for-2-years-2026-12"
+    }
+   ],
+   "note": "Sift未用标题训练模型一说，由Anthropic转述",
+   "before": "12月31日，有研究人员公布证据称，Claude桌面版曾把对话标题发给反欺诈服务商Sift。"
+  },
+  {
+   "cat": "product",
+   "tier": "must",
+   "score": 7,
+   "art": "pierce",
+   "level": "many",
+   "title": "iOS 27旧版本iPhone面临新的网页攻击",
+   "body": "安全公司iVerify和Report URI 12月31日披露，黑客正在真实网站上测试一套名为d0wnp0ur的iPhone攻击工具，目标是iOS 27.0至27.2.1。用户只要打开被植入代码的网页就可能触发攻击，黑客主要想窃取网站登录凭证。苹果已在12月14日发布的iOS 27.3中修复漏洞。目前这套工具成功率不高，尚未确认有用户数据被盗。",
+   "use": "打开「设置」的「通用」，进入「软件更新」，升级到iOS 27.3.1或更高版本。怀疑打开过可疑网站的，更新后把重要账号在所有设备上退出登录。",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    },
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/d0wnp0ur-iphone-attack-ios-27-website-visitors"
+    },
+    {
+     "name": "AppleInsider",
+     "url": "https://appleinsider.com/articles/26/12/31/hackers-are-evolving-unfinished-iphone-malware-on-compromised-websites"
+    }
+   ]
+  },
+  {
+   "cat": "research",
+   "tier": "must",
+   "score": 7,
+   "art": "book",
+   "level": "official",
+   "title": "研究称学区为教师购买AI工具后学生成绩小幅提高",
+   "body": "芝加哥大学等校学者12月发表的工作论文显示，美国学区为教师采购AI备课工具两年后，学生数学和英语成绩平均提高约0.07个标准差，初中提高更明显。研究覆盖36个州，比较的是学区是否采购，而非教师个人的使用效果。其中一个平台约72%的教师用它按学生水平改编材料。土耳其一项10周随机试验则未发现成绩提高。",
+   "use": "把一份现成练习交给ChatGPT等AI工具，写明学员水平，要求改成基础、中等、较难三个版本，核对答案后再用。",
+   "sources": [
+    {
+     "name": "美国国家经济研究局（NBER）",
+     "url": "https://www.nber.org/papers/w36146"
+    },
+    {
+     "name": "The Hechinger Report",
+     "url": "https://hechingerreport.org/proof-points-ai-chatbots-teachers/"
+    }
+   ],
+   "note": "工作论文，按学生水平改编材料是否为提分主因尚未证实"
+  },
+  {
+   "cat": "product",
+   "tier": "brief",
+   "score": 6,
+   "level": "many",
+   "title": "AI录音设备商Plaud遭入侵，部分用户录音外泄",
+   "body": "AI录音笔厂商Plaud披露，公司12月15日发现部分云端存储遭到入侵，12月31日确认一部分用户的录音、转写文字和AI摘要已被他人访问。Plaud正通过邮件通知用户，但尚不能告知具体涉及哪些文件，也拒绝向媒体透露受影响人数。公司称入侵途径已经切断，目前没有证据显示数据遭到滥用。该公司称全球用户超过300万。",
+   "sources": [
+    {
+     "name": "The Verge",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+    },
+    {
+     "name": "9to5Mac",
+     "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/"
+    },
+    {
+     "name": "Engadget",
+     "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "level": "many",
+   "title": "纽约州AI安全法生效，重大事故须72小时内上报",
+   "body": "美国纽约州《负责任AI安全与教育法》1月1日生效，要求大型AI模型开发商在发现重大安全事故后72小时内向州政府报告。OpenAI、Anthropic、谷歌、Meta、微软和SpaceX均已登记。年收入超过5亿美元的开发商还须公布安全方案，并评估模型可能造成的灾难性风险。首次违规最高罚款100万美元，再次违规最高300万美元。",
+   "sources": [
+    {
+     "name": "International Business Times",
+     "url": "https://www.ibtimes.com/new-york-ai-safety-law-reporting-rules-3811496"
+    },
+    {
+     "name": "Times Now（MSN转载）",
+     "url": "https://www.msn.com/en-in/news/other/openai-anthropic-google-and-meta-must-report-ai-incidents-in-72-hrs-or-pay-3-million-starting-today-heres-why/ar-AA2kJEWB"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 6,
+   "level": "single",
+   "title": "美国众议院候任议长呼吁暂停研发先进AI模型",
+   "body": "即将出任美国众议院议长的民主党人杰弗里斯1月1日在《金融时报》的专访中表示，应当放慢并暂停先进AI模型的研发，直到能够把民众安全放在首位。他没有说明暂停多久、涉及哪些模型。议长无权直接叫停企业研发，强制暂停须由参众两院立法，总统也可以否决。民主党将从1月3日起同时控制两院。",
+   "sources": [
+    {
+     "name": "The Next Web",
+     "url": "https://thenextweb.com/news/jeffries-ai-pause-house-speaker-ft"
+    }
+   ],
+   "note": "言论出自《金融时报》专访，其他媒体为转述"
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "level": "official",
+   "title": "澳大利亚打工度假续签3月起须先登记抽选",
+   "body": "澳大利亚内政部规定，3月1日起，申请第二次或第三次打工度假签证（417、462类）须先登记，经随机抽选获邀后才能递交申请，英国护照持有人除外。第二次签证所需的指定工作也从88天增至120天，此前完成的工作可以计入。登记已于12月1日开放，首轮抽选定于1月中旬。2月28日前完成指定工作并递交申请的，仍按原办法。",
+   "sources": [
+    {
+     "name": "澳大利亚内政部",
+     "url": "https://www.homeaffairs.gov.au/News-subsite/Pages/2026-Dec/changes-to-working-holiday-maker-visa-application-rules-subclasses-417-and-462.aspx"
+    },
+    {
+     "name": "澳大利亚内政部最新消息",
+     "url": "https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news"
+    }
+   ]
+  },
+  {
+   "cat": "policy",
+   "tier": "brief",
+   "score": 5,
+   "level": "many",
+   "title": "美国立法禁止中国汽车进入市场至少15年",
+   "body": "美国总统特朗普12月30日签署《联网汽车安全法》，禁止进口、生产和销售与中国、俄罗斯、伊朗或朝鲜有关联的汽车，以及相关的车载软件和硬件。禁令至少持续到2042年，期满后商务部可以每次延长五年。首批限制1月1日起生效，其余到2034年前分阶段实施。中国外交部发言人毛宁表示坚决反对，称此举损害美国消费者利益。",
+   "sources": [
+    {
+     "name": "Washington Examiner（MSN转载）",
+     "url": "https://www.msn.com/en-us/news/other/trump-signs-bill-banning-chinese-cars-from-us/ar-AA2kHjb6"
+    },
+    {
+     "name": "The Globe and Mail",
+     "url": "https://www.theglobeandmail.com/business/article-us-ai-china-chip-export-crackdown-bill/"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "芬兰赫尔辛基大学2027年秋季英文硕士1月5日开放申请，1月19日截止，每年只有这一次。",
+  "瑞典2027年秋季英文硕士1月15日截止申请。第一步是在University Admissions网站注册账号，选择专业并排序。"
+ ],
+ "pending": [
+  "芯片出口管制法案：总统10天审阅期到美国时间1月1日结束，确认是否已不经签字成为法律，中国有无反制措施",
+  "Grok 5何时全面开放、是否进入Arena文本榜前5（进则出模型卡）；Claude Opus 5.6更高档位在该榜的名次未查到",
+  "Anthropic承诺公布的隐私原则和供应商审查结果；OpenAI承诺的数据收集清单和审查结果",
+  "谷歌Gemini代码失窃：模型权重是否被盗尚未说明",
+  "高校体育法案据报1月4日在白宫签署",
+  "WhatsApp 1月起停止支持有漏洞的iOS版本，具体日期未公布",
+  "八大AI公司1月31日前须定出内部最低安全标准"
+ ],
+ "scan": {
+  "checked": [
+   "OpenAI 官网",
+   "ChatGPT 与 Codex 更新日志（OpenAI）",
+   "ChatGPT 发布说明",
+   "Anthropic 新闻页",
+   "Claude 发布说明",
+   "Claude Code 更新日志",
+   "Gemini 发布说明",
+   "Gemini Notebook 官方博客",
+   "Gemini 官方博客",
+   "Google Workspace 更新",
+   "Google DeepMind 博客",
+   "Google AI 栏目",
+   "Google Research 博客",
+   "Meta AI 博客",
+   "Meta 新闻中心",
+   "英伟达博客",
+   "英伟达新闻中心",
+   "xAI 新闻页",
+   "Apple Newsroom",
+   "Apple 开发者版本发布",
+   "Apple 开发者新闻",
+   "MacRumors",
+   "9to5Mac",
+   "SpaceX 官网更新",
+   "SpaceX 发射日程（Launch Library）",
+   "Hugging Face 博客",
+   "Mistral 新闻",
+   "EdSurge",
+   "Inside Higher Ed",
+   "英国签证与移民局（GOV.UK）",
+   "ICEF Monitor",
+   "The PIE News",
+   "雅思官方（IELTS）",
+   "教育部（工作动态）",
+   "教育部（政策答记者问）",
+   "中国教育报",
+   "加拿大移民部（IRCC）",
+   "Jisc 国家 AI 中心（英国高校）",
+   "Larry Ferlazzo（英语教师博客）",
+   "Nik Peachey（英语教学工具）",
+   "Control Alt Achieve（谷歌工具教学用法）",
+   "Ditch That Textbook（课堂工具和做法）",
+   "Sandy Millin（英语教学做法）",
+   "Gianfranco Conti（语言教学法）",
+   "The Learning Scientists（学习方法研究）",
+   "Product Hunt：语言学习新产品",
+   "多邻国公告（Duolingo）",
+   "Speak 官方博客（AI 口语）",
+   "剑桥英语考评部（Cambridge English）",
+   "英国英语培训行业协会（English UK）",
+   "澳大利亚英语培训行业协会（English Australia）",
+   "EL Gazette（英语教学行业媒体）",
+   "TechCrunch AI",
+   "The Verge AI",
+   "Ars Technica AI",
+   "Wired AI",
+   "MIT Technology Review AI",
+   "The Decoder",
+   "量子位",
+   "IEEE Spectrum 机器人",
+   "TechCrunch 机器人",
+   "Waymo 官方博客",
+   "Electrek",
+   "TechCrunch 交通",
+   "The Verge 交通",
+   "IEEE Spectrum 半导体",
+   "IEEE Spectrum 生物医学",
+   "STAT 神经科学",
+   "Techmeme",
+   "Hacker News 首页（≥100 分）",
+   "Hugging Face 每日论文（前 12）",
+   "AI News Radar（中转站）",
+   "Follow Builders（AI 圈人物 X）",
+   "Google 新闻关键词搜索（15 组）",
+   "NBER",
+   "澳大利亚内政部",
+   "Anthropic帮助中心"
+  ],
+  "candidates": 699
+ }
+}
