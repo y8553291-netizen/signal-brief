@@ -43,17 +43,18 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s13:52px;
   --gut:var(--s5);
   --iw:min(126vw,680px); /* 手机封面上画面的宽度 */
+  --dim:100%; /* 封面和画面的亮度，只有深色模式调低 */
   --ease:cubic-bezier(.2,.8,.2,1); --dur:.2s;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#101318; --ink:#eceef2; --sub:#a0a6b0; --line:#4a505b; --soft:#30353e; --hit:#1c4384;
   --k-model:#8fb0ff; --k-policy:#c3a8ff; --k-product:#74d6a0; --k-biz:#ff9a6e; --k-china:#ff9aa6; --k-research:#74cfe4;
-  color-scheme:dark}}
+  --dim:76%; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101318; --ink:#eceef2; --sub:#a0a6b0; --line:#4a505b; --soft:#30353e; --hit:#1c4384;
   --k-model:#8fb0ff; --k-policy:#c3a8ff; --k-product:#74d6a0; --k-biz:#ff9a6e; --k-china:#ff9aa6; --k-research:#74cfe4;
-  color-scheme:dark}
+  --dim:76%; color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -92,6 +93,12 @@ h2,h3,h4,.row:not(.up) .t,.tile span{text-wrap:balance}
 .art.wait{opacity:0}
 /* 字多的时候画面小一号，手机第一屏尽量放得下标题和正文 */
 .cover.much{--iw:min(108vw,600px)}
+
+/* 深色模式像把房间的灯调暗：墙和画面乘同一个比例，接缝仍然看不出来，颜色不发灰 */
+@supports (color:color-mix(in srgb,red,red)){
+  .cov,.split .pane{background:color-mix(in srgb,var(--c) var(--dim),#000)}
+  .art,.pic{filter:brightness(var(--dim))}
+}
 
 /* 顶栏 */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
@@ -297,6 +304,8 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .rise #head > *,.rise .body > *{animation:rise .32s var(--ease)}
 
+/* 最窄的手机：日期小一号，不挤到两边的箭头；多出「未更新」时标志只留图 */
+@media (max-width:350px){.nav{font-size:var(--t-cap)}.bar:has(.stale) .logo{font-size:0}}
 @media (min-width:900px){
   /* 版面铺满窗口，两边只留 4% 左右。窗口越宽字略大一点（1280 时 16px，1920 时 18px，2560 时 20px）。
      标题、正文、画面按同一个比例变，标题约是正文的四倍；画面跟着封面的高度走，不跟窗口宽度走，免得宽屏上越撑越大 */
@@ -305,7 +314,9 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
   /* 封面左边是字，右边是画面 */
   .cover{padding-top:14px}
   .page.on .cover{padding-bottom:52px;min-height:min(40vw,64vh);display:flex;flex-direction:column}
-  .cover > .art,.cover.much > .art{height:min(126%,48vw);width:auto;left:75%;margin:0;top:50%;transform:translate(-50%,-49%)}
+  /* 画面摆在文字右边剩下那块的正中，窗口再宽中间也不会空一大块。--tw 是文字的宽度 */
+  .cover{--tw:min((100% - 2*var(--gut))*.52,var(--t-lead)*37)}
+  .cover > .art,.cover.much > .art{height:min(126%,48vw);width:auto;left:calc(50% + var(--tw)/2);margin:0;top:50%;transform:translate(-50%,-49%)}
   .page.on #head{padding-top:var(--s8);width:52%;margin-block:auto}
   .kick{font-size:var(--t-lead)}
   #head h2{margin-top:var(--s2);max-width:10em}
@@ -343,7 +354,7 @@ button:not(:disabled):active,.row summary:active,a.up-row:active{opacity:.6}
 </head>
 <body>
 <script>/* 手机顶部状态栏先用上次的颜色，说明见 barColor */
-try{if(CSS.supports("-webkit-touch-callout","none")&&!/[?&]q=/.test(location.search))document.body.style.backgroundColor=localStorage.getItem("bar")||""}catch(e){}</script>
+try{if(CSS.supports("-webkit-touch-callout","none")&&!/[?&]q=/.test(location.search))document.body.style.backgroundColor=localStorage.getItem(matchMedia("(prefers-color-scheme:dark)").matches?"bar-dark":"bar")||""}catch(e){}</script>
 <div class="page" id="page">
   <header class="cover" id="cover">
     <div class="bar">
@@ -500,17 +511,22 @@ function setCover(c){
 }
 // 手机顶部状态栏和浏览器边框用封面最上面的颜色
 const IOS=CSS.supports("-webkit-touch-callout","none");
-let baseBar=null,shown="";
+let baseBar=null,barCat=null,shown="";
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>barColor(barCat)); // 开着页面时系统换了深浅色
 function barColor(cat){
   const metas=[...document.querySelectorAll('meta[name="theme-color"]')],css=getComputedStyle(document.documentElement);
   baseBar=baseBar||metas.map(m=>m.content);
-  const v=n=>css.getPropertyValue(n).trim(),c=cat&&(v(`--c-${cat}`)||v("--c-model"));
+  const v=n=>css.getPropertyValue(n).trim(),raw=cat&&(v(`--c-${cat}`)||v("--c-model")),
+    // 深色模式的封面调暗了，这里乘同一个比例
+    dark=matchMedia("(prefers-color-scheme:dark)").matches,mul=(x,k)=>x&&"#"+x.slice(1).match(/../g).map(n=>Math.round(parseInt(n,16)*k).toString(16).padStart(2,"0")).join(""),
+    c=mul(raw,parseFloat(v("--dim"))/100||1);
+  barCat=cat;
   metas.forEach((m,i)=>{m.content=c||baseBar[i]});
   if(!IOS)return;
   // iPhone 和 iPad（系统 26 起）不看 theme-color，顶部那一条取 body 的背景色，而且只在页面打开、或顶上多出或少掉一个固定元素时才重新取。
   // 所以换颜色时放一条同色的细条，两帧后拿掉。记住颜色，下次一打开就是对的
   document.body.style.backgroundColor=c||"";
-  try{if(c)localStorage.setItem("bar",c)}catch(e){}
+  try{if(c)localStorage.setItem(dark?"bar-dark":"bar",c)}catch(e){}
   const strip=h("div",{class:"strip","aria-hidden":"true",style:"background:"+(c||"var(--bg)")});
   document.body.append(strip);
   requestAnimationFrame(()=>requestAnimationFrame(()=>strip.remove()));
